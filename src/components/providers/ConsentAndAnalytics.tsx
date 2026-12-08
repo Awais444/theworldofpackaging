@@ -5,6 +5,7 @@ import Link from "next/link";
 import Script from "next/script";
 import { useEffect, useState } from "react";
 import { Button } from "@/components/ui/Button";
+import { trackEvent } from "@/lib/analytics";
 
 const KEY = "consent";
 export const OPEN_CONSENT_EVENT = "open-consent";
@@ -30,6 +31,19 @@ function read(): Choice | null {
 export function ConsentAndAnalytics() {
   const [choice, setChoice] = useState<Choice | null>(null);
   const [open, setOpen] = useState(false);
+
+  // Contact clicks (WhatsApp, phone, email) as GA4 events. trackEvent is a no-op until consent.
+  useEffect(() => {
+    const onClick = (e: MouseEvent) => {
+      const a = (e.target as Element | null)?.closest?.("a[href]");
+      if (!a) return;
+      const href = a.getAttribute("href") ?? "";
+      const method = href.startsWith("https://wa.me/") ? "whatsapp" : href.startsWith("tel:") ? "phone" : href.startsWith("mailto:") ? "email" : null;
+      if (method) trackEvent("contact_click", { method, page_path: window.location.pathname });
+    };
+    document.addEventListener("click", onClick);
+    return () => document.removeEventListener("click", onClick);
+  }, []);
 
   useEffect(() => {
     const stored = read();

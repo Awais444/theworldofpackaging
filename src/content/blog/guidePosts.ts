@@ -6,7 +6,7 @@ export const guidePosts: Post[] = [
     slug: "choosing-custom-packaging-supplier-canada",
     kind: "guide",
     title: "Choosing a custom packaging supplier in Canada",
-    seoTitle: "Custom Packaging Suppliers in Canada: How to Choose",
+    seoTitle: "Choosing a Packaging Supplier in Canada",
     description: "How Canadian brands compare custom box and label suppliers: bilingual artwork, CAD quotes, imports and duties, minimums, proofs and door-to-door timing.",
     date: "2026-11-24",
     readingMinutes: 7,

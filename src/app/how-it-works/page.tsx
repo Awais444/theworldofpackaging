@@ -13,7 +13,7 @@ import { Button } from "@/components/ui/Button";
 import { CTABand } from "@/components/ui/CTABand";
 import { Section } from "@/components/ui/Layout";
 import { SectionHeader } from "@/components/ui/SectionHeader";
-import { faqPage, howTo } from "@/lib/schema";
+import { faqPage } from "@/lib/schema";
 
 export const metadata: Metadata = {
   title: "How It Works: Brief to Boxes",
@@ -32,7 +32,7 @@ const faqs = [
 export default function HowItWorksPage() {
   return (
     <>
-      <JsonLd data={[faqPage(faqs), howTo({ name: "How a packaging project works", description: "Six steps from brief to delivery.", path: "/how-it-works", steps: processSteps.map((s) => ({ name: s.title, text: s.body })) })]} />
+      <JsonLd data={faqPage(faqs)} />
       <section className="bg-white pb-12 pt-8 md:pb-16">
         <div className="container-x">
           <Breadcrumbs items={[{ label: "How It Works" }]} />

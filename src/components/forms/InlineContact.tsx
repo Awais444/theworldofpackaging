@@ -1,6 +1,7 @@
 "use client";
 
 import { zodResolver } from "@hookform/resolvers/zod";
+import { trackLead } from "@/lib/analytics";
 import { AnimatePresence, m } from "framer-motion";
 import { useState } from "react";
 import { useForm } from "react-hook-form";
@@ -41,6 +42,7 @@ export function InlineContact() {
   const onSubmit = async (data: InlineContactInput) => {
     const res = await submitInlineContact(data);
     if (res.ok) {
+      trackLead("contact");
       setStatus("sent");
       reset();
     } else {

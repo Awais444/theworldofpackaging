@@ -1,6 +1,7 @@
 "use client";
 
 import { AnimatePresence, m, useReducedMotion } from "framer-motion";
+import { trackLead } from "@/lib/analytics";
 import { Check, CircleCheck, Layers, MessageCircle, Palette, PenTool, Paperclip, Printer, type LucideIcon } from "lucide-react";
 import { useEffect, useId, useRef, useState, type ReactNode } from "react";
 import { submitProject, submitQuoteRequest } from "@/app/actions/forms";
@@ -303,6 +304,7 @@ export function QuoteBuilder({ countries, boxes, kind = "quote" }: { countries: 
     };
     const res = await (kind === "project" ? submitProject : submitQuoteRequest)(payload);
     if (res.ok) {
+      trackLead(kind);
       setSent(d);
       setStatus("sent");
       reset();

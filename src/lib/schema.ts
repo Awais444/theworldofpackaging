@@ -1,4 +1,4 @@
-import type { Article, BreadcrumbList, CollectionPage, CreativeWork, FAQPage, HowTo, Organization, Product, Service, WebSite, WithContext } from "schema-dts";
+import type { Article, BreadcrumbList, CollectionPage, CreativeWork, FAQPage, Organization, Product, Service, WebSite, WithContext } from "schema-dts";
 import { site, siteUrl } from "@/config/site";
 
 /** Structured data builders (schema.org JSON-LD), typed with schema-dts. All identity comes from config/site.ts. */
@@ -115,18 +115,6 @@ export function article(a: { title: string; description: string; path: string; d
     author: org(),
     publisher: org(),
     ...(a.image ? { image: abs(a.image) } : {}),
-  };
-}
-
-/** HowTo. Steps must be the same text as the visible steps on the page. */
-export function howTo(h: { name: string; description: string; path: string; steps: Array<{ name: string; text: string }> }): WithContext<HowTo> {
-  return {
-    "@context": "https://schema.org",
-    "@type": "HowTo",
-    name: h.name,
-    description: h.description,
-    url: abs(h.path),
-    step: h.steps.map((s, i) => ({ "@type": "HowToStep", position: i + 1, name: s.name, text: s.text })),
   };
 }
 

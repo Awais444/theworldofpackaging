@@ -22,7 +22,7 @@ import { faqPage } from "@/lib/schema";
 import { CanadaOrdering } from "@/components/sections/CanadaOrdering";
 
 export const metadata: Metadata = {
-  title: "Collapsible Rigid Boxes",
+  title: "Collapsible Rigid Boxes That Ship Flat",
   description: metaDescription(`Rigid boxes with hinged walls that pack flat for international shipping. Same board, wrap and finishes as fixed rigid boxes. MOQ ${site.facts.collapsibleMoq}.`),
   alternates: { canonical: "/collapsible-rigid-boxes" }, openGraph: ogFor("/collapsible-rigid-boxes"),
 };
@@ -48,8 +48,8 @@ export default function CollapsiblePage() {
       <PageHero
         crumbs={[{ label: "Rigid Boxes", href: "/rigid-boxes" }, { label: "Collapsible Rigid Boxes" }]}
         eyebrow="Ships flat"
-        title="Rigid when it arrives. Flat when it ships."
-        highlight="Flat"
+        title="Collapsible rigid boxes that ship flat"
+        highlight="flat"
         intro={
           <p>
             A collapsible rigid box is a premium rigid box made from greyboard wrapped in printed paper, with hinged walls that let it fold flat. It looks and feels like a fixed rigid box once assembled, but ships and stores flat, so you need fewer cartons, pay for less freight volume and use less warehouse space. It assembles in seconds. We make them from {site.facts.collapsibleMoq} boxes, with a digital proof before print.

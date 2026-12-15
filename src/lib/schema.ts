@@ -1,4 +1,4 @@
-import type { Article, BreadcrumbList, CollectionPage, CreativeWork, FAQPage, Organization, Product, Service, WebSite, WithContext } from "schema-dts";
+import type { Article, BreadcrumbList, CollectionPage, CreativeWork, FAQPage, Organization, Service, WebSite, WithContext } from "schema-dts";
 import { site, siteUrl } from "@/config/site";
 
 /** Structured data builders (schema.org JSON-LD), typed with schema-dts. All identity comes from config/site.ts. */
@@ -8,6 +8,9 @@ export const abs = (path: string) => (/^https?:/.test(path) ? path : `${siteUrl(
 const ORG_ID = () => abs("/#organization");
 const org = () => ({ "@id": ORG_ID() }) as const;
 
+/** Other names people search for, so Google ties "theworldofpackaging" to this brand instead of auto-correcting it. */
+const ALT_NAMES = [site.shortName, "theworldofpackaging", "theworldofpackaging.com"];
+
 export function organization(): WithContext<Organization> {
   const sameAs = Object.values(site.socials).filter(Boolean);
   return {
@@ -15,6 +18,7 @@ export function organization(): WithContext<Organization> {
     "@type": "Organization",
     "@id": ORG_ID(),
     name: site.name,
+    alternateName: ALT_NAMES,
     url: siteUrl(),
     logo: abs("/brand/logo-mark.png"),
     email: site.email,
@@ -44,6 +48,7 @@ export function website(): WithContext<WebSite> {
     "@type": "WebSite",
     "@id": abs("/#website"),
     name: site.name,
+    alternateName: ALT_NAMES,
     url: siteUrl(),
     inLanguage: "en",
     publisher: org(),
@@ -83,22 +88,6 @@ export function service(s: { name: string; description: string; path: string; ca
     url: abs(s.path),
     provider: org(),
     areaServed: typeof area === "string" ? { "@type": "Place", name: area } : Array.isArray(area) ? area.map((name) => ({ "@type": "Place" as const, name })) : (area as never),
-  };
-}
-
-/** Box style. additionalProperty from the visible spec table; no offers or ratings until real data exists. */
-export function product(p: { name: string; description: string; path: string; category: string; image?: string; caption?: string; properties?: Array<{ label: string; value: string }> }): WithContext<Product> {
-  return {
-    "@context": "https://schema.org",
-    "@type": "Product",
-    name: p.name,
-    description: p.description,
-    category: p.category,
-    url: abs(p.path),
-    brand: { "@type": "Brand", name: site.name },
-    manufacturer: org(),
-    ...(p.image ? { image: { "@type": "ImageObject", contentUrl: abs(p.image), caption: p.caption ?? p.name } } : {}),
-    ...(p.properties?.length ? { additionalProperty: p.properties.map((x) => ({ "@type": "PropertyValue" as const, name: x.label, value: x.value })) } : {}),
   };
 }
 

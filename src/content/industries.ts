@@ -4,6 +4,8 @@ import type { Faq } from "./rigidStyles";
 export type Industry = {
   slug: string;
   name: string;
+  /** Singular form used in search and titles: "Custom {boxNoun} Boxes". */
+  boxNoun: string;
   /** Short labels for the homepage strip. */
   styles: string[];
   intro: string;
@@ -25,6 +27,7 @@ export const industries: Industry[] = [
   {
     slug: "pharmaceutical",
     name: "Pharmaceutical",
+    boxNoun: "Pharmaceutical",
     styles: ["Tuck end carton", "Labels", "Leaflets"],
     intro: "Medicine and health packaging where clarity comes first: cartons, labels and leaflets with accurate text, colour and batch and expiry areas.",
     challenges: [
@@ -46,6 +49,7 @@ export const industries: Industry[] = [
   {
     slug: "cosmetics",
     name: "Cosmetics",
+    boxNoun: "Cosmetic",
     styles: ["Magnetic", "Drawer", "Folding carton"],
     intro: "Skincare and make-up packaging that looks right on a shelf, in a gift set and in an unboxing video.",
     challenges: [
@@ -66,6 +70,7 @@ export const industries: Industry[] = [
   {
     slug: "perfume",
     name: "Perfume",
+    boxNoun: "Perfume",
     styles: ["Shoulder-neck", "Lid & base", "EVA insert"],
     intro: "Fragrance boxes that hold glass securely and feel as considered as the bottle.",
     challenges: [
@@ -82,6 +87,7 @@ export const industries: Industry[] = [
   {
     slug: "jewelry",
     name: "Jewellery",
+    boxNoun: "Jewelry",
     styles: ["Drawer", "Lid & base", "Velvet insert"],
     intro: "Small boxes with a big job: protect the piece, present it and become part of the gift.",
     challenges: [
@@ -98,6 +104,7 @@ export const industries: Industry[] = [
   {
     slug: "watches",
     name: "Watches",
+    boxNoun: "Watch",
     styles: ["Book style", "Magnetic", "Cushion insert"],
     intro: "Watch boxes that carry the weight of the product, the manual and the warranty card.",
     challenges: [
@@ -114,6 +121,7 @@ export const industries: Industry[] = [
   {
     slug: "supplements",
     name: "Supplements",
+    boxNoun: "Supplement",
     styles: ["Folding carton", "Mailer", "Labels"],
     intro: "Cartons and labels with room for the facts panel, built for retail and subscription.",
     challenges: [
@@ -130,6 +138,7 @@ export const industries: Industry[] = [
   {
     slug: "food-bakery",
     name: "Food & Bakery",
+    boxNoun: "Food and Bakery",
     styles: ["Window box", "Gable", "Food-safe board"],
     intro: "Carry boxes, window cartons and gift tins for bakeries, cafés and specialty food.",
     challenges: [
@@ -146,6 +155,7 @@ export const industries: Industry[] = [
   {
     slug: "chocolates",
     name: "Chocolates",
+    boxNoun: "Chocolate",
     styles: ["Lid & base", "Sleeve", "Card insert"],
     intro: "Boxes for pralines, bars and gift sets that keep each piece in place.",
     challenges: [
@@ -162,6 +172,7 @@ export const industries: Industry[] = [
   {
     slug: "cbd",
     name: "CBD",
+    boxNoun: "CBD",
     styles: ["Tuck end", "Mailer", "Labels"],
     intro: "Clean, compliant cartons and mailers for CBD oils, gummies and topicals.",
     challenges: [
@@ -178,6 +189,7 @@ export const industries: Industry[] = [
   {
     slug: "candles",
     name: "Candles",
+    boxNoun: "Candle",
     styles: ["Tube", "Collapsible", "Mailer"],
     intro: "Boxes for glass vessels and tins that survive shipping and look good on a mantelpiece.",
     challenges: [
@@ -194,6 +206,7 @@ export const industries: Industry[] = [
   {
     slug: "apparel",
     name: "Apparel",
+    boxNoun: "Apparel",
     styles: ["Mailer", "Collapsible", "Sleeve"],
     intro: "Mailers and rigid boxes for clothing and accessories, designed for e-commerce unboxing.",
     challenges: [
@@ -210,6 +223,7 @@ export const industries: Industry[] = [
   {
     slug: "electronics",
     name: "Electronics",
+    boxNoun: "Electronics",
     styles: ["Lid & base", "EVA insert", "Shipping carton"],
     intro: "Rigid boxes and inserts for devices, accessories and their cables, chargers and manuals.",
     challenges: [
@@ -226,6 +240,7 @@ export const industries: Industry[] = [
   {
     slug: "gifts-pr-kits",
     name: "PR Kits & Gifts",
+    boxNoun: "Gift and PR Kit",
     styles: ["Magnetic", "Book style", "Custom insert"],
     intro: "One-off and short-run boxes for launches, influencer kits and corporate gifting.",
     challenges: [

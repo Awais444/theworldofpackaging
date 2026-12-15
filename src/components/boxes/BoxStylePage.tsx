@@ -26,7 +26,7 @@ import { StepList } from "@/components/ui/StepList";
 import { Tag } from "@/components/ui/Tag";
 import { WhatsAppButton } from "@/components/ui/WhatsAppButton";
 import type { BoxView } from "@/lib/boxView";
-import { faqPage, product } from "@/lib/schema";
+import { faqPage, service } from "@/lib/schema";
 import { ProductGallery } from "./ProductGallery";
 import { CanadaOrdering } from "@/components/sections/CanadaOrdering";
 
@@ -41,7 +41,7 @@ export function BoxStylePage({ box }: { box: BoxView }) {
 
   return (
     <>
-      <JsonLd data={[product({ name: box.name, description: box.summary, path: box.href, category: hub.label, image: getMedia(box.slots[0]!).src, caption: getMedia(box.slots[0]!).alt, properties: box.specs }), faqPage(box.faqs)]} />
+      <JsonLd data={[service({ name: `Custom ${box.name}${/box$/i.test(box.name) ? "es" : "s"}`, description: box.summary, path: box.href, category: hub.label }), faqPage(box.faqs)]} />
 
       {/* 1–2. Breadcrumbs and product hero */}
       <section className="bg-white pb-16 pt-8 md:pb-24">

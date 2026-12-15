@@ -19,7 +19,7 @@ import { HowItWorks } from "@/components/home/HowItWorks";
 import { TrustedBy } from "@/components/home/TrustedBy";
 
 export const metadata: Metadata = {
-  title: { absolute: "Packaging Designed and Made Under One Roof | TWOP" },
+  title: { absolute: "The World of Packaging | Custom Packaging Design and Boxes" },
   description: metaDescription(`Packaging designed and made under one roof, in our own factory: ${site.facts.yearsExperience}+ years of boxes, labels and pouches for food, cosmetic and supplement brands. Free quote.`),
   alternates: { canonical: "/" }, openGraph: ogFor("/"),
 };

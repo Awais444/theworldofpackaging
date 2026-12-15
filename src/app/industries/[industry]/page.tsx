@@ -38,7 +38,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const ind = getIndustry((await params).industry);
   if (!ind) return {};
   return {
-    title: `${ind.name} Boxes and Packaging`,
+    // Long names drop "and Packaging" so the full title stays within about 65 characters.
+    title: `Custom ${ind.boxNoun} Boxes${ind.boxNoun.length > 12 ? "" : " and Packaging"}`,
     description: metaDescription(ind.intro),
     alternates: { canonical: `/industries/${ind.slug}` },
     openGraph: ogFor(`/industries/${ind.slug}`),
@@ -72,7 +73,7 @@ export default async function IndustryPage({ params }: Props) {
       <PageHero
         crumbs={[{ label: "Industries", href: "/industries" }, { label: ind.name }]}
         eyebrow="Industry"
-        title={`${ind.name} boxes and packaging`}
+        title={`Custom ${ind.boxNoun.toLowerCase().replace(/\bcbd\b/, "CBD").replace(/\bpr\b/, "PR")} boxes and packaging`}
         highlight="boxes"
         intro={<p>{industryAnswer(ind)}</p>}
         slotId={`industry-${ind.slug}-hero`}

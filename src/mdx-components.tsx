@@ -1,5 +1,6 @@
 import type { MDXComponents } from "mdx/types";
 import Link from "next/link";
+import { StockPhoto } from "@/components/blog/StockPhoto";
 import type { ComponentPropsWithoutRef, ReactNode } from "react";
 
 /** Note box for guides: <Note title="Rule of thumb">…</Note> */
@@ -33,6 +34,7 @@ const components: MDXComponents = {
   a: ({ href = "", ...rest }: ComponentPropsWithoutRef<"a">) =>
     href.startsWith("/") ? <Link href={href} className={link} {...rest} /> : <a href={href} target="_blank" rel="noopener noreferrer" className={link} {...rest} />,
   Note,
+  StockPhoto,
 };
 
 export function useMDXComponents(): MDXComponents {

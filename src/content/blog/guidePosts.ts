@@ -3,6 +3,25 @@ import type { PostInput as Post } from "./posts";
 /** Practical packaging guides (SEO_CONTENT_PLAN.md Priority 3). Bodies live in ./<slug>.mdx. */
 export const guidePosts: Post[] = [
   {
+    slug: "packaging-design-ideas",
+    kind: "guide",
+    title: "30 packaging design ideas and examples to inspire your next box",
+    seoTitle: "30 Packaging Design Ideas & Examples",
+    description: "Creative packaging design ideas for graphics, structure, finishes and unboxing, with examples, tips by industry and what each idea means for cost.",
+    date: "2026-12-21",
+    readingMinutes: 9,
+    tags: ["Design", "Inspiration"],
+    illustration: "brand-board",
+    services: ["box-packaging-design", "food-packaging-design", "luxury-packaging-design", "snack-packaging-design"],
+    faqs: [
+      { q: "How do I come up with packaging design ideas?", a: "Start with where the product is sold, what the pack must say and your budget per unit. Then collect ten packs you like, note what you like about each, and build on whatever repeats." },
+      { q: "What makes packaging design creative?", a: "One clear idea that fits the product, such as an unusual opening, an owned colour or a single strong illustration. Adding more effects does not make a pack more creative." },
+      { q: "What are some cheap packaging ideas for a small business?", a: "Use one strong colour, large type, a printed sleeve over a standard box, or a message inside the lid. These change the artwork rather than the structure, so they add little to the unit cost." },
+      { q: "What are the main types of packaging design?", a: "Graphic design covers the artwork, structural design covers the shape and how it opens, and label design covers bottles, jars and pouches. Most projects combine at least two." },
+      { q: "Can I copy a packaging design I found online?", a: "No. Artwork, logos and sometimes pack shapes are legally protected. Use other packs as references for mood, colour or structure, and have original artwork made for your brand." },
+    ],
+  },
+  {
     slug: "choosing-custom-packaging-supplier-canada",
     kind: "guide",
     title: "Choosing a custom packaging supplier in Canada",

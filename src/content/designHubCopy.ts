@@ -48,4 +48,4 @@ export const hubFaqs: Faq[] = [
   { q: "Do you design labels as well as boxes?", a: "Yes. We design product labels for bottles, jars, tubes, cans and pouches, plus the boxes and displays they go in." },
 ];
 
-export const hubGuides = ["packaging-cost-guide", "how-to-brief-a-packaging-designer", "rigid-vs-folding-carton-boxes"];
+export const hubGuides = ["packaging-design-ideas", "packaging-cost-guide", "how-to-brief-a-packaging-designer", "rigid-vs-folding-carton-boxes"];

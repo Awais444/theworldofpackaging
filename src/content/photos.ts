@@ -32,7 +32,7 @@ export type PhotoKey = keyof typeof PHOTOS;
 
 /**
  * STOCK category visuals: generic examples, never our work. Do not use in /work case studies,
- * testimonials, anything that says "our project" or "client", or on /blog. Licence: see CONTENT_TODO.md.
+ * testimonials or anything that says "our project" or "client". On /blog: card covers and <StockPhoto> only. Licence: see CONTENT_TODO.md.
  */
 export const STOCK = {
   matchaTubes: { file: "/images/rigid/paper-tube-matcha", alt: "Two green paper tubes for matcha latte powder with a printed gradient wrap" },

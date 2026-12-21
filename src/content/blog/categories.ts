@@ -115,6 +115,7 @@ export const postMeta: Record<string, { category: BlogCategoryId; cover: Cover; 
   "accessible-packaging-design": { category: "packaging-design", cover: { icon: "accessibility", short: "Accessible packaging" } },
   "stand-up-pouch-design-guide": { category: "packaging-design", cover: { photo: "gummyPouches" } },
   "bottle-jar-label-design-guide": { category: "packaging-design", cover: { photo: "salveJars" } },
+  "packaging-design-ideas": { category: "packaging-design", cover: { photo: "chocolateBird" } },
   "packaging-design-process": { category: "packaging-design", cover: { photo: "serumIllustrated" }, featured: true },
   "packaging-design-mistakes": { category: "packaging-design", cover: { icon: "alert", short: "Design mistakes to avoid" } },
   "typography-in-packaging-design": { category: "packaging-design", cover: { photo: "tuckBoxes" } },

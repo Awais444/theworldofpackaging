@@ -86,6 +86,13 @@ export const getCountry = (slug: string) => countries.find((c) => c.slug === slu
 export const countryName = (c: Country) => c.inText ?? c.name;
 
 /**
+ * Owner decision, 29 Dec 2026: every country page is open to Google, despite the doorway-page risk in
+ * seo-research/theworldofpackaging/audit/country-pages-doorway-audit.md. Set to false to close the pages
+ * without local content again (the rules below then apply).
+ */
+const INDEX_ALL_COUNTRIES: boolean = true;
+
+/**
  * Tier 3 pages are indexed only when every required field is filled (plan §3). Shipping times are not
  * required: they show "Confirmed with your quote" until recalculated from Canada.
  */
@@ -132,6 +139,7 @@ export const pendingLocalContent = new Set<string>([
 ]);
 
 export function isIndexable(c: Country): boolean {
+  if (INDEX_ALL_COUNTRIES) return true;
   if (pendingLocalContent.has(c.slug)) return false;
   if (c.tier < 3) return true;
   return Boolean(c.name && c.region && c.currency.code && c.languages.length && c.measurement && c.labelling.authority && c.marketNotes.length);

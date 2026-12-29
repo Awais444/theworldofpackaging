@@ -49,8 +49,7 @@ const sections: Record<Id, () => MetadataRoute.Sitemap> = {
     entry("/services", 0.8),
     ...servicePages.map((s) => entry(`/services/${s.path}`, 0.7, "monthly", ["src/app/services/[slug]/page.tsx", `${C}servicePages.ts`, `${C}agencyServices.ts`])),
     entry("/work", 0.8, "weekly", [`${C}caseStudies.ts`, `${C}portfolio.ts`]),
-    // Sample (placeholder) case studies are noindex, so they stay out of the sitemap.
-    ...caseStudies.filter((c) => !c.placeholder).map((c) => entry(`/work/${c.slug}`, 0.7)),
+    ...caseStudies.map((c) => entry(`/work/${c.slug}`, 0.7)),
   ],
   industries: () => [entry("/industries", 0.8, "monthly", [`${C}industries.ts`]), ...industries.map((i) => entry(`/industries/${i.slug}`, 0.7, "monthly", ["src/app/industries/[industry]/page.tsx", `${C}industries.ts`, `${C}industryDetails.ts`]))],
   // Only indexable country pages (COUNTRY_PAGES_PLAN.md §7).

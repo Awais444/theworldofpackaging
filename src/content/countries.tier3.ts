@@ -4,8 +4,8 @@ import { BOXES, GUIDES, TIPS } from "./countries.tier2";
 /**
  * Tier 3 countries (COUNTRY_PAGES_PLAN.md §2–3): short pages built only from factual fields that
  * differ per country (region, currency, official languages, units). The labelling authority, an
- * editorial note and shipping times are left empty until verified, so these pages are
- * noindex, follow (see isIndexable) and listed on the /countries hub.
+ * editorial note and shipping times are left empty until verified, see isIndexable
+ * for whether Google may index them. All are listed on the /countries hub.
  *
  * Excluded pending an export and sanctions check: North Korea, Iran, Syria, Cuba, Russia, Belarus.
  */
@@ -169,7 +169,7 @@ const build = ([slug, name, iso2, region, code, symbol, currency, languages, sho
     languages: langs,
     measurement: BOTH_UNITS.has(slug) ? "both" : "metric",
     lead: `Packaging design and custom boxes for brands in ${name}, made in our own factory and shipped by air or sea.`,
-    // Unverified for Tier 3: left empty, so the page stays noindex until a local adviser fills it in.
+    // Unverified for Tier 3: left empty until a local adviser fills it in.
     labelling: { authority: "", summary: "", keyPoints: [], sources: [], lastReviewed: "" },
     shipping: { air: null, sea: null, collapsibleTip: TIPS[region], incoterms: [] },
     marketNotes: [],

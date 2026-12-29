@@ -32,7 +32,6 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     alternates: { canonical: `/work/${study.slug}` },
     openGraph: ogFor(`/work/${study.slug}`),
     // Sample projects stay out of search until replaced with real work.
-    robots: study.placeholder ? { index: false } : undefined,
   };
 }
 
@@ -52,7 +51,7 @@ export default async function CaseStudyPage({ params }: Props) {
 
   return (
     <article>
-      <JsonLd data={caseStudy({ name: `${study.client}: ${study.project}`, description: study.summary, path: `/work/${study.slug}`, client: study.client, industry: study.industry, services: study.services, image: getMedia(study.coverSlot as MediaSlotId).src, year: study.year })} />
+      <JsonLd data={caseStudy({ name: `${study.client}: ${study.project}`, description: study.summary, path: `/work/${study.slug}`, industry: study.industry, services: study.services, image: getMedia(study.coverSlot as MediaSlotId).src, year: study.year })} />
       <header className="bg-white pb-12 pt-8">
         <div className="container-x">
           <Breadcrumbs items={[{ label: "Work", href: "/work" }, { label: study.client }]} />

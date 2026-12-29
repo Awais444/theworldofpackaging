@@ -64,7 +64,7 @@ const real = (c: Input): CaseStudy => ({
   workServices: WORK_TAGS[c.slug] ?? [],
   coverSlot: caseCover(c.slug),
   gallery: c.photos.gallery.map((_, i) => `case-${c.slug}-gallery-${i + 1}`),
-  // Ownership not yet confirmed in writing: shown with a "Sample project" badge, noindex, out of the sitemap.
+  // Ownership not yet confirmed in writing: shown with a "Sample project" badge.
   placeholder: true,
 });
 
@@ -276,7 +276,7 @@ export const caseStudies: CaseStudy[] = [
   }),
 ];
 
-/** Shown on the site (placeholders carry a "Sample project" badge and are noindex). */
+/** Shown on the site (placeholders carry a "Sample project" badge). */
 export const publicCaseStudies = caseStudies;
 
 export const getCaseStudy = (slug: string) => publicCaseStudies.find((c) => c.slug === slug);

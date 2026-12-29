@@ -135,8 +135,8 @@ export function definedTermSet(d: { name: string; path: string; terms: Array<{ t
   };
 }
 
-/** Case study (/work/[slug]): the project as a CreativeWork made by us for the client. */
-export function caseStudy(c: { name: string; description: string; path: string; client: string; industry: string; services: string[]; image?: string; year?: string | null }): WithContext<CreativeWork> {
+/** Case study (/work/[slug]): the project as a CreativeWork made by us. */
+export function caseStudy(c: { name: string; description: string; path: string; industry: string; services: string[]; image?: string; year?: string | null }): WithContext<CreativeWork> {
   return {
     "@context": "https://schema.org",
     "@type": "CreativeWork",
@@ -145,7 +145,6 @@ export function caseStudy(c: { name: string; description: string; path: string; 
     url: abs(c.path),
     creator: org(),
     publisher: org(),
-    sourceOrganization: { "@type": "Organization", name: c.client },
     genre: c.industry,
     keywords: c.services.join(", "),
     ...(c.image ? { image: abs(c.image) } : {}),

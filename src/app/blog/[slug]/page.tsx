@@ -10,7 +10,7 @@ import { getPost, posts } from "@/content/blog/posts";
 import { designHref, getDesignService, type DesignService } from "@/content/designServices";
 import { quoteHref } from "@/content/navigation";
 import { Breadcrumbs } from "@/components/layout/Breadcrumbs";
-import { illustrations } from "@/components/illustrations";
+import { BlogCover } from "@/components/blog/BlogCard";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { Button } from "@/components/ui/Button";
 import { CTABand } from "@/components/ui/CTABand";
@@ -44,7 +44,6 @@ export default async function PostPage({ params }: Props) {
   const post = getPost((await params).slug);
   if (!post) notFound();
   const { default: Body } = await import(`@/content/blog/${post.slug}.mdx`);
-  const Art = illustrations[post.illustration];
   // Up to four related guides, same kind first.
   const others = posts
     .filter((p) => p.slug !== post.slug)
@@ -76,9 +75,7 @@ export default async function PostPage({ params }: Props) {
               Written by the packaging team at {site.name}{post.reviewed ? `; regulatory sections reviewed on ${dateFmt.format(new Date(post.reviewed))}` : ""}.
             </p>
           </div>
-          <div className="mx-auto mt-10 max-w-4xl rounded-3xl bg-blue-50 p-[4%]" aria-hidden="true" style={{ aspectRatio: "16 / 9" }}>
-            <Art />
-          </div>
+          <BlogCover post={post} priority sizes="(min-width: 960px) 896px, 100vw" className="mx-auto mt-10 max-w-4xl rounded-3xl" />
         </div>
       </header>
       <div className="container-x py-12 md:py-16">

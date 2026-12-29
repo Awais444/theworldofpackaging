@@ -16,7 +16,7 @@ export function ProductGallery({ main, thumbs, labels }: { main: ReactNode[]; th
           {m}
         </div>
       ))}
-      <ul className="mt-4 grid grid-cols-5 gap-2 sm:gap-3">
+      {thumbs.length > 1 && <ul className="mt-4 grid grid-cols-5 gap-2 sm:gap-3">
         {thumbs.map((t, i) => (
           <li key={i}>
             <button
@@ -30,7 +30,7 @@ export function ProductGallery({ main, thumbs, labels }: { main: ReactNode[]; th
             </button>
           </li>
         ))}
-      </ul>
+      </ul>}
     </div>
   );
 }

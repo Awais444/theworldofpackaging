@@ -18,7 +18,6 @@ export const compliancePosts: Post[] = [
     reviewed: "2026-11-24",
     readingMinutes: 8,
     tags: ["Compliance", "Canada"],
-    illustration: "tuck-end",
     services: ["label-design", "food-packaging-design"],
     sources: [
       { label: "Competition Bureau: Guide to the Consumer Packaging and Labelling Act and Regulations", url: "https://competition-bureau.canada.ca/en/guide-consumer-packaging-and-labelling-act-and-regulations" },
@@ -47,7 +46,6 @@ export const compliancePosts: Post[] = [
     reviewed: REVIEWED,
     readingMinutes: 9,
     tags: ["Compliance", "UK"],
-    illustration: "tuck-end",
     services: ["food-packaging-design", "label-design"],
     sources: [
       { label: "GOV.UK: Food labelling and packaging", url: "https://www.gov.uk/food-labelling-and-packaging" },
@@ -73,7 +71,6 @@ export const compliancePosts: Post[] = [
     reviewed: REVIEWED,
     readingMinutes: 9,
     tags: ["Compliance", "Supplements", "USA"],
-    illustration: "label-bottle",
     services: ["supplement-label-design", "label-design"],
     sources: [
       { label: "FDA: Dietary Supplement Labeling Guide", url: "https://www.fda.gov/food/dietary-supplements-guidance-documents-regulatory-information/dietary-supplement-labeling-guide" },
@@ -98,7 +95,6 @@ export const compliancePosts: Post[] = [
     reviewed: REVIEWED,
     readingMinutes: 8,
     tags: ["Compliance", "Labelling"],
-    illustration: "tuck-end",
     services: ["food-packaging-design", "box-packaging-design"],
     sources: [
       { label: "16 CFR Part 500: FTC regulations under the Fair Packaging and Labeling Act (eCFR)", url: "https://www.ecfr.gov/current/title-16/chapter-I/subchapter-C/part-500" },
@@ -125,7 +121,6 @@ export const compliancePosts: Post[] = [
     reviewed: REVIEWED,
     readingMinutes: 9,
     tags: ["Compliance", "Alcohol", "USA"],
-    illustration: "label-bottle",
     services: ["wine-spirits-label-design", "beverage-packaging-design"],
     sources: [
       { label: "TTB: Labeling", url: "https://www.ttb.gov/labeling" },
@@ -150,7 +145,6 @@ export const compliancePosts: Post[] = [
     reviewed: REVIEWED,
     readingMinutes: 9,
     tags: ["Compliance", "Food", "USA"],
-    illustration: "tuck-end",
     services: ["food-packaging-design", "coffee-tea-packaging-design"],
     sources: [
       { label: "FDA: Food Labeling Guide", url: "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/guidance-industry-food-labeling-guide" },
@@ -175,7 +169,6 @@ export const compliancePosts: Post[] = [
     reviewed: REVIEWED,
     readingMinutes: 8,
     tags: ["Compliance", "Retail"],
-    illustration: "tuck-end",
     services: ["retail-packaging-design", "label-design"],
     sources: [
       { label: "GS1: EAN/UPC barcodes", url: "https://www.gs1.org/standards/barcodes/ean-upc" },
@@ -200,7 +193,6 @@ export const compliancePosts: Post[] = [
     reviewed: REVIEWED,
     readingMinutes: 9,
     tags: ["Compliance", "Cosmetics"],
-    illustration: "tuck-end",
     services: ["cosmetic-packaging-design", "skincare-packaging-design"],
     sources: [
       { label: "FDA: Cosmetics labeling regulations", url: "https://www.fda.gov/cosmetics/cosmetics-laws-regulations/cosmetics-labeling-regulations" },
@@ -226,7 +218,6 @@ export const compliancePosts: Post[] = [
     reviewed: REVIEWED,
     readingMinutes: 8,
     tags: ["Compliance", "Cosmetics"],
-    illustration: "label-bottle",
     services: ["cosmetic-packaging-design", "makeup-packaging-design"],
     sources: [
       { label: "European Commission: CosIng cosmetic ingredient database", url: "https://single-market-economy.ec.europa.eu/sectors/cosmetics/cosmetic-ingredient-database_en" },
@@ -251,7 +242,6 @@ export const compliancePosts: Post[] = [
     reviewed: REVIEWED,
     readingMinutes: 8,
     tags: ["Compliance", "Skincare"],
-    illustration: "label-bottle",
     services: ["skincare-packaging-design", "cosmetic-packaging-design"],
     sources: [
       { label: "FDA: Sunscreen, how to help protect your skin from the sun", url: "https://www.fda.gov/drugs/understanding-over-counter-medicines/sunscreen-how-help-protect-your-skin-sun" },
@@ -277,7 +267,6 @@ export const compliancePosts: Post[] = [
     reviewed: REVIEWED,
     readingMinutes: 9,
     tags: ["Compliance", "Food", "EU"],
-    illustration: "tuck-end",
     services: ["food-packaging-design", "label-design"],
     sources: [
       { label: "EUR-Lex: Regulation (EU) No 1169/2011 on food information to consumers", url: "https://eur-lex.europa.eu/eli/reg/2011/1169/oj" },
@@ -301,7 +290,6 @@ export const compliancePosts: Post[] = [
     reviewed: REVIEWED,
     readingMinutes: 8,
     tags: ["Compliance", "CBD", "Pharma"],
-    illustration: "tuck-end",
     services: ["cbd-packaging-design", "pharmaceutical-packaging-design"],
     sources: [
       { label: "CPSC: Poison Prevention Packaging Act", url: "https://www.cpsc.gov/Business--Manufacturing/Business-Education/Poison-Prevention-Packaging-Act" },
@@ -325,7 +313,6 @@ export const compliancePosts: Post[] = [
     reviewed: REVIEWED,
     readingMinutes: 9,
     tags: ["Compliance", "CBD"],
-    illustration: "label-bottle",
     services: ["cbd-packaging-design", "supplement-label-design"],
     sources: [
       { label: "FDA: Regulation of cannabis and cannabis-derived products, including CBD", url: "https://www.fda.gov/news-events/public-health-focus/fda-regulation-cannabis-and-cannabis-derived-products-including-cannabidiol-cbd" },
@@ -349,7 +336,6 @@ export const compliancePosts: Post[] = [
     reviewed: REVIEWED,
     readingMinutes: 8,
     tags: ["Compliance", "Sustainability"],
-    illustration: "shipping-carton",
     services: ["sustainable-packaging-design", "box-packaging-design"],
     sources: [
       { label: "FSC: Labels", url: "https://fsc.org/en/fsc-labels" },

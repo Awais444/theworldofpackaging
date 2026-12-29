@@ -331,7 +331,7 @@ type Finish = { icon: LucideIcon; slot: MediaSlotId; title: string; text: string
 // Anchors match the item ids on /finishes (slugify of the item name). Inserts have their own page.
 const finishes: Finish[] = [
   { icon: Sparkles, slot: "finish-foil-stamping", title: "Foil stamping", text: "Gold, silver or holographic foil pressed with a heated die.", bestFor: "luxury, cosmetics, gifts", href: "/finishes#foil-stamping", zoom: { scale: 1.7, origin: "72% 50%" } },
-  { icon: Stamp, slot: "finish-embossing", title: "Embossing", text: "Raised or debossed logos you can feel.", bestFor: "logos, rigid boxes, stationery", href: "/finishes#embossing-and-debossing" },
+  { icon: Stamp, slot: "finish-embossing", title: "Embossing", text: "Raised or debossed logos you can feel.", bestFor: "logos, rigid boxes, stationery", href: "/finishes#embossing-and-debossing", zoom: { scale: 1.6, origin: "48% 90%" } },
   { icon: Droplet, slot: "finish-spot-uv", title: "Spot UV", text: "Gloss highlights on a matte surface.", bestFor: "patterns, logos, tech", href: "/finishes#spot-uv" },
   { icon: Feather, slot: "finish-soft-touch", title: "Soft-touch", text: "Velvety lamination that resists scuffs.", bestFor: "cosmetics, skincare, retail", href: "/finishes#soft-touch-lamination", zoom: { scale: 2.2, origin: "62% 74%" } },
   { icon: SquareDashed, slot: "finish-window-patch", title: "Window patch", text: "Clear PET window to show the product.", bestFor: "food, soap, toys", href: "/finishes#window-patch", zoom: { scale: 1.25, origin: "52% 38%" } },

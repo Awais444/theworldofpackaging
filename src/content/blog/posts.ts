@@ -1,4 +1,3 @@
-import type { IllustrationKey } from "@/components/illustrations";
 import type { Faq } from "../rigidStyles";
 import { postMeta, type BlogCategoryId } from "./categories";
 import { compliancePosts } from "./compliancePosts";
@@ -13,7 +12,6 @@ export type PostInput = {
   date: string;
   readingMinutes: number;
   tags: string[];
-  illustration: IllustrationKey;
   /** Compliance guides (SEO plan Priority 2) carry a review date, sources and a disclaimer. */
   kind?: "compliance" | "guide";
   /** Page title before " | The World of Packaging" when it differs from the H1. */
@@ -39,7 +37,6 @@ const postInputs: PostInput[] = [
     date: "2026-10-01",
     readingMinutes: 4,
     tags: ["Rigid boxes", "Folding cartons"],
-    illustration: "magnetic-closed",
     services: ["box-packaging-design", "rigid-luxury-box-design"],
   },
   {
@@ -49,7 +46,6 @@ const postInputs: PostInput[] = [
     date: "2026-10-08",
     readingMinutes: 4,
     tags: ["Sizing", "Ordering"],
-    illustration: "tuck-end",
     services: ["box-packaging-design", "structural-dieline-design"],
   },
   {
@@ -59,7 +55,6 @@ const postInputs: PostInput[] = [
     date: "2026-10-15",
     readingMinutes: 4,
     tags: ["Collapsible", "Shipping"],
-    illustration: "collapsible-flat",
     services: ["rigid-luxury-box-design", "luxury-packaging-design"],
   },
   {
@@ -70,7 +65,6 @@ const postInputs: PostInput[] = [
     date: "2026-10-22",
     readingMinutes: 5,
     tags: ["Pricing", "Ordering"],
-    illustration: "tuck-end",
     services: ["box-packaging-design", "packaging-redesign"],
   },
   {
@@ -81,7 +75,6 @@ const postInputs: PostInput[] = [
     date: "2026-10-23",
     readingMinutes: 5,
     tags: ["Finishes", "Design"],
-    illustration: "magnetic-closed",
     services: ["luxury-packaging-design", "box-packaging-design"],
   },
   {
@@ -91,7 +84,6 @@ const postInputs: PostInput[] = [
     date: "2026-10-24",
     readingMinutes: 5,
     tags: ["Design", "Process"],
-    illustration: "brand-board",
     services: ["packaging-brand-strategy", "box-packaging-design"],
   },
   {
@@ -102,7 +94,6 @@ const postInputs: PostInput[] = [
     date: "2026-10-25",
     readingMinutes: 4,
     tags: ["Inserts", "Materials"],
-    illustration: "magnetic-open",
     services: ["rigid-luxury-box-design", "unboxing-packaging-design"],
   },
   {
@@ -113,7 +104,6 @@ const postInputs: PostInput[] = [
     date: "2026-10-26",
     readingMinutes: 5,
     tags: ["Shipping", "Rigid boxes"],
-    illustration: "shipping-carton",
     services: ["rigid-luxury-box-design", "amazon-packaging-design"],
   },
 ];
@@ -132,7 +122,7 @@ export const posts: Post[] = postInputs.map((p) => {
   const slugs = new Set(postInputs.map((p) => p.slug));
   const stray = Object.keys(postMeta).filter((s) => !slugs.has(s));
   if (stray.length) throw new Error(`content/blog/categories.ts lists unknown posts: ${stray.join(", ")}`);
-  const photos = posts.flatMap((p) => ("photo" in p.cover ? [p.cover.photo] : []));
+  const photos = posts.map((p) => p.cover.photo);
   const dupes = photos.filter((ph, i) => photos.indexOf(ph) !== i);
   if (dupes.length) throw new Error(`Blog covers reuse photos: ${dupes.join(", ")}`);
 }

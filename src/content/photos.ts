@@ -1,6 +1,6 @@
 /**
  * Project photos from the first batch (public/images/...). Ownership is not yet confirmed: see CONTENT_TODO.md. Each exists at 2400px (`.webp`)
- * and 1200px (`-1200.webp`, used for cards). Never used on /blog: posts keep their illustrations.
+ * and 1200px (`-1200.webp`, used for cards). Never used on /blog: posts use STOCK covers.
  */
 export type Photo = {
   file: string;
@@ -110,6 +110,29 @@ export const STOCK = {
   kraftSachets: { file: "/images/design/kraft-coffee-sachets", alt: "Three kraft paper coffee sachets with printed flavour labels beside a pink vase" },
   coffeeBagsBrick: { file: "/images/design/coffee-bags-brick", alt: "Two white coffee bags with a leaf print against a brick wall" },
   serumBlackYellow: { file: "/images/printed/serum-cartons-black-yellow", alt: "Black and yellow serum cartons around a matching bottle" },
+  // Batch 4: Unsplash, free commercial licence, downloaded 2026-12-29 (sources in CONTENT_TODO.md section 5)
+  drawerTea: { file: "/images/rigid/kraft-drawer-box-tea-open", alt: "Kraft drawer box pulled open with paper sachets of tea inside" },
+  drawerTeaSachet: { file: "/images/rigid/kraft-drawer-box-tea-sachet", alt: "Kraft drawer box with a tea sachet standing in the open tray" },
+  drawerRound: { file: "/images/rigid/round-drawer-box-top-window", alt: "Round copper-textured gift box with three pull-out drawers and a round panel in the lid" },
+  bookChocolates: { file: "/images/rigid/book-style-chocolate-box", alt: "Book style box of assorted chocolates with the hinged cover open" },
+  bookOpening: { file: "/images/rigid/book-style-box-opening", alt: "Hands opening a black book style presentation box", position: "50% 45%" },
+  neckBlack: { file: "/images/rigid/shoulder-neck-box-black-gold", alt: "Black shoulder-neck box with a gold band between lid and base", position: "50% 70%" },
+  neckWhite: { file: "/images/rigid/shoulder-neck-box-white-gold", alt: "White shoulder-neck box with a gold band between lid and base", position: "50% 70%" },
+  neckPerfume: { file: "/images/rigid/shoulder-neck-perfume-box-open", alt: "White perfume box open to show a raised gold inner neck and fitted tray", position: "55% 50%" },
+  pillowPair: { file: "/images/printed/white-pillow-boxes", alt: "Two white pillow boxes on a green background" },
+  pillowRibbon: { file: "/images/printed/pillow-box-ribbon", alt: "White pillow box tied with a peach ribbon", position: "50% 45%" },
+  shipTape: { file: "/images/printed/shipping-box-orange-tape", alt: "Brown corrugated shipping box sealed with orange tape" },
+  shipOpen: { file: "/images/printed/shipping-box-open-flaps", alt: "Open corrugated shipping box with its flaps folded out" },
+  shipStack: { file: "/images/printed/shipping-boxes-blank-labels", alt: "Two stacked corrugated boxes with blank white labels" },
+  gableMooncake: { file: "/images/printed/gable-box-mooncake", alt: "Printed carry box with a handle beside mooncakes on a window sill" },
+  embossCover: { file: "/images/design/embossed-white-cover", alt: "White cover with a blind embossed title and emblem" },
+  watchBlack: { file: "/images/industries/black-watch-gift-box", alt: "Black chronograph watch in a black gift box" },
+  watchGold: { file: "/images/industries/gold-watch-blue-box", alt: "Gold chronograph watch in an open navy gift box", position: "50% 75%" },
+  necklaceBox: { file: "/images/industries/heart-necklace-gift-box", alt: "Heart pendant necklace in an open lid and base gift box with a black insert" },
+  earringsBox: { file: "/images/industries/origami-earrings-gift-box", alt: "Origami crane earrings on a white card in a black gift box", position: "50% 55%" },
+  shoeBox: { file: "/images/industries/kraft-shoe-box-loafers", alt: "Kraft shoe box with its lid off beside black loafers" },
+  dogTreats: { file: "/images/industries/dog-treat-pouch", alt: "Kraft pouch of dog treats with a clear window, lying on grass" },
+  babyCare: { file: "/images/industries/baby-care-packs-toys", alt: "Printed baby care packs beside a stacking toy and a rubber duck" },
 } satisfies Record<string, Photo>;
 
 /**

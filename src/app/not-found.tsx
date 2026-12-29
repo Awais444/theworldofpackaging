@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { quoteHref } from "@/content/navigation";
-import { MagneticBoxOpen } from "@/components/illustrations";
+import { Media } from "@/components/media/Media";
 import { Button } from "@/components/ui/Button";
 import { Highlight } from "@/components/ui/Highlight";
 
@@ -27,9 +27,7 @@ export default function NotFound() {
           </Button>
         </div>
       </div>
-      <div className="aspect-[4/3] rounded-3xl bg-blue-50 p-[6%]" aria-hidden="true">
-        <MagneticBoxOpen />
-      </div>
+      <Media slot="rigid-magnetic-closure-hero" sizes="(min-width: 1024px) 45vw, 90vw" />
     </section>
   );
 }

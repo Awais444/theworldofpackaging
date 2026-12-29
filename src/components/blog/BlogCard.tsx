@@ -1,58 +1,18 @@
-import { Accessibility, Barcode, Calculator, FileCheck2, Globe, Layers, PackageOpen, Receipt, Ruler, Scissors, Search, ShieldCheck, Ship, SwatchBook, TriangleAlert, type LucideIcon } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
-import { getBlogCategory, type CoverIcon } from "@/content/blog/categories";
+import { getBlogCategory } from "@/content/blog/categories";
 import type { Post } from "@/content/blog/posts";
-import { STOCK } from "@/content/photos";
+import { STOCK, type Photo } from "@/content/photos";
 import { cn } from "@/lib/utils";
-
-const ICONS: Record<CoverIcon, LucideIcon> = {
-  barcode: Barcode,
-  shield: ShieldCheck,
-  accessibility: Accessibility,
-  alert: TriangleAlert,
-  layers: Layers,
-  calculator: Calculator,
-  receipt: Receipt,
-  search: Search,
-  scissors: Scissors,
-  "file-check": FileCheck2,
-  swatches: SwatchBook,
-  ruler: Ruler,
-  fold: PackageOpen,
-  ship: Ship,
-  globe: Globe,
-};
 
 const dateFmt = new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "short", year: "numeric" });
 
-/** Card cover (aspect 16/10): a stock photo, or a light generated cover with the category icon and short title. */
+/** Card cover (aspect 16/10): the post's stock photo. */
 export function BlogCover({ post, sizes, priority = false, className }: { post: Post; sizes: string; priority?: boolean; className?: string }) {
-  const color = getBlogCategory(post.category)!.color;
-  const cover = post.cover;
+  const photo: Photo = STOCK[post.cover.photo];
   return (
     <div className={cn("relative aspect-[16/10] overflow-hidden rounded-2xl bg-silver-100", className)}>
-      {"photo" in cover ? (
-        <Image
-          src={`${STOCK[cover.photo].file}-1200.webp`}
-          alt={STOCK[cover.photo].alt}
-          fill
-          sizes={sizes}
-          priority={priority}
-          className="object-cover transition-transform duration-500 group-hover:scale-[1.04]"
-        />
-      ) : (
-        // Generated cover (no fitting photo): light silver panel, a soft corner shape and the icon in the category
-        // colour, the short title in ink. Decorative (the card has the title), so screen readers skip it.
-        <div aria-hidden="true" className="absolute inset-0 flex flex-col justify-between bg-silver-50 p-[7%] text-ink-900">
-          <span className="absolute -right-[14%] -top-[30%] aspect-square w-[58%] rounded-full opacity-[0.14]" style={{ background: color }} />
-          {(() => {
-            const Icon = ICONS[cover.icon];
-            return <Icon className="relative h-10 w-10 transition-transform duration-500 group-hover:scale-[1.08]" strokeWidth={1.75} style={{ color }} />;
-          })()}
-          <span className="relative max-w-[85%] font-heading text-[clamp(18px,2vw,24px)] font-bold leading-tight">{cover.short}</span>
-        </div>
-      )}
+      <Image src={`${photo.file}-1200.webp`} alt={photo.alt} fill sizes={sizes} priority={priority} style={{ objectPosition: photo.position }} className="object-cover transition-transform duration-500 group-hover:scale-[1.04]" />
     </div>
   );
 }

@@ -26,7 +26,7 @@ export const materialsPage: OptionPageContent = {
   intro: "The material sets how a box feels, how well it protects and what it costs to ship. Rigid boxes use greyboard, usually 1.5 to 3 mm, wrapped in printed, specialty, linen or leatherette paper. Folding cartons use SBS paperboard or kraft, and mailers and shipping boxes use corrugated board such as E-flute or B-flute. Ask us about recycled board options. Here is what we work with and when to use it.",
   metaTitle: "Packaging Materials for Boxes",
   metaDescription: "Rigid greyboard 1.5–3 mm, SBS paperboard, kraft, E- and B-flute corrugated, specialty papers, linen and leatherette wraps.",
-  slot: "collapsible-flat",
+  slot: "printed-mailer-hero",
   groups: [
     {
       title: "Structural boards",
@@ -81,7 +81,7 @@ export const finishesPage: OptionPageContent = {
   intro: "Finishes are the effects added after printing that make a box look and feel premium. The most common are foil stamping, embossing and debossing, spot UV, and matte, gloss or soft-touch lamination. Window patches, ribbons and magnets add function as well as looks. Two or three finishes together usually work best, for example soft-touch lamination with gold foil on the logo. Each one adds cost, so choose the ones your customer will notice.",
   metaTitle: "Box Finishes and Print Effects",
   metaDescription: "Foil stamping, embossing and debossing, spot UV, matte and gloss lamination, soft-touch, window patches, ribbons and magnets.",
-  slot: "rigid-magnetic-closure-gallery-4",
+  slot: "rigid-magnetic-closure-hero",
   groups: [
     {
       title: "Print finishes",

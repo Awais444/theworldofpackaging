@@ -11,7 +11,6 @@ export const guidePosts: Post[] = [
     date: "2026-12-21",
     readingMinutes: 9,
     tags: ["Design", "Inspiration"],
-    illustration: "brand-board",
     services: ["box-packaging-design", "food-packaging-design", "luxury-packaging-design", "snack-packaging-design"],
     faqs: [
       { q: "How do I come up with packaging design ideas?", a: "Start with where the product is sold, what the pack must say and your budget per unit. Then collect ten packs you like, note what you like about each, and build on whatever repeats." },
@@ -30,7 +29,6 @@ export const guidePosts: Post[] = [
     date: "2026-11-24",
     readingMinutes: 7,
     tags: ["Ordering", "Canada"],
-    illustration: "press-machine",
     services: ["box-packaging-design", "label-design"],
     sources: [
       { label: "Canada Border Services Agency: Importing commercial goods into Canada", url: "https://www.cbsa-asfc.gc.ca/import/menu-eng.html" },
@@ -52,7 +50,6 @@ export const guidePosts: Post[] = [
     date: "2026-10-28",
     readingMinutes: 9,
     tags: ["Pricing", "Design"],
-    illustration: "brand-board",
     services: ["box-packaging-design", "packaging-redesign"],
     faqs: [
       { q: "Why do packaging design quotes vary so much?", a: "Because scope varies: the number of concepts, SKUs, revision rounds, structural work, research and file preparation all change the effort involved." },
@@ -70,7 +67,6 @@ export const guidePosts: Post[] = [
     date: "2026-10-28",
     readingMinutes: 9,
     tags: ["Production", "Artwork"],
-    illustration: "dieline-flat",
     services: ["structural-dieline-design", "box-packaging-design"],
     faqs: [
       { q: "What is a dieline in packaging?", a: "A flat technical drawing of a box or label that shows where it will be cut, folded, glued and printed." },
@@ -90,7 +86,6 @@ export const guidePosts: Post[] = [
     date: "2026-10-28",
     readingMinutes: 9,
     tags: ["Design", "Strategy"],
-    illustration: "brand-board",
     services: ["packaging-redesign", "packaging-brand-strategy"],
     faqs: [
       { q: "How often should packaging be redesigned?", a: "There is no fixed cycle. Redesign when something has changed: your market, channels, costs, range or positioning." },
@@ -110,7 +105,6 @@ export const guidePosts: Post[] = [
     date: "2026-10-28",
     readingMinutes: 9,
     tags: ["E-commerce", "Design"],
-    illustration: "mailer-box",
     services: ["unboxing-packaging-design", "subscription-box-design"],
     faqs: [
       { q: "What is unboxing experience design?", a: "Planning what a customer sees, touches and reads, in order, when they open a package, then designing the packaging to deliver it." },
@@ -130,7 +124,6 @@ export const guidePosts: Post[] = [
     date: "2026-10-28",
     readingMinutes: 9,
     tags: ["Design", "Accessibility"],
-    illustration: "tuck-end",
     services: ["label-design", "retail-packaging-design"],
     faqs: [
       { q: "What is accessible packaging?", a: "Packaging that people with different abilities, including low vision, limited dexterity or cognitive differences, can identify, open and use." },
@@ -150,7 +143,6 @@ export const guidePosts: Post[] = [
     date: "2026-10-28",
     readingMinutes: 9,
     tags: ["Artwork", "Production"],
-    illustration: "dieline-flat",
     services: ["box-packaging-design", "label-design"],
     faqs: [
       { q: "What file format do printers want for packaging?", a: "Usually a press-ready PDF, often PDF/X, built on the printer's dieline. Many also accept the native Illustrator file with fonts outlined and images linked." },
@@ -170,7 +162,6 @@ export const guidePosts: Post[] = [
     date: "2026-10-28",
     readingMinutes: 9,
     tags: ["Artwork", "Colour"],
-    illustration: "press-machine",
     services: ["box-packaging-design", "luxury-packaging-design", "label-design", "bottle-label-design", "packaging-range-design"],
     faqs: [
       { q: "What is the difference between Pantone and CMYK?", a: "CMYK builds colours from four process inks printed as dots. Pantone spot colours are premixed inks printed as a solid colour, giving more consistent and sometimes brighter results." },
@@ -190,7 +181,6 @@ export const guidePosts: Post[] = [
     date: "2026-10-27",
     readingMinutes: 9,
     tags: ["Materials", "Rigid boxes"],
-    illustration: "lid-and-base",
     services: ["box-packaging-design", "structural-dieline-design"],
     faqs: [
       { q: "What is the difference between gsm and points?", a: "Gsm measures weight per square metre; points measure thickness in thousandths of an inch. They are related but not interchangeable, because density varies between grades." },
@@ -210,7 +200,6 @@ export const guidePosts: Post[] = [
     date: "2026-10-28",
     readingMinutes: 9,
     tags: ["Materials", "Strategy"],
-    illustration: "label-bottle",
     services: ["bottle-label-design", "beverage-packaging-design"],
     faqs: [
       { q: "Which is more sustainable: glass, plastic or aluminium?", a: "It depends on weight, recycled content, transport distance and local recycling. Glass is heavy to ship; aluminium is light and widely recycled; plastic is light but recycling rates vary by type and region." },
@@ -230,7 +219,6 @@ export const guidePosts: Post[] = [
     date: "2026-10-28",
     readingMinutes: 9,
     tags: ["Materials", "Strategy"],
-    illustration: "magnetic-closed",
     services: ["pouch-packaging-design", "box-packaging-design"],
     faqs: [
       { q: "What is flexible packaging?", a: "Packaging that changes shape when filled or handled, such as pouches, bags, sachets, wraps and films." },
@@ -250,7 +238,6 @@ export const guidePosts: Post[] = [
     date: "2026-10-28",
     readingMinutes: 10,
     tags: ["Flexible packaging", "Design"],
-    illustration: "shipping-stack",
     services: ["pouch-packaging-design", "coffee-tea-packaging-design"],
     faqs: [
       { q: "What is a stand-up pouch?", a: "A flexible pouch with a folded bottom gusset that opens when filled, so the pouch stands upright on a shelf." },
@@ -270,7 +257,6 @@ export const guidePosts: Post[] = [
     date: "2026-10-28",
     readingMinutes: 10,
     tags: ["Labels", "Design"],
-    illustration: "label-bottle",
     services: ["bottle-label-design", "label-design"],
     faqs: [
       { q: "How do I measure a bottle for a label?", a: "Measure the height of the flat or gently curved label area and the circumference, then subtract space for the seam or gap. Your label printer or container supplier can provide templates." },
@@ -290,7 +276,6 @@ export const guidePosts: Post[] = [
     date: "2026-10-28",
     readingMinutes: 9,
     tags: ["Labels", "Materials"],
-    illustration: "label-bottle",
     services: ["label-design", "beverage-packaging-design", "bottle-label-design", "sleeve-wrap-design", "wine-spirits-label-design"],
     faqs: [
       { q: "What is a shrink sleeve label?", a: "A printed film tube that is placed over a container and shrunk with heat to fit its shape, giving full 360° coverage." },
@@ -310,7 +295,6 @@ export const guidePosts: Post[] = [
     date: "2026-10-28",
     readingMinutes: 10,
     tags: ["E-commerce", "Amazon"],
-    illustration: "mailer-box",
     services: ["amazon-packaging-design", "3d-packaging-mockups"],
     faqs: [
       { q: "Does Amazon have packaging requirements for FBA?", a: "Yes. Amazon publishes packaging and prep requirements for products sent to its fulfilment centres. They change over time, so check Seller Central before shipping." },
@@ -330,7 +314,6 @@ export const guidePosts: Post[] = [
     date: "2026-10-28",
     readingMinutes: 10,
     tags: ["Startups", "Strategy"],
-    illustration: "brand-board",
     services: ["box-packaging-design", "private-label-packaging-design"],
     faqs: [
       { q: "How much should a startup spend on packaging?", a: "There is no fixed percentage. Base it on your price point, channel and how much the packaging does to sell the product." },
@@ -350,7 +333,6 @@ export const guidePosts: Post[] = [
     date: "2026-10-28",
     readingMinutes: 10,
     tags: ["Design", "Process"],
-    illustration: "brand-board",
     services: ["box-packaging-design", "packaging-brand-strategy"],
     faqs: [
       { q: "How long does the packaging design process take?", a: "It depends on scope and approvals. A single product with an existing brand can move quickly; a new brand with a large range takes longer. Your quote should include a timeline." },
@@ -370,7 +352,6 @@ export const guidePosts: Post[] = [
     date: "2026-10-28",
     readingMinutes: 10,
     tags: ["Design", "Strategy"],
-    illustration: "tuck-end",
     services: ["packaging-redesign", "box-packaging-design", "label-design", "cosmetic-packaging-design", "food-packaging-design"],
     faqs: [
       { q: "What is the most common packaging design mistake?", a: "Unclear hierarchy: trying to say everything on the front, so shoppers cannot quickly see what the product is or why to buy it." },
@@ -390,7 +371,6 @@ export const guidePosts: Post[] = [
     date: "2026-10-28",
     readingMinutes: 10,
     tags: ["Design", "Typography"],
-    illustration: "brand-board",
     services: ["label-design", "luxury-packaging-design"],
     faqs: [
       { q: "How many fonts should packaging use?", a: "Usually one or two typefaces, with a few weights. More can look cluttered and inconsistent." },
@@ -410,7 +390,6 @@ export const guidePosts: Post[] = [
     date: "2026-10-28",
     readingMinutes: 10,
     tags: ["Design", "Colour"],
-    illustration: "brand-board",
     services: ["packaging-brand-strategy", "retail-packaging-design"],
     faqs: [
       { q: "Do colours have fixed meanings on packaging?", a: "No. Associations vary by culture, category and context. Use colour meanings as starting points, then test with your customers." },
@@ -430,7 +409,6 @@ export const guidePosts: Post[] = [
     date: "2026-10-28",
     readingMinutes: 10,
     tags: ["Luxury", "Design"],
-    illustration: "magnetic-open",
     services: ["luxury-packaging-design", "box-packaging-design"],
     faqs: [
       { q: "What makes packaging feel luxurious?", a: "Weight, rigidity, fine materials, precise finishes, restraint in design and a considered opening experience." },
@@ -450,7 +428,6 @@ export const guidePosts: Post[] = [
     date: "2026-10-28",
     readingMinutes: 10,
     tags: ["Private label", "Strategy"],
-    illustration: "label-bottle",
     services: ["private-label-packaging-design", "label-design", "supplement-label-design", "cosmetic-packaging-design"],
     faqs: [
       { q: "What is private label packaging?", a: "Packaging that carries your brand on a product made by a third-party manufacturer, often from their existing formulas or products." },
@@ -470,7 +447,6 @@ export const guidePosts: Post[] = [
     date: "2026-10-28",
     readingMinutes: 10,
     tags: ["International", "Strategy"],
-    illustration: "world-map",
     services: ["label-design", "box-packaging-design"],
     faqs: [
       { q: "Can I use the same packaging in every country?", a: "Sometimes, but regulations, languages, units and retailer requirements often differ. Many brands use a shared front design with market-specific back panels or labels." },
@@ -490,7 +466,6 @@ export const guidePosts: Post[] = [
     date: "2026-10-28",
     readingMinutes: 10,
     tags: ["Retail", "Design"],
-    illustration: "display-box",
     services: ["retail-packaging-design", "packaging-redesign"],
     faqs: [
       { q: "What is shelf impact?", a: "How well a product gets noticed and chosen on a retail shelf, compared with the products around it." },
@@ -510,7 +485,6 @@ export const guidePosts: Post[] = [
     date: "2026-10-28",
     readingMinutes: 10,
     tags: ["Ordering", "Strategy"],
-    illustration: "press-machine",
     services: ["box-packaging-design", "packaging-brand-strategy", "private-label-packaging-design", "retail-packaging-design", "packaging-range-design"],
     faqs: [
       { q: "Should I hire a packaging designer or a general graphic designer?", a: "Packaging needs specialist knowledge of dielines, materials, print processes and regulations. A designer with packaging experience reduces risk." },
@@ -530,7 +504,6 @@ export const guidePosts: Post[] = [
     date: "2026-10-28",
     readingMinutes: 10,
     tags: ["Strategy", "Ordering"],
-    illustration: "shipping-carton",
     services: ["box-packaging-design", "structural-dieline-design"],
     faqs: [
       { q: "What is stock packaging?", a: "Ready-made boxes, containers, pouches and mailers in standard sizes and colours, available in small quantities." },

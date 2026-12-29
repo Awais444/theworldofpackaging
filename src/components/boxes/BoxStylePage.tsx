@@ -7,7 +7,7 @@ import { guidesForBox, servicesForBox } from "@/content/linking";
 import { GuideCards } from "@/components/sections/RelatedLinks";
 import { RelatedWork } from "@/components/sections/RelatedWork";
 import { relatedWork } from "@/content/caseStudies";
-import { getMedia } from "@/content/media";
+import { getMedia, withPhotos } from "@/content/media";
 import { orderSteps } from "@/content/boxDetails";
 import { getIndustry } from "@/content/industries";
 import { quoteHref } from "@/content/navigation";
@@ -35,7 +35,10 @@ const featureIcons: LucideIcon[] = [Sparkles, ShieldCheck, Gift, Wrench];
 /** Box style page (CLAUDE.md §7.1), shared by rigid and printed styles. */
 export function BoxStylePage({ box }: { box: BoxView }) {
   const hub = box.kind === "rigid" ? { label: "Rigid Boxes", href: "/rigid-boxes" } : { label: "Printed Boxes", href: "/printed-boxes" };
-  const gallerySlots = box.slots.slice(0, 5);
+  const photos = withPhotos(box.slots);
+  // A style with no photos yet shows its single hero slot.
+  const gallerySlots = photos.length ? photos.slice(0, 5) : box.slots.slice(0, 1);
+  const details = photos.filter((s) => s !== box.slots[0]);
   const quote = `${quoteHref}?box=${box.slug}`;
   const designFor = servicesForBox(`${box.kind}:${box.slug}`);
 
@@ -141,16 +144,18 @@ export function BoxStylePage({ box }: { box: BoxView }) {
       </Section>
 
       {/* 5. Gallery */}
+      {details.length > 1 && (
       <Section bg="blue-50">
         <FadeIn>
           <SectionHeader eyebrow="Gallery" title="See the details" highlight="details" />
         </FadeIn>
         <div className="mt-12 grid grid-cols-2 gap-4 md:gap-6 lg:grid-cols-3">
-          {box.slots.slice(1, 7).map((s) => (
+          {details.map((s) => (
             <Media key={s} slot={s} panel="white" sizes="(min-width: 1024px) 33vw, 50vw" />
           ))}
         </div>
       </Section>
+      )}
 
       {/* 6–7. Specs and industries */}
       <Section>

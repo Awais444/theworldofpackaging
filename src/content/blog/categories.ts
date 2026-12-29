@@ -2,8 +2,7 @@ import { STOCK } from "../photos";
 
 /*
  * Blog categories and the one primary category of every post, plus each post's card cover.
- * Covers use STOCK photos only (generic, never our clients' work and never third-party brands);
- * posts without a fitting stock photo get a generated cover (category colour + icon + short title).
+ * Covers use STOCK photos only (generic, never our clients' work and never third-party brands).
  * Every post has a distinct cover.
  */
 
@@ -87,69 +86,66 @@ export const blogCategories: BlogCategory[] = [
   },
 ];
 
-/** Icons available for generated covers (mapped to lucide icons in components/blog/BlogCover.tsx). */
-export type CoverIcon = "barcode" | "shield" | "accessibility" | "alert" | "layers" | "calculator" | "receipt" | "search" | "scissors" | "file-check" | "swatches" | "ruler" | "fold" | "ship" | "globe";
-
-type Cover = { photo: keyof typeof STOCK } | { icon: CoverIcon; short: string };
+type Cover = { photo: keyof typeof STOCK };
 
 /** Primary category and card cover for every post. Featured posts lead the /blog hub. */
 export const postMeta: Record<string, { category: BlogCategoryId; cover: Cover; featured?: boolean }> = {
   // Labelling & Compliance
-  "canadian-packaging-labelling-requirements": { category: "labelling-compliance", cover: { icon: "globe", short: "Canadian bilingual labels" } },
+  "canadian-packaging-labelling-requirements": { category: "labelling-compliance", cover: { photo: "greenCartonsStack" } },
   "uk-packaging-labelling-requirements": { category: "labelling-compliance", cover: { photo: "cartonAtShelf" } },
   "supplement-facts-label-requirements": { category: "labelling-compliance", cover: { photo: "flatBottomPouches" } },
   "net-weight-on-packaging": { category: "labelling-compliance", cover: { photo: "coffeeWhite" } },
   "alcohol-label-requirements-ttb-cola": { category: "labelling-compliance", cover: { photo: "ginBottle" } },
   "us-food-label-requirements": { category: "labelling-compliance", cover: { photo: "chipsBag" } },
-  "barcodes-on-packaging-upc-ean": { category: "labelling-compliance", cover: { icon: "barcode", short: "UPC vs EAN barcodes" } },
+  "barcodes-on-packaging-upc-ean": { category: "labelling-compliance", cover: { photo: "coffeeShopShelf" } },
   "cosmetic-labelling-requirements": { category: "labelling-compliance", cover: { photo: "pinkSet" } },
   "inci-ingredient-list-cosmetics": { category: "labelling-compliance", cover: { photo: "gelTube" } },
   "sunscreen-spf-packaging-requirements": { category: "labelling-compliance", cover: { photo: "pumpBottle" } },
   "eu-food-labelling-rules": { category: "labelling-compliance", cover: { photo: "cookiePouches" } },
-  "child-resistant-packaging-requirements": { category: "labelling-compliance", cover: { icon: "shield", short: "Child-resistant packaging" } },
+  "child-resistant-packaging-requirements": { category: "labelling-compliance", cover: { photo: "serumJar" } },
   "cbd-packaging-requirements": { category: "labelling-compliance", cover: { photo: "cbdCartonsGrid" } },
   "fsc-sustainable-packaging-certifications": { category: "labelling-compliance", cover: { photo: "whiteCartonBotanical" } },
   // Packaging Design
   "how-to-brief-a-packaging-designer": { category: "packaging-design", cover: { photo: "brochure" } },
   "packaging-redesign-guide": { category: "packaging-design", cover: { photo: "amberCartons" } },
-  "accessible-packaging-design": { category: "packaging-design", cover: { icon: "accessibility", short: "Accessible packaging" } },
+  "accessible-packaging-design": { category: "packaging-design", cover: { photo: "maskBox" } },
   "stand-up-pouch-design-guide": { category: "packaging-design", cover: { photo: "gummyPouches" } },
   "bottle-jar-label-design-guide": { category: "packaging-design", cover: { photo: "salveJars" } },
   "packaging-design-ideas": { category: "packaging-design", cover: { photo: "chocolateBird" } },
   "packaging-design-process": { category: "packaging-design", cover: { photo: "serumIllustrated" }, featured: true },
-  "packaging-design-mistakes": { category: "packaging-design", cover: { icon: "alert", short: "Design mistakes to avoid" } },
+  "packaging-design-mistakes": { category: "packaging-design", cover: { photo: "tealCartons" } },
   "typography-in-packaging-design": { category: "packaging-design", cover: { photo: "tuckBoxes" } },
   "colour-psychology-in-packaging": { category: "packaging-design", cover: { photo: "capsuleSachets" } },
-  "luxury-packaging-what-makes-premium-work": { category: "packaging-design", cover: { photo: "navyMagnetic" } },
+  "luxury-packaging-what-makes-premium-work": { category: "packaging-design", cover: { photo: "serumPump" } },
   "packaging-design-for-retail-shelf-impact": { category: "packaging-design", cover: { photo: "retailShelf" } },
   // Materials & Finishes
   "box-finishes-explained": { category: "materials-finishes", cover: { photo: "pinkCartons" } },
-  "eva-vs-card-inserts": { category: "materials-finishes", cover: { icon: "layers", short: "EVA vs card inserts" } },
+  "eva-vs-card-inserts": { category: "materials-finishes", cover: { photo: "sweetsBox" } },
   "choosing-board-thickness": { category: "materials-finishes", cover: { photo: "candleLidBox" } },
   "glass-vs-plastic-vs-aluminium-packaging": { category: "materials-finishes", cover: { photo: "hempBottles" } },
   "flexible-vs-rigid-packaging": { category: "materials-finishes", cover: { photo: "coffeePouchKraft" } },
   "shrink-sleeve-vs-pressure-sensitive-labels": { category: "materials-finishes", cover: { photo: "shampooBottles" } },
   "rigid-vs-folding-carton-boxes": { category: "materials-finishes", cover: { photo: "bowTieBoxes" } },
   // Cost & Strategy
-  "choosing-custom-packaging-supplier-canada": { category: "cost-strategy", cover: { icon: "ship", short: "Choosing a supplier in Canada" } },
-  "packaging-cost-guide": { category: "cost-strategy", cover: { icon: "calculator", short: "What custom boxes cost" } },
-  "packaging-design-cost": { category: "cost-strategy", cover: { icon: "receipt", short: "Packaging design cost" }, featured: true },
+  "choosing-custom-packaging-supplier-canada": { category: "cost-strategy", cover: { photo: "whiteCartonsBasket" } },
+  "packaging-cost-guide": { category: "cost-strategy", cover: { photo: "kraftMailer" } },
+  "packaging-design-cost": { category: "cost-strategy", cover: { photo: "arganCartons" }, featured: true },
   "packaging-design-for-startups": { category: "cost-strategy", cover: { photo: "proteinBars" } },
   "private-label-packaging-guide": { category: "cost-strategy", cover: { photo: "dropperCarton" } },
-  "how-to-choose-packaging-designer-printer": { category: "cost-strategy", cover: { icon: "search", short: "Choosing a designer or printer" } },
+  "how-to-choose-packaging-designer-printer": { category: "cost-strategy", cover: { photo: "homeFragrance" } },
   "custom-vs-stock-packaging": { category: "cost-strategy", cover: { photo: "waveCartons" } },
   // E-commerce & Unboxing
   "unboxing-experience-design": { category: "ecommerce-unboxing", cover: { photo: "tealMailer" }, featured: true },
   "amazon-fba-packaging-guide": { category: "ecommerce-unboxing", cover: { photo: "mailerBag" } },
   // Printing & Production
-  "what-is-a-dieline": { category: "printing-production", cover: { icon: "scissors", short: "What is a dieline?" } },
-  "print-ready-packaging-files": { category: "printing-production", cover: { icon: "file-check", short: "Print-ready files" } },
-  "pantone-vs-cmyk-packaging": { category: "printing-production", cover: { icon: "swatches", short: "Pantone vs CMYK" } },
-  "how-to-measure-box-size": { category: "printing-production", cover: { icon: "ruler", short: "Measure your box size" } },
+  "what-is-a-dieline": { category: "printing-production", cover: { photo: "whiteCarton" } },
+  "print-ready-packaging-files": { category: "printing-production", cover: { photo: "espressoBag" } },
+  "pantone-vs-cmyk-packaging": { category: "printing-production", cover: { photo: "cosmeticTubes" } },
+  "how-to-measure-box-size": { category: "printing-production", cover: { photo: "minimalCandleCarton" } },
   // Shipping & Export
-  "collapsible-rigid-boxes-explained": { category: "shipping-export", cover: { icon: "fold", short: "Collapsible rigid boxes" } },
+  "collapsible-rigid-boxes-explained": { category: "shipping-export", cover: { photo: "navyMagnetic" } },
   "shipping-rigid-boxes-internationally": { category: "shipping-export", cover: { photo: "floralMailer" } },
-  "packaging-for-international-markets": { category: "shipping-export", cover: { icon: "globe", short: "International markets" } },
+  "packaging-for-international-markets": { category: "shipping-export", cover: { photo: "coffeePouchesYellow" } },
 };
 
 export const getBlogCategory = (id: string) => blogCategories.find((c) => c.id === id);

@@ -111,10 +111,11 @@ All 10 are live in `src/content/caseStudies.ts` (placeholder: false). For each, 
 
 ## 5. Media
 
-- [ ] Confirm licence (e.g. Unsplash free licence) for all stock photos in public/images. Stock files are listed as `STOCK` in `src/content/photos.ts`: generic category visuals, never shown as our work, never on /work, testimonials or /blog.
+- [ ] Confirm licence (e.g. Unsplash free licence) for all stock photos in public/images. Stock files are listed as `STOCK` in `src/content/photos.ts`: generic category visuals, never shown as our work, never on /work or testimonials. Blog covers use `STOCK` only.
   - Batch 1 (images.rar): 22 photos plus 3 extras (serum pump bottle, dropper bottle + carton, gel cleanser tube).
   - Batch 2 (Images 2.rar): 15 main photos (`STOCK`, "Batch 2") and 7 secondary photos (`SECONDARY`).
   - Batch 3 (portfolio images.rar): 33 main photos (`STOCK`, "Batch 3") and 3 secondary photos. Not used: 25c36eaa and its duplicate 6cf25526 (MISSHA, a well-known retail brand).
+  - Batch 4 (Unsplash licence, 2026-12-29): `rigid/kraft-drawer-box-tea-open` https://unsplash.com/photos/olOpCuDgWm0, `rigid/kraft-drawer-box-tea-sachet` https://unsplash.com/photos/8yiBxsbTbDE, `rigid/round-drawer-box-top-window` https://unsplash.com/photos/iBjjuCzCOlQ, `rigid/book-style-chocolate-box` https://unsplash.com/photos/2TN8bSoWWeA, `rigid/book-style-box-opening` https://unsplash.com/photos/zFQsYBQDXM8, `rigid/shoulder-neck-box-black-gold` https://unsplash.com/photos/cx1ZhZ-T3Uw, `rigid/shoulder-neck-box-white-gold` https://unsplash.com/photos/G4Ozv0yB2KY, `rigid/shoulder-neck-perfume-box-open` https://unsplash.com/photos/7RFCZTuZDSI, `printed/white-pillow-boxes` https://unsplash.com/photos/txp3QmEfIMI, `printed/pillow-box-ribbon` https://unsplash.com/photos/e-tX3uIby-g, `printed/shipping-box-orange-tape` https://unsplash.com/photos/_My6Tbu09ks, `printed/shipping-box-open-flaps` https://unsplash.com/photos/HSxsGeMLlO4, `printed/shipping-boxes-blank-labels` https://unsplash.com/photos/jpQs15STZZ4, `printed/gable-box-mooncake` https://unsplash.com/photos/esYD6Fi3exY, `design/embossed-white-cover` https://unsplash.com/photos/6cfzNWD_KUo, `industries/black-watch-gift-box` https://unsplash.com/photos/FheUCRSbizY, `industries/gold-watch-blue-box` https://unsplash.com/photos/nJaRLGPIQu4, `industries/heart-necklace-gift-box` https://unsplash.com/photos/RgHogkW83sI, `industries/origami-earrings-gift-box` https://unsplash.com/photos/O9L3JP4IwUU, `industries/kraft-shoe-box-loafers` https://unsplash.com/photos/ByzXiwjy-XY, `industries/dog-treat-pouch` https://unsplash.com/photos/vYdNB9hatHo, `industries/baby-care-packs-toys` https://unsplash.com/photos/KhSEPeCd9v4. Small brand names are legible on some (tea drawer box, perfume box, book cover, dog treats, mooncake box, earrings).
 
 ### Third-party brands visible — review before launch
 
@@ -135,7 +136,9 @@ Secondary gallery images (`SECONDARY` in `src/content/photos.ts`, 1200px only, l
 - [ ] 8fa2bed0 pile of sweet wrappers (confectionery brand) → `design-bakery-confectionery-packaging-design-5`
 - [ ] df2d0b72 CBD tinctures and cartons (a real CBD brand is legible) → `design-cbd-packaging-design-4` (main batch, but please review)
 
-- [ ] Real photos for the 189 image slots listed in `MEDIA_SLOTS.md`. Until then every slot shows a brand illustration.
+- [ ] Real photos still needed (these places show an illustration, no fitting photo exists): collapsible rigid box (flat, walls up, assembled) and a spot UV close-up. A clearer rigid window box photo would also help.
+- [ ] Real factory photos (cutting, printing press, wrapping, corners, inserts, QC). The gallery on `/factory` stays hidden until `factory-*` slots have photos.
+- [ ] Closer category photos: pharmaceutical, household and toy pages show the same packaging format from other categories.
 - [ ] Optional: a 5–8 s muted video loop for the homepage hero (`home-hero` supports `video`)
 
 ## 6. Integrations (not connected yet)

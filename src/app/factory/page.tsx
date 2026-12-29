@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { metaDescription, ogFor } from "@/lib/seo";
 import { CheckCircle2, Cog } from "lucide-react";
 import { capacityNote, machines, productionSteps, qcChecklist, sustainability } from "@/content/company";
-import { factorySteps } from "@/content/media";
+import { factorySteps, withPhotos } from "@/content/media";
 import { quoteHref } from "@/content/navigation";
 import { Media } from "@/components/media/Media";
 import { FadeIn } from "@/components/motion/FadeIn";
@@ -19,6 +19,9 @@ export const metadata: Metadata = {
   alternates: { canonical: "/factory" }, openGraph: ogFor("/factory"),
 };
 
+// Shown once real factory photos are added to these slots.
+const gallery = withPhotos([...factorySteps.map((f) => f.id), "factory-press"]);
+
 export default function FactoryPage() {
   return (
     <>
@@ -28,7 +31,7 @@ export default function FactoryPage() {
         title="Where your boxes are made"
         highlight="made"
         intro={<p>Rigid boxes are cut, printed, wrapped and checked in our own factory. No outsourcing, no hand-offs between suppliers.</p>}
-        slotId="factory-press"
+        slotId="rigid-magnetic-closure-hero"
         actions={
           <>
             <Button href={quoteHref} size="lg" arrow>
@@ -101,14 +104,14 @@ export default function FactoryPage() {
         </ul>
       </Section>
 
-      <Section bg="silver">
+      {gallery.length > 0 && <Section bg="silver">
         <SectionHeader eyebrow="Gallery" title="On the factory floor" highlight="floor" />
         <div className="mt-12 grid gap-4 sm:grid-cols-2 md:gap-6 lg:grid-cols-3">
-          {[...factorySteps.map((f) => f.id), "factory-press"].map((slot) => (
+          {gallery.map((slot) => (
             <Media key={slot} slot={slot} panel="white" sizes="(min-width: 1024px) 33vw, 50vw" />
           ))}
         </div>
-      </Section>
+      </Section>}
 
       <Section>
         <CTABand

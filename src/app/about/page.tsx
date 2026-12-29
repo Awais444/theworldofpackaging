@@ -155,7 +155,7 @@ export default function AboutPage() {
 
       <Section>
         <div className="grid items-center gap-12 lg:grid-cols-2">
-          <Media slot="factory-press" panel="blue" sizes="(min-width: 1024px) 50vw, 100vw" />
+          <Media slot="rigid-magnetic-closure-gallery-1" panel="blue" sizes="(min-width: 1024px) 50vw, 100vw" />
           <div>
             <SectionHeader eyebrow="Factory" title="Made under our own roof" highlight="roof" lead="Cutting, printing, wrapping, inserts and quality control happen in one place, so nothing gets lost between suppliers." />
             <Button href="/factory" variant="secondary" arrow className="mt-8">

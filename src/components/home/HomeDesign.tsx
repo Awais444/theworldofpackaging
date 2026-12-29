@@ -1,9 +1,9 @@
-import { ArrowRight, EyeOff, Package, PackageX, ShieldAlert, type LucideIcon } from "lucide-react";
+import { ArrowRight, EyeOff, PackageX, ShieldAlert, type LucideIcon } from "lucide-react";
 import Link from "next/link";
 import { posts } from "@/content/blog/posts";
 import { homeDesignSlugs, getDesignService, type DesignService } from "@/content/designServices";
 import { DesignCard } from "@/components/design/DesignCard";
-import { illustrations } from "@/components/illustrations";
+import { BlogCover } from "@/components/blog/BlogCard";
 import { FadeIn } from "@/components/motion/FadeIn";
 import { Button } from "@/components/ui/Button";
 import { Section } from "@/components/ui/Layout";
@@ -33,7 +33,7 @@ export function DesignForEveryProduct() {
       <div className="mt-10">
         <CardSlider label="Packaging design services" slideClassName="basis-[82%] sm:basis-[42%] lg:basis-auto" gridClassName="lg:grid lg:grid-cols-4 lg:gap-6">
           {items.map((s) => (
-            <DesignCard key={s.slug} s={s} slot={`home-design-${s.slug}`} />
+            <DesignCard key={s.slug} s={s} />
           ))}
         </CardSlider>
       </div>
@@ -119,14 +119,10 @@ export function BlogTeaser() {
         />
       </FadeIn>
       <ul className="mt-10 grid gap-6 md:grid-cols-3">
-        {latest.map((p) => {
-          const Art = illustrations[p.illustration] ?? Package;
-          return (
+        {latest.map((p) => (
             <li key={p.slug}>
               <Link href={`/blog/${p.slug}`} className="group flex h-full flex-col">
-                <span aria-hidden="true" className="block aspect-[16/10] rounded-3xl bg-blue-50 p-[8%]">
-                  <Art className="transition-transform duration-500 group-hover:scale-[1.04]" />
-                </span>
+                <BlogCover post={p} sizes="(min-width: 768px) 33vw, 100vw" className="rounded-3xl" />
                 <span className="mt-4 flex flex-wrap gap-2">
                   {p.tags.slice(0, 2).map((t) => (
                     <Tag key={t}>{t}</Tag>
@@ -138,8 +134,7 @@ export function BlogTeaser() {
                 </span>
               </Link>
             </li>
-          );
-        })}
+        ))}
       </ul>
     </Section>
   );

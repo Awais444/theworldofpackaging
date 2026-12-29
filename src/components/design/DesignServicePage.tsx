@@ -14,6 +14,7 @@ import { quoteHref } from "@/content/navigation";
 import { designFeeNote, designTiers, priceLabel } from "@/content/pricing";
 import { Breadcrumbs } from "@/components/layout/Breadcrumbs";
 import { Media } from "@/components/media/Media";
+import { withPhotos } from "@/content/media";
 import { FadeIn } from "@/components/motion/FadeIn";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { Accordion } from "@/components/ui/Accordion";
@@ -48,6 +49,7 @@ export function DesignServicePage({ s }: { s: DesignService }) {
   const regions = countriesForService(s.slug);
   const industry = getIndustry(industryForService(s.slug) ?? "");
 
+  const portfolio = withPhotos(s.portfolioSlots);
   return (
     <>
       <JsonLd data={[serviceSchema({ name: s.name, description: s.intro, path: href, category: "Packaging design" }), faqPage(s.faqs)]} />
@@ -161,14 +163,16 @@ export function DesignServicePage({ s }: { s: DesignService }) {
       </Section>
 
       {/* Portfolio */}
+      {portfolio.length > 1 && (
       <Section>
         <SectionHeader eyebrow="Category examples" title="Design directions for this category" highlight="directions" lead="Example visuals of this packaging format, not client projects." />
         <div className="mt-10 grid grid-cols-2 gap-4 md:gap-6 lg:grid-cols-3">
-          {s.portfolioSlots.map((slot) => (
+          {portfolio.map((slot) => (
             <Media key={slot} slot={slot} sizes="(min-width: 1024px) 33vw, 50vw" />
           ))}
         </div>
       </Section>
+      )}
 
       {/* Deliverables + considerations */}
       <Section bg="blue-50">

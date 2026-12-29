@@ -12,7 +12,7 @@ import { Tabs } from "@/components/ui/Tabs";
 import { faqPage } from "@/lib/schema";
 
 export const metadata: Metadata = {
-  title: "FAQ",
+  title: "Custom Packaging FAQ",
   description: metaDescription("Answers on ordering, design, production, shipping and payment for rigid and printed boxes."),
   alternates: { canonical: "/faq" }, openGraph: ogFor("/faq"),
 };
@@ -26,7 +26,7 @@ export default function FaqPage() {
       <PageHero
         crumbs={[{ label: "FAQ" }]}
         eyebrow={`FAQ · ${total} answers`}
-        title="Questions, answered"
+        title="Custom packaging questions, answered"
         highlight="answered"
         intro={<p>The things clients ask before their first order, grouped by topic. Missing one? Ask us directly, or look a word up in the <Link href="/glossary" className="font-semibold text-blue-600 hover:underline">packaging glossary</Link>.</p>}
         actions={

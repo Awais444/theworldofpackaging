@@ -106,6 +106,7 @@ export const postMeta: Record<string, { category: BlogCategoryId; cover: Cover; 
   "cbd-packaging-requirements": { category: "labelling-compliance", cover: { photo: "cbdCartonsGrid" } },
   "fsc-sustainable-packaging-certifications": { category: "labelling-compliance", cover: { photo: "whiteCartonBotanical" } },
   // Packaging Design
+  "bilingual-packaging-design-canada": { category: "packaging-design", cover: { photo: "minimalSkincare" } },
   "how-to-brief-a-packaging-designer": { category: "packaging-design", cover: { photo: "brochure" } },
   "packaging-redesign-guide": { category: "packaging-design", cover: { photo: "amberCartons" } },
   "accessible-packaging-design": { category: "packaging-design", cover: { photo: "maskBox" } },
@@ -119,6 +120,8 @@ export const postMeta: Record<string, { category: BlogCategoryId; cover: Cover; 
   "luxury-packaging-what-makes-premium-work": { category: "packaging-design", cover: { photo: "serumPump" } },
   "packaging-design-for-retail-shelf-impact": { category: "packaging-design", cover: { photo: "retailShelf" } },
   // Materials & Finishes
+  "types-of-rigid-boxes": { category: "materials-finishes", cover: { photo: "neckBlack" } },
+  "e-flute-vs-b-flute": { category: "materials-finishes", cover: { photo: "shipOpen" } },
   "box-finishes-explained": { category: "materials-finishes", cover: { photo: "pinkCartons" } },
   "eva-vs-card-inserts": { category: "materials-finishes", cover: { photo: "sweetsBox" } },
   "choosing-board-thickness": { category: "materials-finishes", cover: { photo: "candleLidBox" } },
@@ -127,6 +130,8 @@ export const postMeta: Record<string, { category: BlogCategoryId; cover: Cover; 
   "shrink-sleeve-vs-pressure-sensitive-labels": { category: "materials-finishes", cover: { photo: "shampooBottles" } },
   "rigid-vs-folding-carton-boxes": { category: "materials-finishes", cover: { photo: "bowTieBoxes" } },
   // Cost & Strategy
+  "rigid-box-cost": { category: "cost-strategy", cover: { photo: "neckWhite" } },
+  "packaging-moq-explained": { category: "cost-strategy", cover: { photo: "shipStack" } },
   "choosing-custom-packaging-supplier-canada": { category: "cost-strategy", cover: { photo: "whiteCartonsBasket" } },
   "packaging-cost-guide": { category: "cost-strategy", cover: { photo: "kraftMailer" } },
   "packaging-design-cost": { category: "cost-strategy", cover: { photo: "arganCartons" }, featured: true },
@@ -138,6 +143,7 @@ export const postMeta: Record<string, { category: BlogCategoryId; cover: Cover; 
   "unboxing-experience-design": { category: "ecommerce-unboxing", cover: { photo: "tealMailer" }, featured: true },
   "amazon-fba-packaging-guide": { category: "ecommerce-unboxing", cover: { photo: "mailerBag" } },
   // Printing & Production
+  "how-rigid-boxes-are-made": { category: "printing-production", cover: { photo: "bookOpening" } },
   "what-is-a-dieline": { category: "printing-production", cover: { photo: "whiteCarton" } },
   "print-ready-packaging-files": { category: "printing-production", cover: { photo: "espressoBag" } },
   "pantone-vs-cmyk-packaging": { category: "printing-production", cover: { photo: "cosmeticTubes" } },

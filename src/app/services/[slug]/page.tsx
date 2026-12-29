@@ -15,7 +15,7 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const s = getServicePage((await params).slug);
   if (!s) return {};
-  return { title: s.name, description: metaDescription(s.summary), alternates: { canonical: `/services/${s.path}` }, openGraph: ogFor(`/services/${s.path}`) };
+  return { title: /design$/i.test(s.name) ? s.name : `${s.name} Design`, description: metaDescription(s.summary), alternates: { canonical: `/services/${s.path}` }, openGraph: ogFor(`/services/${s.path}`) };
 }
 
 export default async function ServicePageRoute({ params }: Props) {

@@ -1,6 +1,6 @@
 # Topical map: The World of Packaging
 
-Date: 2026-12-08. Built from `strategy/keyword-clusters.md` and the site as built.
+Date: 2026-12-08, updated 2026-12-29. Full page list: `topical-map.csv` (177 rows: 122 core, 55 outer), checked with the agency `map_check.py`: 0 errors. Built from `strategy/keyword-clusters.md` and the site as built.
 
 ## The three sentences
 
@@ -43,17 +43,47 @@ Industrial and bulk corrugated shipping supplies; packaging machinery; plastic a
 | Label rules: US, UK, EU, cosmetics, supplements, CBD, alcohol | label design, industry pages | Compliance layout | blog | live |
 | Dieline, box size, print-ready files, Pantone vs CMYK | `/packaging-design/structural-dieline-design` | Artwork preparation | blog | live |
 
-## Gaps (new pages worth writing, in order)
+## Clusters: core page and its supporting guides
 
-| # | Topic | Section | Main query | Links to | Reason |
-|---|---|---|---|---|---|
-| 1 | Rigid box pricing explained (what drives cost: board, wrap, finishes, quantity) | outer | rigid box price / how much do rigid boxes cost | `/rigid-boxes`, `/pricing` | Price questions sit before every quote; no guide is specific to rigid boxes |
-| 2 | Bilingual packaging design (how to lay out English and French) | outer | bilingual packaging design canada | `/countries/canada`, label design | Design-side companion to the labelling rules guide |
-| 3 | Gift boxes and PR kits for Canadian brands | core (industry) | custom gift boxes canada | `/industries/gifts-pr-kits` | "Rigid gift boxes Ontario" is in the captures; strengthen the existing page rather than a new URL |
-| 4 | Shipping boxes into the US from Canada | outer | — (confirm demand first) | `/shipping`, `/countries/united-states` | Many Canadian brands sell in the US; wait for Search Console |
+| Core page | Guides that support it |
+|---|---|
+| `/rigid-boxes` and styles | types of rigid boxes, rigid box cost, how rigid boxes are made, rigid vs folding carton, board thickness, EVA vs card inserts, luxury packaging |
+| `/collapsible-rigid-boxes` | collapsible explained, shipping rigid boxes internationally, rigid box cost |
+| `/printed-boxes` and styles | E-flute vs B-flute, box size, dieline, print-ready files, Pantone vs CMYK, Amazon FBA, unboxing |
+| `/packaging-design` and services | design process, brief, design cost, ideas, mistakes, typography, colour, redesign, shelf impact |
+| `/packaging-design/label-design`, industries | label rules (Canada, US, UK, EU), bilingual design, INCI, SPF, supplement facts, CBD, alcohol, barcodes, net weight |
+| `/pricing` | packaging cost guide, rigid box cost, MOQ explained, custom vs stock |
+| `/countries/canada` | Canadian labelling rules, bilingual design, choosing a supplier in Canada |
+
+## Gaps closed on 2026-12-29
+
+| Page | Main query | Core page it supports |
+|---|---|---|
+| `/blog/rigid-box-cost` | rigid box cost | `/rigid-boxes`, `/pricing` |
+| `/blog/types-of-rigid-boxes` | types of rigid boxes | `/rigid-boxes/*` |
+| `/blog/how-rigid-boxes-are-made` | how rigid boxes are made | `/factory`, `/rigid-boxes` |
+| `/blog/packaging-moq-explained` | packaging MOQ | `/pricing` |
+| `/blog/e-flute-vs-b-flute` | e flute vs b flute | `/printed-boxes/mailer`, `/printed-boxes/shipping` |
+| `/blog/bilingual-packaging-design-canada` | bilingual packaging design | `/countries/canada`, label design |
+
+Demand evidence: competitors have dedicated pages for each (`research/serp/2026-12-29-outer-gaps.md`). Volumes are unavailable.
+
+## Gaps left open
+
+| Topic | Why it waits |
+|---|---|
+| Custom gift boxes Canada | Strengthen `/industries/gifts-pr-kits`; a new URL would compete with it |
+| Shipping boxes from Canada to the US | Needs confirmed duty and transit facts, and Search Console demand |
+| Real price examples | Needs the client's prices |
+| Factory proof: photos, machine list, capacity, named people | Needs the client. This is the strongest thing competitors cannot copy |
+
+## Limits of this map
+
+- 147 rows have no recorded search demand. They are live pages, so they stay; Search Console should decide which to improve, merge or drop.
+- Topical authority is a practitioner model `[F]`. Google does not confirm a score for it. No ranking is promised.
 
 ## Wave plan
 
-- **Wave 1 (done Nov 2026):** core rigid pages, Canada page, two Canada guides, hub answer intros.
-- **Wave 2 (now):** content briefs for the 5 priority pages (`briefs/`), cannibalisation fixes from the URL map.
-- **Wave 3 (after Search Console, about 4–6 weeks after DNS):** gaps 1–2, then re-rank by impressions.
+- **Wave 1 (Nov 2026):** core rigid pages, Canada page, two Canada guides. Done.
+- **Wave 2 (Dec 2026):** cannibalisation fixes, ideas guide, the six guides above, on-page fixes. Written; live after the next upload to GoDaddy.
+- **Wave 3 (4 to 6 weeks after that upload):** export Search Console queries, then improve pages at positions 5 to 20 before writing anything new.

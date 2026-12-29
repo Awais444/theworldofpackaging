@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { guidesForPage } from "@/content/linking";
 import { printedHref } from "@/lib/boxView";
 import { printedStyles } from "@/content/printedStyles";
 import { JsonLd } from "@/components/seo/JsonLd";
@@ -21,7 +22,7 @@ export default function PrintedHubPage() {
       <BoxHub
       crumb="Printed Boxes"
       eyebrow="Printed boxes"
-      title="Printed boxes in any size"
+      title="Custom printed boxes in any size"
       highlight="size"
       intro="Printed boxes are made from paperboard or corrugated board, printed in CMYK or Pantone colours and die-cut to your exact size. Folding cartons and tuck end boxes suit retail shelves, mailer boxes suit e-commerce and subscriptions, and shipping boxes protect products in transit. They ship flat and fold up when you pack. We print eight styles, with finishes such as foil, spot UV and soft-touch, and a digital proof before print."
       slot="printed-mailer-hero"
@@ -36,6 +37,7 @@ export default function PrintedHubPage() {
       tabs={printedTabs}
       supporting={<MaterialsTeaser items={materialsTeaserItems} />}
       faqs={hubFaqs}
+      guides={guidesForPage("printed")}
       cta={{ title: "Get a price for printed boxes", highlight: "price", text: "Send your size and quantity. Free design support with every order." }}
     />
     </>

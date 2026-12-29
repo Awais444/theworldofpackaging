@@ -42,7 +42,8 @@ const pageTitle = (c: Country) => (`Packaging Design ${titleName(c)}`.length > 3
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const c = getCountry((await params).slug);
   if (!c) return {};
-  const description = `Packaging design and custom boxes for ${titleName(c)} brands: ${c.languages.join(" and ")} labels, ${c.currency.code} quotes, made in our own factory. Get a free quote.`;
+  const name = countryName(c);
+  const description = `Packaging design and custom boxes for brands in ${name}: ${c.languages.join(" and ")} labels, ${c.currency.code} quotes, made in our own factory. Get a free quote.`;
   return {
     title: pageTitle(c),
     description: metaDescription(description),
@@ -98,7 +99,7 @@ export default async function CountryPage({ params }: Props) {
               <Flag iso2={c.iso2} size="md" />
               <p className="text-eyebrow text-blue-600">{c.region}</p>
             </div>
-            <h1 className="text-h1 mt-5">Packaging design &amp; custom boxes for {c.name} brands</h1>
+            <h1 className="text-h1 mt-5">Packaging design &amp; custom boxes for brands in {name}</h1>
             <p className="text-lead mt-5 text-ink-500">{countryAnswer(c)}</p>
             <LastUpdated date={lastModified("src/app/countries/[slug]/page.tsx", "src/content/countries*")} className="mt-3" />
             <ul className="mt-6 flex flex-wrap gap-3 text-sm font-semibold">
@@ -306,7 +307,7 @@ export default async function CountryPage({ params }: Props) {
                 `Prepare mandatory label text in ${c.languages.join(" and ")} with your adviser.`,
                 `Show net quantity in ${c.measurement === "both" ? "metric and US customary units" : "metric units"}.`,
                 `Check product-specific rules with ${c.labelling.authority || "your importer or adviser"}.`,
-                boxes.length >= 2 ? `Consider ${boxes[0]!.name.toLowerCase()} or ${boxes[1]!.name.toLowerCase()}, popular with ${c.name} brands.` : "Choose a box style that suits your product and channel.",
+                boxes.length >= 2 ? `Consider ${boxes[0]!.name.toLowerCase()} or ${boxes[1]!.name.toLowerCase()}, popular with brands in ${name}.` : "Choose a box style that suits your product and channel.",
                 "Choose air for launches and urgent stock, sea for production volumes.",
                 guides[0] ? `Read our guide: ${guides[0].title}.` : "Approve a digital proof and 3D mockup before print.",
               ].map((t) => (
@@ -325,7 +326,7 @@ export default async function CountryPage({ params }: Props) {
 
       {/* Popular packaging */}
       <Section bg="silver-50">
-        <SectionHeader eyebrow="Popular packaging" title={`Popular with ${c.name} brands`} highlight="Popular" />
+        <SectionHeader eyebrow="Popular packaging" title={`Popular with brands in ${name}`} highlight="Popular" />
         <div className="mt-10 grid grid-cols-2 gap-x-4 gap-y-8 md:gap-6 lg:grid-cols-3">
           {boxes.map((b) => (
             <ProductCard key={b.href} {...b} />
@@ -377,7 +378,7 @@ export default async function CountryPage({ params }: Props) {
       {/* Guides */}
       {full && guides.length > 0 && (
         <Section bg="silver-50">
-          <SectionHeader eyebrow="Guides" title={`Guides for ${c.name} brands`} highlight="Guides" />
+          <SectionHeader eyebrow="Guides" title={`Guides for brands in ${name}`} highlight="Guides" />
           <ul className="mt-8 grid gap-4 md:grid-cols-2">
             {guides.map((g) => (
               <li key={g.slug}>

@@ -21,7 +21,7 @@ const TOP_DESIGN = [
 ];
 const TOP_BOXES = ["magnetic-closure", "lid-and-base", "drawer", "collapsible", "book-style", "shoulder-neck", "tube"];
 const TOP_PRINTED = ["mailer", "tuck-end", "folding-carton"];
-const KEY_GUIDES = ["what-is-a-dieline", "how-to-measure-box-size", "rigid-vs-folding-carton-boxes", "collapsible-rigid-boxes-explained", "packaging-design-cost", "pantone-vs-cmyk-packaging", "print-ready-packaging-files", "packaging-design-process"];
+const KEY_GUIDES = ["types-of-rigid-boxes", "rigid-box-cost", "how-rigid-boxes-are-made", "packaging-moq-explained", "what-is-a-dieline", "how-to-measure-box-size", "rigid-vs-folding-carton-boxes", "collapsible-rigid-boxes-explained", "packaging-design-cost", "pantone-vs-cmyk-packaging", "print-ready-packaging-files", "packaging-design-process"];
 
 const summary = () =>
   `${site.name} is a packaging design and branding studio based in ${site.location.locality}, ${site.country}, with its own box factory and ${site.facts.yearsExperience}+ years in packaging. ` +

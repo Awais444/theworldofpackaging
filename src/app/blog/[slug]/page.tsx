@@ -8,6 +8,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getPost, posts } from "@/content/blog/posts";
 import { designHref, getDesignService, type DesignService } from "@/content/designServices";
+import { relatedGuides } from "@/content/linking";
 import { quoteHref } from "@/content/navigation";
 import { Breadcrumbs } from "@/components/layout/Breadcrumbs";
 import { BlogCover } from "@/components/blog/BlogCard";
@@ -44,11 +45,7 @@ export default async function PostPage({ params }: Props) {
   const post = getPost((await params).slug);
   if (!post) notFound();
   const { default: Body } = await import(`@/content/blog/${post.slug}.mdx`);
-  // Up to four related guides, same kind first.
-  const others = posts
-    .filter((p) => p.slug !== post.slug)
-    .sort((a, b) => Number(b.kind === post.kind) - Number(a.kind === post.kind))
-    .slice(0, 4);
+  const others = relatedGuides(post);
   const services = (post.services ?? []).map(getDesignService).filter((s): s is DesignService => Boolean(s));
   const boxes = (services[0]?.recommendedBoxes ?? []).map(boxRefCard).filter((b): b is BoxCard => Boolean(b)).slice(0, 3);
 
@@ -154,7 +151,7 @@ export default async function PostPage({ params }: Props) {
         </div>
       </div>
       <Section bg="silver">
-        <h2 className="text-h3">More guides</h2>
+        <h2 className="text-h3">Related guides</h2>
         <ul className="mt-6 grid gap-4 md:grid-cols-2">
           {others.map((p) => (
             <li key={p.slug}>

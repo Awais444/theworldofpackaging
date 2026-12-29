@@ -39,7 +39,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!ind) return {};
   return {
     // Long names drop "and Packaging" so the full title stays within about 65 characters.
-    title: `Custom ${ind.boxNoun} Boxes${ind.boxNoun.length > 12 ? "" : " and Packaging"}`,
+    title: `Custom ${ind.boxNoun} Boxes${ind.boxNoun.length > 12 ? "" : ind.boxNoun.length > 8 ? " & Packaging" : " and Packaging"}`,
     description: metaDescription(ind.intro),
     alternates: { canonical: `/industries/${ind.slug}` },
     openGraph: ogFor(`/industries/${ind.slug}`),

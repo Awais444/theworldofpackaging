@@ -8,6 +8,8 @@ import { Media } from "@/components/media/Media";
 import { FadeIn } from "@/components/motion/FadeIn";
 import { PageHero } from "@/components/sections/PageHero";
 import { Button } from "@/components/ui/Button";
+import { GuideCards } from "@/components/sections/RelatedLinks";
+import { guidesForPage } from "@/content/linking";
 import { CTABand } from "@/components/ui/CTABand";
 import { Section } from "@/components/ui/Layout";
 import { SectionHeader } from "@/components/ui/SectionHeader";
@@ -28,7 +30,7 @@ export default function FactoryPage() {
       <PageHero
         crumbs={[{ label: "About", href: "/about" }, { label: "Factory" }]}
         eyebrow="Our factory"
-        title="Where your boxes are made"
+        title="Our rigid box factory, where your boxes are made"
         highlight="made"
         intro={<p>Rigid boxes are cut, printed, wrapped and checked in our own factory. No outsourcing, no hand-offs between suppliers.</p>}
         slotId="rigid-magnetic-closure-hero"
@@ -114,6 +116,10 @@ export default function FactoryPage() {
       </Section>}
 
       <Section>
+        <GuideCards guides={guidesForPage("factory")} title="Guides to rigid boxes" />
+      </Section>
+
+      <Section className="!pt-0">
         <CTABand
           title="See it in your hands"
           highlight="hands"

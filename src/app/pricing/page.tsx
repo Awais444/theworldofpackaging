@@ -14,6 +14,8 @@ import { PageHero } from "@/components/sections/PageHero";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { Accordion } from "@/components/ui/Accordion";
 import { Button } from "@/components/ui/Button";
+import { GuideCards } from "@/components/sections/RelatedLinks";
+import { guidesForPage } from "@/content/linking";
 import { CTABand } from "@/components/ui/CTABand";
 import { Section } from "@/components/ui/Layout";
 import { SectionHeader } from "@/components/ui/SectionHeader";
@@ -82,7 +84,7 @@ function Drivers({ items }: { items: string[] }) {
 
 const faqs = [
   { q: "Is the design fee credited if you make my packaging?", a: `${designFeeNote} The amount and conditions are set out in your quote.` },
-  { q: "Why do most prices say “Get a quote”?", a: "Packaging prices depend on size, materials, finishes and quantity, so we quote each job instead of showing misleading averages." },
+  { q: "Why do most prices say “Quoted per project”?", a: "Packaging prices depend on size, materials, finishes and quantity, so we quote each job instead of showing misleading averages." },
   { q: "Are prices in USD?", a: "Quotes are in USD by default; other currencies on request." },
   { q: "Is shipping included?", a: "No. We quote air and sea freight separately once we know quantity and destination." },
   { q: "How do I pay?", a: "Payment terms are set out in your quote." }, // TODO: confirm deposit / balance terms
@@ -220,6 +222,9 @@ export default function PricingPage() {
         </div>
       </Section>
       <Section>
+        <GuideCards guides={guidesForPage("pricing")} title="Guides on cost and quantity" />
+      </Section>
+      <Section className="!pt-0">
         <CTABand
           title="Get a real number"
           highlight="real"

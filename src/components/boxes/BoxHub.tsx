@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 import { quoteHref } from "@/content/navigation";
 import type { Faq } from "@/content/rigidStyles";
 import { FadeIn } from "@/components/motion/FadeIn";
+import { GuideCards } from "@/components/sections/RelatedLinks";
 import { PageHero } from "@/components/sections/PageHero";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { Accordion } from "@/components/ui/Accordion";
@@ -13,6 +14,7 @@ import { Section } from "@/components/ui/Layout";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import { Tabs } from "@/components/ui/Tabs";
 import type { BoxCard } from "@/lib/boxView";
+import type { Post } from "@/content/blog/posts";
 import { faqPage } from "@/lib/schema";
 
 export type HubTab = { id: string; label: string; cards: BoxCard[] };
@@ -30,6 +32,8 @@ type BoxHubProps = {
   tabs: HubTab[];
   /** Materials/finishes or process section. */
   supporting: ReactNode;
+  /** Buyer guides for this box family. */
+  guides?: Post[];
   faqs: Faq[];
   cta: { title: string; highlight: string; text: string };
 };
@@ -51,7 +55,7 @@ export function BoxHub(p: BoxHubProps) {
         eyebrow={p.eyebrow}
         title={p.title}
         highlight={p.highlight}
-        intro={<p>{p.intro}</p>}
+        intro={p.intro}
         slotId={p.slot}
         actions={
           <>
@@ -90,7 +94,13 @@ export function BoxHub(p: BoxHubProps) {
 
       {p.supporting}
 
-      <Section>
+      {p.guides && (
+        <Section>
+          <GuideCards guides={p.guides} title="Guides before you order" />
+        </Section>
+      )}
+
+      <Section bg={p.guides ? "silver" : "white"} className={p.guides ? "mb-16 md:mb-24" : undefined}>
         <div className="grid gap-12 lg:grid-cols-12">
           <div className="lg:col-span-4">
             <SectionHeader eyebrow="FAQ" title="Common questions" highlight="questions" />

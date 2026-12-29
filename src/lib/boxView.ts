@@ -13,6 +13,8 @@ export type BoxView = {
   kind: BoxKind;
   slug: string;
   name: string;
+  /** H1: names the product the way buyers search for it, in line with the page title. */
+  heading: string;
   href: string;
   summary: string;
   /** Rigid MOQ; null for printed (MOQ on quote). */
@@ -32,6 +34,7 @@ export type BoxView = {
 export type BoxCard = { href: string; name: string; text: string; slot: string; tags: string[] };
 
 export const rigidHref = (slug: string) => (slug === "collapsible" ? "/collapsible-rigid-boxes" : `/rigid-boxes/${slug}`);
+export const pluralBoxName = (name: string) => (/box$/i.test(name) ? `${name}es` : `${name}s`);
 export const printedHref = (slug: string) => `/printed-boxes/${slug}`;
 
 const pick = (all: Option[], names: string[]) => names.map((n) => all.find((o) => o.name === n) ?? { name: n, detail: "" });
@@ -64,6 +67,7 @@ export function rigidView(s: RigidStyle): BoxView {
     kind: "rigid",
     slug: s.slug,
     name: s.name,
+    heading: `Custom ${pluralBoxName(s.name).toLowerCase()}`,
     href: rigidHref(s.slug),
     summary: s.summary,
     moq: s.moq,
@@ -113,6 +117,7 @@ export function printedView(s: PrintedStyle): BoxView {
     kind: "printed",
     slug: s.slug,
     name: s.name,
+    heading: `Custom printed ${pluralBoxName(s.name).toLowerCase()}`,
     href: printedHref(s.slug),
     summary: s.summary,
     moq: null,

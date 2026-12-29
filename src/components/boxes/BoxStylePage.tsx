@@ -64,7 +64,7 @@ export function BoxStylePage({ box }: { box: BoxView }) {
             </div>
             <div className="lg:col-span-5">
               <Tag tone={box.kind === "rigid" ? "blue" : "orange"}>{box.kind === "rigid" ? "Rigid box" : "Printed box"}</Tag>
-              <h1 className="text-h1 mt-4">{box.name}</h1>
+              <h1 className="text-h1 mt-4">{box.heading}</h1>
               <p className="text-lead mt-4 text-ink-500">{boxAnswer(box)}</p>
               <dl className="mt-6 grid grid-cols-2 gap-3">
                 {box.chips.map((c) => (

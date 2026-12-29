@@ -37,7 +37,7 @@ export function ServiceDetail({ s }: { s: ServicePage }) {
       <PageHero
         crumbs={[{ label: "Services", href: "/services" }, { label: s.name }]}
         eyebrow="Design service"
-        title={s.name}
+        title={/design$/i.test(s.name) ? s.name : `${s.name} design`}
         intro={fitAnswer([s.intro, s.summary, `We design it alongside packaging and make the boxes in our own factory, so the brand works on pack from the start.`])}
         slotId={`service-${s.slug}-hero`}
         actions={

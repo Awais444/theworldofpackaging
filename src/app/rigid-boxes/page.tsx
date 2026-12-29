@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { guidesForPage } from "@/content/linking";
 import { rigidHref } from "@/lib/boxView";
 import { rigidStyles } from "@/content/rigidStyles";
 import { JsonLd } from "@/components/seo/JsonLd";
@@ -22,7 +23,7 @@ export default function RigidHubPage() {
       <BoxHub
       crumb="Rigid Boxes"
       eyebrow="Made in our factory"
-      title="Rigid boxes built to be kept"
+      title="Custom rigid boxes built to be kept"
       highlight="kept"
       intro={`A rigid box (also called a setup box) is made from thick greyboard, usually 1.5 to 3 mm, wrapped in printed or specialty paper. It does not fold, so it feels solid and premium and is often kept after opening. We make eight styles, including magnetic closure, lid and base, drawer and collapsible, wrapped by hand in our own factory from ${site.facts.rigidMoq} boxes per design.`}
       slot="rigid-magnetic-closure-hero"
@@ -42,6 +43,7 @@ export default function RigidHubPage() {
         </>
       }
       faqs={hubFaqs}
+      guides={guidesForPage("rigid")}
       cta={{ title: "Not sure which style fits?", highlight: "style", text: "Tell us about your product and we will recommend a box." }}
     />
     </>

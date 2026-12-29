@@ -167,6 +167,7 @@ export const footerNav: NavGroup[] = [
       { label: "Shipping", href: "/shipping" },
       { label: "FAQ", href: "/faq" },
       { label: "Blog", href: "/blog" },
+      { label: "Contact", href: "/contact" },
     ],
   },
 ];

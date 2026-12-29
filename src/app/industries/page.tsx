@@ -21,7 +21,7 @@ import { Tabs } from "@/components/ui/Tabs";
 import { faqPage } from "@/lib/schema";
 
 export const metadata: Metadata = {
-  title: "Industries: packaging by category",
+  title: "Custom Packaging by Industry",
   description: metaDescription("Packaging design and boxes for cosmetics, perfume, jewellery, watches, supplements, food, chocolate, CBD, candles, apparel, electronics and PR kits."),
   alternates: { canonical: "/industries" }, openGraph: ogFor("/industries"),
 };
@@ -54,7 +54,7 @@ export default function IndustriesPage() {
       <PageHero
         crumbs={[{ label: "Industries" }]}
         eyebrow="Industries"
-        title="Packaging for your industry"
+        title="Custom packaging for your industry"
         highlight="industry"
         intro="Every product category needs different packaging. Cosmetics and perfume need shelf appeal and ingredient lists; food needs safe materials and nutrition labels; jewellery and watches need rigid boxes with fitted inserts; e-commerce brands need mailers that survive the post. The box protects the product, carries the information the rules require and shapes the unboxing. Pick your industry for recommended boxes, finishes and design services."
         slotId="industry-cosmetics-hero"

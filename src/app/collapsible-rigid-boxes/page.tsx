@@ -22,7 +22,7 @@ import { faqPage } from "@/lib/schema";
 import { CanadaOrdering } from "@/components/sections/CanadaOrdering";
 
 export const metadata: Metadata = {
-  title: "Collapsible Rigid Boxes That Ship Flat",
+  title: "Collapsible Rigid Boxes, Ship Flat",
   description: metaDescription(`Rigid boxes with hinged walls that pack flat for international shipping. Same board, wrap and finishes as fixed rigid boxes. MOQ ${site.facts.collapsibleMoq}.`),
   alternates: { canonical: "/collapsible-rigid-boxes" }, openGraph: ogFor("/collapsible-rigid-boxes"),
 };

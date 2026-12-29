@@ -8,7 +8,8 @@ import { site } from "@/config/site";
  */
 
 const words = (s: string) => s.trim().split(/\s+/).filter(Boolean).length;
-const sentences = (s: string) => s.match(/[^.!?]+[.!?]+/g)?.map((x) => x.trim()) ?? [s.trim()];
+/** A full stop between digits (1.5 mm) does not end a sentence. */
+const sentences = (s: string) => s.match(/(?:[^.!?]|\.(?=\d))+[.!?]+/g)?.map((x) => x.trim()) ?? [s.trim()];
 const lowerFirst = (s: string) => (/^[A-Z][a-z ]/.test(s) ? s[0]!.toLowerCase() + s.slice(1) : s);
 const andList = (xs: string[]) => (xs.length > 1 ? `${xs.slice(0, -1).join(", ")} and ${xs.at(-1)}` : xs[0] ?? "");
 const dropArticle = (s: string) => s.replace(/^(A|An|The)\s+/, "");
@@ -84,7 +85,7 @@ export function guideAnswer(g: { slug: string; description: string }) {
   let heads: string[] = [];
   try {
     const mdx = fs.readFileSync(path.join(process.cwd(), "src/content/blog", `${g.slug}.mdx`), "utf8");
-    heads = [...mdx.matchAll(/^## (.+)$/gm)].map((m) => m[1]!.replace(/[*_`]/g, "").trim()).filter((h) => !/^how we help/i.test(h)).slice(0, 3);
+    heads = [...mdx.matchAll(/^## (.+)$/gm)].map((m) => m[1]!.replace(/[*_`]/g, "").trim()).filter((h) => !/^how we help|\?$/i.test(h)).slice(0, 3);
   } catch {
     /* guide without an .mdx body */
   }

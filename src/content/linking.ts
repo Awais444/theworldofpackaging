@@ -14,21 +14,46 @@ const toPosts = (slugs: string[]) => slugs.map(getPost).filter((p): p is Post =>
 /** Fallback guides when a page has fewer than three specific ones. */
 const GENERAL_GUIDES = ["packaging-design-process", "packaging-design-cost", "print-ready-packaging-files", "how-to-brief-a-packaging-designer"];
 
+/**
+ * Related guides for a guide: same category, shared design services and shared tags count most. Ties go to the
+ * next guide in the list, so links spread over the whole cluster instead of always pointing at the first few.
+ */
+export function relatedGuides(post: Post, n = 4): Post[] {
+  const at = posts.findIndex((p) => p.slug === post.slug);
+  const shared = (a: string[] = [], b: string[] = []) => a.filter((x) => b.includes(x)).length;
+  const score = (p: Post) => (p.category === post.category ? 2 : 0) + 2 * shared(p.services, post.services) + 2 * shared(p.tags, post.tags);
+  const distance = (p: Post) => (posts.indexOf(p) - at + posts.length) % posts.length;
+  return posts
+    .filter((p) => p.slug !== post.slug)
+    .sort((a, b) => score(b) - score(a) || distance(a) - distance(b))
+    .slice(0, n);
+}
+
+/** Guides shown on hub and company pages: the questions buyers ask before that page's action. */
+export const PAGE_GUIDES = {
+  rigid: ["types-of-rigid-boxes", "rigid-box-cost", "how-rigid-boxes-are-made"],
+  printed: ["e-flute-vs-b-flute", "packaging-moq-explained", "how-to-measure-box-size"],
+  pricing: ["rigid-box-cost", "packaging-moq-explained", "packaging-design-cost"],
+  factory: ["how-rigid-boxes-are-made", "types-of-rigid-boxes", "shipping-rigid-boxes-internationally"],
+};
+export const guidesForPage = (page: keyof typeof PAGE_GUIDES): Post[] => toPosts(PAGE_GUIDES[page]);
+
 /** Three guides for a service: guides that link to it first, then its own picks, then general guides. */
 export function guidesForService(slug: string, preferred: string[] = [], n = 3): Post[] {
   const linking = posts.filter((p) => p.services?.includes(slug)).map((p) => p.slug);
   return toPosts(uniq([...linking, ...preferred, ...GENERAL_GUIDES])).slice(0, n);
 }
 
-const RIGID_GUIDES = ["luxury-packaging-what-makes-premium-work", "choosing-board-thickness", "rigid-vs-folding-carton-boxes", "eva-vs-card-inserts"];
+const RIGID_GUIDES = ["types-of-rigid-boxes", "rigid-box-cost", "how-rigid-boxes-are-made", "eva-vs-card-inserts"];
 const PRINTED_GUIDES = ["what-is-a-dieline", "print-ready-packaging-files", "choosing-board-thickness", "pantone-vs-cmyk-packaging"];
 const BOX_GUIDES: Record<string, string[]> = {
   collapsible: ["collapsible-rigid-boxes-explained", "shipping-rigid-boxes-internationally"],
-  mailer: ["unboxing-experience-design", "amazon-fba-packaging-guide"],
-  shipping: ["shipping-rigid-boxes-internationally", "amazon-fba-packaging-guide"],
+  mailer: ["e-flute-vs-b-flute", "unboxing-experience-design", "amazon-fba-packaging-guide"],
+  shipping: ["e-flute-vs-b-flute", "shipping-rigid-boxes-internationally", "amazon-fba-packaging-guide"],
   display: ["packaging-design-for-retail-shelf-impact"],
   "tuck-end": ["packaging-design-for-retail-shelf-impact"],
-  "magnetic-closure": ["unboxing-experience-design"],
+  "magnetic-closure": ["types-of-rigid-boxes", "luxury-packaging-what-makes-premium-work"],
+  "folding-carton": ["rigid-vs-folding-carton-boxes", "choosing-board-thickness"],
 };
 
 /** Three guides for a box style page. */

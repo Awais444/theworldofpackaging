@@ -1,6 +1,5 @@
 "use client";
 
-import { AnimatePresence, m, useReducedMotion } from "framer-motion";
 import { Plus } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { useId, useState } from "react";
@@ -9,11 +8,11 @@ export type FaqItem = { q: string; a: string };
 
 /**
  * Accessible FAQ accordion: each row is a button with aria-expanded controlling its panel.
+ * Closed answers stay in the HTML (only collapsed), so the text matches the FAQPage structured data.
  * Pair with <JsonLd data={faqPage(items)} /> on the page for FAQPage structured data.
  */
 export function Accordion({ items, defaultOpen = 0 }: { items: FaqItem[]; defaultOpen?: number | null }) {
   const base = useId();
-  const reduce = useReducedMotion();
   const [open, setOpen] = useState<number | null>(defaultOpen);
 
   return (
@@ -44,22 +43,19 @@ export function Accordion({ items, defaultOpen = 0 }: { items: FaqItem[]; defaul
                 </span>
               </button>
             </h3>
-            <AnimatePresence initial={false}>
-              {isOpen && (
-                <m.div
-                  id={panel}
-                  role="region"
-                  aria-labelledby={btn}
-                  initial={reduce ? false : { height: 0, opacity: 0 }}
-                  animate={{ height: "auto", opacity: 1 }}
-                  exit={reduce ? { opacity: 0 } : { height: 0, opacity: 0 }}
-                  transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
-                  className="overflow-hidden"
-                >
-                  <p className="max-w-[65ch] pb-6 text-base text-ink-500">{item.a}</p>
-                </m.div>
+            <div
+              id={panel}
+              role="region"
+              aria-labelledby={btn}
+              className={cn(
+                "grid transition-[grid-template-rows,visibility] duration-300 motion-reduce:transition-none",
+                isOpen ? "visible grid-rows-[1fr]" : "invisible grid-rows-[0fr]",
               )}
-            </AnimatePresence>
+            >
+              <div className="min-h-0 overflow-hidden">
+                <p className="max-w-[65ch] pb-6 text-base text-ink-500">{item.a}</p>
+              </div>
+            </div>
           </div>
         );
       })}

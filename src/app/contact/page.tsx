@@ -11,7 +11,7 @@ import { CopyButton } from "@/components/ui/CopyButton";
 import { Section } from "@/components/ui/Layout";
 
 export const metadata: Metadata = {
-  title: "Contact",
+  title: "Contact Our Packaging Studio",
   description: metaDescription(`Email us or use the contact form. ${site.name} replies ${site.facts.quoteReply}.`),
   alternates: { canonical: "/contact" }, openGraph: ogFor("/contact"),
 };
@@ -38,7 +38,7 @@ export default function ContactPage() {
         crumbs={[{ label: "Contact" }]}
         whatsapp="packaging design"
         eyebrow="Contact"
-        title="Talk to the studio"
+        title="Contact our packaging studio"
         highlight="studio"
         intro={<p>Send a message or email us. We reply {site.facts.quoteReply}.</p>}
         actions={

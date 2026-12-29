@@ -1,10 +1,10 @@
 url,type,title,h1,target,cluster,priority,action,note
-/collapsible-rigid-boxes,collapsible-rigid-boxes,Collapsible Rigid Boxes,Rigid when it arrives. Flat when it ships.,collapsible rigid boxes,collapsible rigid boxes,P1,keep,
-/countries/canada,countries,Packaging Design Canada,Packaging design & custom boxes for Canada brands,custom packaging toronto,custom packaging toronto,P1,keep,
-/industries/cosmetics,industries,Cosmetics Boxes and Packaging,Cosmetics boxes and packaging,custom cosmetic boxes,custom cosmetic boxes,P1,keep,
+/collapsible-rigid-boxes,collapsible-rigid-boxes,"Collapsible Rigid Boxes, Ship Flat",Collapsible rigid boxes that ship flat,collapsible rigid boxes,collapsible rigid boxes,P1,keep,
+/countries/canada,countries,Packaging Design Canada,Packaging design & custom boxes for brands in Canada,custom packaging toronto,custom packaging toronto,P1,keep,
+/industries/cosmetics,industries,Custom Cosmetic Boxes and Packaging,Custom cosmetic boxes and packaging,custom cosmetic boxes,custom cosmetic boxes,P1,keep,
 /packaging-design,packaging-design,Packaging Design Services,Packaging design services for every product,packaging design company,packaging design company,P1,keep,
-/rigid-boxes,rigid-boxes,Custom Rigid Boxes,Rigid boxes built to be kept,custom rigid boxes,custom rigid boxes,P1,keep,
-/rigid-boxes/magnetic-closure,rigid-boxes,Custom Magnetic Closure Boxes,Magnetic Closure Box,magnetic closure boxes,magnetic closure boxes,P1,keep,
+/rigid-boxes,rigid-boxes,Custom Rigid Boxes,Custom rigid boxes built to be kept,custom rigid boxes,custom rigid boxes,P1,keep,
+/rigid-boxes/magnetic-closure,rigid-boxes,Custom Magnetic Closure Boxes,Custom magnetic closure boxes,magnetic closure boxes,magnetic closure boxes,P1,keep,
 /about,about,About Our Studio and Factory,A design studio with its own factory,about our studio and factory,,,keep,
 /blog,blog,Packaging guides,Packaging guides,packaging guides,,,keep,
 /blog/accessible-packaging-design,blog,Accessible Packaging Design Guide,Accessible and inclusive packaging design: a practical guide,accessible packaging design guide,,,keep,
@@ -63,7 +63,7 @@ url,type,title,h1,target,cluster,priority,action,note
 /blog/unboxing-experience-design,blog,Unboxing Experience Design Guide,Unboxing experience design: how to plan the moment of opening,unboxing experience design guide,,,keep,
 /blog/us-food-label-requirements,blog,US Food Label Requirements,US food packaging label requirements: Nutrition Facts and allergens,us food label requirements,,,keep,
 /blog/what-is-a-dieline,blog,What Is a Dieline? Complete Guide,What is a dieline? The complete guide for packaging,dieline,dieline,,keep,
-/boxes,boxes,All Custom Boxes: rigid and printed,Every box style we make,all custom boxes: rigid and printed,,,keep,
+/boxes,boxes,All Custom Boxes: rigid and printed,Custom boxes: every style we make,all custom boxes: rigid and printed,,,keep,
 /configure,configure,Configure a Box: live estimate,Configure a box.,configure a box: live estimate,,,keep,"utility page, no target query"
 /contact,contact,Contact,Talk to the studio,contact,,,keep,"utility page, no target query"
 /countries,countries,Countries We Ship Packaging To,We design and ship packaging to brands worldwide,countries we ship packaging to,,,keep,
@@ -75,14 +75,14 @@ url,type,title,h1,target,cluster,priority,action,note
 /countries/antigua-and-barbuda,countries,Packaging Design Antigua & Barbuda,Packaging design & custom boxes for Antigua and Barbuda brands,,,,noindex,pending local content (doorway audit)
 /countries/argentina,countries,Packaging Design Argentina,Packaging design & custom boxes for Argentina brands,,,,noindex,pending local content (doorway audit)
 /countries/armenia,countries,Packaging Design Armenia,Packaging design & custom boxes for Armenia brands,,,,noindex,pending local content (doorway audit)
-/countries/australia,countries,Packaging Design Australia,Packaging design & custom boxes for Australia brands,packaging design australia,,,keep,
+/countries/australia,countries,Packaging Design Australia,Packaging design & custom boxes for brands in Australia,packaging design australia,,,keep,
 /countries/austria,countries,Packaging Design Austria,Packaging design & custom boxes for Austria brands,,,,noindex,pending local content (doorway audit)
 /countries/azerbaijan,countries,Packaging Design Azerbaijan,Packaging design & custom boxes for Azerbaijan brands,,,,noindex,pending local content (doorway audit)
 /countries/bahamas,countries,Packaging Design Bahamas,Packaging design & custom boxes for Bahamas brands,,,,noindex,pending local content (doorway audit)
-/countries/bahrain,countries,Packaging Design Bahrain,Packaging design & custom boxes for Bahrain brands,packaging design bahrain,,,keep,
+/countries/bahrain,countries,Packaging Design Bahrain,Packaging design & custom boxes for brands in Bahrain,packaging design bahrain,,,keep,
 /countries/bangladesh,countries,Packaging Design Bangladesh,Packaging design & custom boxes for Bangladesh brands,,,,noindex,pending local content (doorway audit)
 /countries/barbados,countries,Packaging Design Barbados,Packaging design & custom boxes for Barbados brands,,,,noindex,pending local content (doorway audit)
-/countries/belgium,countries,Packaging Design Belgium,Packaging design & custom boxes for Belgium brands,packaging design belgium,,,keep,
+/countries/belgium,countries,Packaging Design Belgium,Packaging design & custom boxes for brands in Belgium,packaging design belgium,,,keep,
 /countries/belize,countries,Packaging Design Belize,Packaging design & custom boxes for Belize brands,,,,noindex,pending local content (doorway audit)
 /countries/benin,countries,Packaging Design Benin,Packaging design & custom boxes for Benin brands,,,,noindex,pending local content (doorway audit)
 /countries/bhutan,countries,Packaging Design Bhutan,Packaging design & custom boxes for Bhutan brands,,,,noindex,pending local content (doorway audit)
@@ -100,7 +100,7 @@ url,type,title,h1,target,cluster,priority,action,note
 /countries/central-african-republic,countries,Packaging: Central African Republic,Packaging design & custom boxes for Central African Republic brands,,,,noindex,pending local content (doorway audit)
 /countries/chad,countries,Packaging Design Chad,Packaging design & custom boxes for Chad brands,,,,noindex,pending local content (doorway audit)
 /countries/chile,countries,Packaging Design Chile,Packaging design & custom boxes for Chile brands,,,,noindex,pending local content (doorway audit)
-/countries/china,countries,Packaging Design China,Packaging design & custom boxes for China brands,packaging design china,,,keep,
+/countries/china,countries,Packaging Design China,Packaging design & custom boxes for brands in China,packaging design china,,,keep,
 /countries/colombia,countries,Packaging Design Colombia,Packaging design & custom boxes for Colombia brands,,,,noindex,pending local content (doorway audit)
 /countries/comoros,countries,Packaging Design Comoros,Packaging design & custom boxes for Comoros brands,,,,noindex,pending local content (doorway audit)
 /countries/costa-rica,countries,Packaging Design Costa Rica,Packaging design & custom boxes for Costa Rica brands,,,,noindex,pending local content (doorway audit)
@@ -123,11 +123,11 @@ url,type,title,h1,target,cluster,priority,action,note
 /countries/ethiopia,countries,Packaging Design Ethiopia,Packaging design & custom boxes for Ethiopia brands,,,,noindex,pending local content (doorway audit)
 /countries/fiji,countries,Packaging Design Fiji,Packaging design & custom boxes for Fiji brands,,,,noindex,pending local content (doorway audit)
 /countries/finland,countries,Packaging Design Finland,Packaging design & custom boxes for Finland brands,,,,noindex,pending local content (doorway audit)
-/countries/france,countries,Packaging Design France,Packaging design & custom boxes for France brands,packaging design france,,,keep,
+/countries/france,countries,Packaging Design France,Packaging design & custom boxes for brands in France,packaging design france,,,keep,
 /countries/gabon,countries,Packaging Design Gabon,Packaging design & custom boxes for Gabon brands,,,,noindex,pending local content (doorway audit)
 /countries/gambia,countries,Packaging Design Gambia,Packaging design & custom boxes for Gambia brands,,,,noindex,pending local content (doorway audit)
 /countries/georgia,countries,Packaging Design Georgia,Packaging design & custom boxes for Georgia brands,,,,noindex,pending local content (doorway audit)
-/countries/germany,countries,Packaging Design Germany,Packaging design & custom boxes for Germany brands,packaging design germany,,,keep,
+/countries/germany,countries,Packaging Design Germany,Packaging design & custom boxes for brands in Germany,packaging design germany,,,keep,
 /countries/ghana,countries,Packaging Design Ghana,Packaging design & custom boxes for Ghana brands,,,,noindex,pending local content (doorway audit)
 /countries/greece,countries,Packaging Design Greece,Packaging design & custom boxes for Greece brands,,,,noindex,pending local content (doorway audit)
 /countries/grenada,countries,Packaging Design Grenada,Packaging design & custom boxes for Grenada brands,,,,noindex,pending local content (doorway audit)
@@ -137,22 +137,22 @@ url,type,title,h1,target,cluster,priority,action,note
 /countries/guyana,countries,Packaging Design Guyana,Packaging design & custom boxes for Guyana brands,,,,noindex,pending local content (doorway audit)
 /countries/haiti,countries,Packaging Design Haiti,Packaging design & custom boxes for Haiti brands,,,,noindex,pending local content (doorway audit)
 /countries/honduras,countries,Packaging Design Honduras,Packaging design & custom boxes for Honduras brands,,,,noindex,pending local content (doorway audit)
-/countries/hong-kong,countries,Packaging Design Hong Kong,Packaging design & custom boxes for Hong Kong brands,packaging design hong kong,,,keep,
+/countries/hong-kong,countries,Packaging Design Hong Kong,Packaging design & custom boxes for brands in Hong Kong,packaging design hong kong,,,keep,
 /countries/hungary,countries,Packaging Design Hungary,Packaging design & custom boxes for Hungary brands,,,,noindex,pending local content (doorway audit)
 /countries/iceland,countries,Packaging Design Iceland,Packaging design & custom boxes for Iceland brands,,,,noindex,pending local content (doorway audit)
-/countries/india,countries,Packaging Design India,Packaging design & custom boxes for India brands,packaging design india,,,keep,
+/countries/india,countries,Packaging Design India,Packaging design & custom boxes for brands in India,packaging design india,,,keep,
 /countries/indonesia,countries,Packaging Design Indonesia,Packaging design & custom boxes for Indonesia brands,,,,noindex,pending local content (doorway audit)
 /countries/iraq,countries,Packaging Design Iraq,Packaging design & custom boxes for Iraq brands,,,,noindex,pending local content (doorway audit)
-/countries/ireland,countries,Packaging Design Ireland,Packaging design & custom boxes for Ireland brands,packaging design ireland,,,keep,
+/countries/ireland,countries,Packaging Design Ireland,Packaging design & custom boxes for brands in Ireland,packaging design ireland,,,keep,
 /countries/israel,countries,Packaging Design Israel,Packaging design & custom boxes for Israel brands,,,,noindex,pending local content (doorway audit)
 /countries/italy,countries,Packaging Design Italy,Packaging design & custom boxes for Italy brands,,,,noindex,pending local content (doorway audit)
 /countries/jamaica,countries,Packaging Design Jamaica,Packaging design & custom boxes for Jamaica brands,,,,noindex,pending local content (doorway audit)
-/countries/japan,countries,Packaging Design Japan,Packaging design & custom boxes for Japan brands,packaging design japan,,,keep,
+/countries/japan,countries,Packaging Design Japan,Packaging design & custom boxes for brands in Japan,packaging design japan,,,keep,
 /countries/jordan,countries,Packaging Design Jordan,Packaging design & custom boxes for Jordan brands,,,,noindex,pending local content (doorway audit)
 /countries/kazakhstan,countries,Packaging Design Kazakhstan,Packaging design & custom boxes for Kazakhstan brands,,,,noindex,pending local content (doorway audit)
 /countries/kenya,countries,Packaging Design Kenya,Packaging design & custom boxes for Kenya brands,,,,noindex,pending local content (doorway audit)
 /countries/kiribati,countries,Packaging Design Kiribati,Packaging design & custom boxes for Kiribati brands,,,,noindex,pending local content (doorway audit)
-/countries/kuwait,countries,Packaging Design Kuwait,Packaging design & custom boxes for Kuwait brands,packaging design kuwait,,,keep,
+/countries/kuwait,countries,Packaging Design Kuwait,Packaging design & custom boxes for brands in Kuwait,packaging design kuwait,,,keep,
 /countries/kyrgyzstan,countries,Packaging Design Kyrgyzstan,Packaging design & custom boxes for Kyrgyzstan brands,,,,noindex,pending local content (doorway audit)
 /countries/laos,countries,Packaging Design Laos,Packaging design & custom boxes for Laos brands,,,,noindex,pending local content (doorway audit)
 /countries/latvia,countries,Packaging Design Latvia,Packaging design & custom boxes for Latvia brands,,,,noindex,pending local content (doorway audit)
@@ -165,7 +165,7 @@ url,type,title,h1,target,cluster,priority,action,note
 /countries/luxembourg,countries,Packaging Design Luxembourg,Packaging design & custom boxes for Luxembourg brands,,,,noindex,pending local content (doorway audit)
 /countries/madagascar,countries,Packaging Design Madagascar,Packaging design & custom boxes for Madagascar brands,,,,noindex,pending local content (doorway audit)
 /countries/malawi,countries,Packaging Design Malawi,Packaging design & custom boxes for Malawi brands,,,,noindex,pending local content (doorway audit)
-/countries/malaysia,countries,Packaging Design Malaysia,Packaging design & custom boxes for Malaysia brands,packaging design malaysia,,,keep,
+/countries/malaysia,countries,Packaging Design Malaysia,Packaging design & custom boxes for brands in Malaysia,packaging design malaysia,,,keep,
 /countries/maldives,countries,Packaging Design Maldives,Packaging design & custom boxes for Maldives brands,,,,noindex,pending local content (doorway audit)
 /countries/mali,countries,Packaging Design Mali,Packaging design & custom boxes for Mali brands,,,,noindex,pending local content (doorway audit)
 /countries/malta,countries,Packaging Design Malta,Packaging design & custom boxes for Malta brands,,,,noindex,pending local content (doorway audit)
@@ -184,25 +184,25 @@ url,type,title,h1,target,cluster,priority,action,note
 /countries/namibia,countries,Packaging Design Namibia,Packaging design & custom boxes for Namibia brands,,,,noindex,pending local content (doorway audit)
 /countries/nauru,countries,Packaging Design Nauru,Packaging design & custom boxes for Nauru brands,,,,noindex,pending local content (doorway audit)
 /countries/nepal,countries,Packaging Design Nepal,Packaging design & custom boxes for Nepal brands,,,,noindex,pending local content (doorway audit)
-/countries/netherlands,countries,Packaging Design Netherlands,Packaging design & custom boxes for Netherlands brands,packaging design netherlands,,,keep,
-/countries/new-zealand,countries,Packaging Design New Zealand,Packaging design & custom boxes for New Zealand brands,packaging design new zealand,,,keep,
+/countries/netherlands,countries,Packaging Design Netherlands,Packaging design & custom boxes for brands in the Netherlands,packaging design netherlands,,,keep,
+/countries/new-zealand,countries,Packaging Design New Zealand,Packaging design & custom boxes for brands in New Zealand,packaging design new zealand,,,keep,
 /countries/nicaragua,countries,Packaging Design Nicaragua,Packaging design & custom boxes for Nicaragua brands,,,,noindex,pending local content (doorway audit)
 /countries/niger,countries,Packaging Design Niger,Packaging design & custom boxes for Niger brands,,,,noindex,pending local content (doorway audit)
 /countries/nigeria,countries,Packaging Design Nigeria,Packaging design & custom boxes for Nigeria brands,,,,noindex,pending local content (doorway audit)
 /countries/north-macedonia,countries,Packaging Design North Macedonia,Packaging design & custom boxes for North Macedonia brands,,,,noindex,pending local content (doorway audit)
 /countries/norway,countries,Packaging Design Norway,Packaging design & custom boxes for Norway brands,,,,noindex,pending local content (doorway audit)
-/countries/oman,countries,Packaging Design Oman,Packaging design & custom boxes for Oman brands,packaging design oman,,,keep,
-/countries/pakistan,countries,Packaging Design Pakistan,Packaging design & custom boxes for Pakistan brands,packaging design pakistan,,,keep,
+/countries/oman,countries,Packaging Design Oman,Packaging design & custom boxes for brands in Oman,packaging design oman,,,keep,
+/countries/pakistan,countries,Packaging Design Pakistan,Packaging design & custom boxes for brands in Pakistan,packaging design pakistan,,,keep,
 /countries/palau,countries,Packaging Design Palau,Packaging design & custom boxes for Palau brands,,,,noindex,pending local content (doorway audit)
 /countries/palestine,countries,Packaging Design Palestine,Packaging design & custom boxes for Palestine brands,,,,noindex,pending local content (doorway audit)
 /countries/panama,countries,Packaging Design Panama,Packaging design & custom boxes for Panama brands,,,,noindex,pending local content (doorway audit)
 /countries/papua-new-guinea,countries,Packaging Design Papua New Guinea,Packaging design & custom boxes for Papua New Guinea brands,,,,noindex,pending local content (doorway audit)
 /countries/paraguay,countries,Packaging Design Paraguay,Packaging design & custom boxes for Paraguay brands,,,,noindex,pending local content (doorway audit)
 /countries/peru,countries,Packaging Design Peru,Packaging design & custom boxes for Peru brands,,,,noindex,pending local content (doorway audit)
-/countries/philippines,countries,Packaging Design Philippines,Packaging design & custom boxes for Philippines brands,packaging design philippines,,,keep,
+/countries/philippines,countries,Packaging Design Philippines,Packaging design & custom boxes for brands in the Philippines,packaging design philippines,,,keep,
 /countries/poland,countries,Packaging Design Poland,Packaging design & custom boxes for Poland brands,,,,noindex,pending local content (doorway audit)
 /countries/portugal,countries,Packaging Design Portugal,Packaging design & custom boxes for Portugal brands,,,,noindex,pending local content (doorway audit)
-/countries/qatar,countries,Packaging Design Qatar,Packaging design & custom boxes for Qatar brands,packaging design qatar,,,keep,
+/countries/qatar,countries,Packaging Design Qatar,Packaging design & custom boxes for brands in Qatar,packaging design qatar,,,keep,
 /countries/republic-of-the-congo,countries,Packaging Design Congo,Packaging design & custom boxes for Republic of the Congo brands,,,,noindex,pending local content (doorway audit)
 /countries/romania,countries,Packaging Design Romania,Packaging design & custom boxes for Romania brands,,,,noindex,pending local content (doorway audit)
 /countries/rwanda,countries,Packaging Design Rwanda,Packaging design & custom boxes for Rwanda brands,,,,noindex,pending local content (doorway audit)
@@ -212,25 +212,25 @@ url,type,title,h1,target,cluster,priority,action,note
 /countries/samoa,countries,Packaging Design Samoa,Packaging design & custom boxes for Samoa brands,,,,noindex,pending local content (doorway audit)
 /countries/san-marino,countries,Packaging Design San Marino,Packaging design & custom boxes for San Marino brands,,,,noindex,pending local content (doorway audit)
 /countries/sao-tome-and-principe,countries,Packaging: São Tomé & Príncipe,Packaging design & custom boxes for São Tomé and Príncipe brands,,,,noindex,pending local content (doorway audit)
-/countries/saudi-arabia,countries,Packaging Design Saudi Arabia,Packaging design & custom boxes for Saudi Arabia brands,packaging design saudi arabia,,,keep,
+/countries/saudi-arabia,countries,Packaging Design Saudi Arabia,Packaging design & custom boxes for brands in Saudi Arabia,packaging design saudi arabia,,,keep,
 /countries/senegal,countries,Packaging Design Senegal,Packaging design & custom boxes for Senegal brands,,,,noindex,pending local content (doorway audit)
 /countries/serbia,countries,Packaging Design Serbia,Packaging design & custom boxes for Serbia brands,,,,noindex,pending local content (doorway audit)
 /countries/seychelles,countries,Packaging Design Seychelles,Packaging design & custom boxes for Seychelles brands,,,,noindex,pending local content (doorway audit)
 /countries/sierra-leone,countries,Packaging Design Sierra Leone,Packaging design & custom boxes for Sierra Leone brands,,,,noindex,pending local content (doorway audit)
-/countries/singapore,countries,Packaging Design Singapore,Packaging design & custom boxes for Singapore brands,packaging design singapore,,,keep,
+/countries/singapore,countries,Packaging Design Singapore,Packaging design & custom boxes for brands in Singapore,packaging design singapore,,,keep,
 /countries/slovakia,countries,Packaging Design Slovakia,Packaging design & custom boxes for Slovakia brands,,,,noindex,pending local content (doorway audit)
 /countries/slovenia,countries,Packaging Design Slovenia,Packaging design & custom boxes for Slovenia brands,,,,noindex,pending local content (doorway audit)
 /countries/solomon-islands,countries,Packaging Design Solomon Islands,Packaging design & custom boxes for Solomon Islands brands,,,,noindex,pending local content (doorway audit)
 /countries/somalia,countries,Packaging Design Somalia,Packaging design & custom boxes for Somalia brands,,,,noindex,pending local content (doorway audit)
-/countries/south-africa,countries,Packaging Design South Africa,Packaging design & custom boxes for South Africa brands,packaging design south africa,,,keep,
+/countries/south-africa,countries,Packaging Design South Africa,Packaging design & custom boxes for brands in South Africa,packaging design south africa,,,keep,
 /countries/south-korea,countries,Packaging Design South Korea,Packaging design & custom boxes for South Korea brands,,,,noindex,pending local content (doorway audit)
 /countries/south-sudan,countries,Packaging Design South Sudan,Packaging design & custom boxes for South Sudan brands,,,,noindex,pending local content (doorway audit)
 /countries/spain,countries,Packaging Design Spain,Packaging design & custom boxes for Spain brands,,,,noindex,pending local content (doorway audit)
 /countries/sri-lanka,countries,Packaging Design Sri Lanka,Packaging design & custom boxes for Sri Lanka brands,,,,noindex,pending local content (doorway audit)
 /countries/sudan,countries,Packaging Design Sudan,Packaging design & custom boxes for Sudan brands,,,,noindex,pending local content (doorway audit)
 /countries/suriname,countries,Packaging Design Suriname,Packaging design & custom boxes for Suriname brands,,,,noindex,pending local content (doorway audit)
-/countries/sweden,countries,Packaging Design Sweden,Packaging design & custom boxes for Sweden brands,packaging design sweden,,,keep,
-/countries/switzerland,countries,Packaging Design Switzerland,Packaging design & custom boxes for Switzerland brands,packaging design switzerland,,,keep,
+/countries/sweden,countries,Packaging Design Sweden,Packaging design & custom boxes for brands in Sweden,packaging design sweden,,,keep,
+/countries/switzerland,countries,Packaging Design Switzerland,Packaging design & custom boxes for brands in Switzerland,packaging design switzerland,,,keep,
 /countries/taiwan,countries,Packaging Design Taiwan,Packaging design & custom boxes for Taiwan brands,,,,noindex,pending local content (doorway audit)
 /countries/tajikistan,countries,Packaging Design Tajikistan,Packaging design & custom boxes for Tajikistan brands,,,,noindex,pending local content (doorway audit)
 /countries/tanzania,countries,Packaging Design Tanzania,Packaging design & custom boxes for Tanzania brands,,,,noindex,pending local content (doorway audit)
@@ -243,11 +243,11 @@ url,type,title,h1,target,cluster,priority,action,note
 /countries/turkey,countries,Packaging Design Turkey,Packaging design & custom boxes for Turkey brands,,,,noindex,pending local content (doorway audit)
 /countries/turkmenistan,countries,Packaging Design Turkmenistan,Packaging design & custom boxes for Turkmenistan brands,,,,noindex,pending local content (doorway audit)
 /countries/tuvalu,countries,Packaging Design Tuvalu,Packaging design & custom boxes for Tuvalu brands,,,,noindex,pending local content (doorway audit)
-/countries/uae,countries,Packaging Design UAE,Packaging design & custom boxes for United Arab Emirates brands,packaging design uae,,,keep,
+/countries/uae,countries,Packaging Design UAE,Packaging design & custom boxes for brands in the UAE,packaging design uae,,,keep,
 /countries/uganda,countries,Packaging Design Uganda,Packaging design & custom boxes for Uganda brands,,,,noindex,pending local content (doorway audit)
 /countries/ukraine,countries,Packaging Design Ukraine,Packaging design & custom boxes for Ukraine brands,,,,noindex,pending local content (doorway audit)
-/countries/united-kingdom,countries,Packaging Design United Kingdom,Packaging design & custom boxes for United Kingdom brands,packaging design united kingdom,,,keep,
-/countries/united-states,countries,Packaging Design United States,Packaging design & custom boxes for United States brands,packaging design united states,,,keep,
+/countries/united-kingdom,countries,Packaging Design United Kingdom,Packaging design & custom boxes for brands in the UK,packaging design united kingdom,,,keep,
+/countries/united-states,countries,Packaging Design United States,Packaging design & custom boxes for brands in the United States,packaging design united states,,,keep,
 /countries/uruguay,countries,Packaging Design Uruguay,Packaging design & custom boxes for Uruguay brands,,,,noindex,pending local content (doorway audit)
 /countries/uzbekistan,countries,Packaging Design Uzbekistan,Packaging design & custom boxes for Uzbekistan brands,,,,noindex,pending local content (doorway audit)
 /countries/vanuatu,countries,Packaging Design Vanuatu,Packaging design & custom boxes for Vanuatu brands,,,,noindex,pending local content (doorway audit)
@@ -257,28 +257,28 @@ url,type,title,h1,target,cluster,priority,action,note
 /countries/yemen,countries,Packaging Design Yemen,Packaging design & custom boxes for Yemen brands,,,,noindex,pending local content (doorway audit)
 /countries/zambia,countries,Packaging Design Zambia,Packaging design & custom boxes for Zambia brands,,,,noindex,pending local content (doorway audit)
 /countries/zimbabwe,countries,Packaging Design Zimbabwe,Packaging design & custom boxes for Zimbabwe brands,,,,noindex,pending local content (doorway audit)
-/factory,factory,Our Rigid Box Factory,Where your boxes are made,our rigid box factory,,,keep,
+/factory,factory,Our Rigid Box Factory,"Our rigid box factory, where your boxes are made",our rigid box factory,,,keep,
 /faq,faq,FAQ,"Questions, answered",faq,,,keep,
-/finishes,finishes,Box Finishes and Print Effects,Finishes people notice,box finishes,box finishes,,keep,
+/finishes,finishes,Box Finishes and Print Effects,Box finishes people notice,box finishes,box finishes,,keep,
 /get-a-quote,get-a-quote,Get a Quote,Get a quote for your packaging,get a quote,,,keep,"utility page, no target query"
 /glossary,glossary,Packaging Glossary: Terms Explained,Packaging glossary,packaging glossary: terms explained,,,keep,
-/,home,Packaging Designed and Made Under One Roof,"We design and print your pouches, labels, cartons, rigid boxes and mailer boxes.We design and printyour pouches.labels.cartons.rigid boxes.mailer boxes.pouches.",packaging designed and made under one roof,,,keep,
+/,home,The World of Packaging | Custom Packaging Design and Boxes,"We design and print your pouches, labels, cartons, rigid boxes and mailer boxes.",packaging designed and made under one roof,,,keep,
 /how-it-works,how-it-works,How It Works: Brief to Boxes,From brief to boxes,how it works: brief to boxes,,,keep,
-/industries,industries,Industries: packaging by category,Packaging for your industry,industries: packaging by category,,,keep,
-/industries/apparel,industries,Apparel Boxes and Packaging,Apparel boxes and packaging,apparel boxes and packaging,,,keep,
-/industries/candles,industries,Candles Boxes and Packaging,Candles boxes and packaging,candle boxes,candle boxes,,keep,
-/industries/cbd,industries,CBD Boxes and Packaging,CBD boxes and packaging,cbd boxes and packaging,,,keep,
-/industries/chocolates,industries,Chocolates Boxes and Packaging,Chocolates boxes and packaging,chocolate boxes,chocolate boxes,,keep,
-/industries/electronics,industries,Electronics Boxes and Packaging,Electronics boxes and packaging,electronics boxes and packaging,,,keep,
-/industries/food-bakery,industries,Food & Bakery Boxes and Packaging,Food & Bakery boxes and packaging,food & bakery boxes and packaging,,,keep,
-/industries/gifts-pr-kits,industries,PR Kits & Gifts Boxes and Packaging,PR Kits & Gifts boxes and packaging,pr kits & gifts boxes and packaging,,,keep,
-/industries/jewelry,industries,Jewellery Boxes and Packaging,Jewellery boxes and packaging,jewellery boxes,jewellery boxes,,keep,
-/industries/perfume,industries,Perfume Boxes and Packaging,Perfume boxes and packaging,perfume boxes and packaging,,,keep,
-/industries/pharmaceutical,industries,Pharmaceutical Boxes and Packaging,Pharmaceutical boxes and packaging,pharmaceutical boxes and packaging,,,keep,
-/industries/supplements,industries,Supplements Boxes and Packaging,Supplements boxes and packaging,supplement boxes,supplement boxes,,keep,
-/industries/watches,industries,Watches Boxes and Packaging,Watches boxes and packaging,watches boxes and packaging,,,keep,
-/inserts,inserts,"Box Inserts: EVA, Card and More",Inserts that hold everything in place,box inserts,box inserts,,keep,
-/materials,materials,Packaging Materials for Boxes,Board and paper for every box,packaging materials for boxes,,,keep,
+/industries,industries,Custom Packaging by Industry,Custom packaging for your industry,industries: packaging by category,,,keep,
+/industries/apparel,industries,Custom Apparel Boxes and Packaging,Custom apparel boxes and packaging,apparel boxes and packaging,,,keep,
+/industries/candles,industries,Custom Candle Boxes and Packaging,Custom candle boxes and packaging,candle boxes,candle boxes,,keep,
+/industries/cbd,industries,Custom CBD Boxes and Packaging,Custom CBD boxes and packaging,cbd boxes and packaging,,,keep,
+/industries/chocolates,industries,Custom Chocolate Boxes & Packaging,Custom chocolate boxes and packaging,chocolate boxes,chocolate boxes,,keep,
+/industries/electronics,industries,Custom Electronics Boxes & Packaging,Custom electronics boxes and packaging,electronics boxes and packaging,,,keep,
+/industries/food-bakery,industries,Custom Food and Bakery Boxes,Custom food and bakery boxes and packaging,food & bakery boxes and packaging,,,keep,
+/industries/gifts-pr-kits,industries,Custom Gift and PR Kit Boxes,Custom gift and PR kit boxes and packaging,pr kits & gifts boxes and packaging,,,keep,
+/industries/jewelry,industries,Custom Jewelry Boxes and Packaging,Custom jewelry boxes and packaging,jewellery boxes,jewellery boxes,,keep,
+/industries/perfume,industries,Custom Perfume Boxes and Packaging,Custom perfume boxes and packaging,perfume boxes and packaging,,,keep,
+/industries/pharmaceutical,industries,Custom Pharmaceutical Boxes,Custom pharmaceutical boxes and packaging,pharmaceutical boxes and packaging,,,keep,
+/industries/supplements,industries,Custom Supplement Boxes & Packaging,Custom supplement boxes and packaging,supplement boxes,supplement boxes,,keep,
+/industries/watches,industries,Custom Watch Boxes and Packaging,Custom watch boxes and packaging,watches boxes and packaging,,,keep,
+/inserts,inserts,"Box Inserts: EVA, Card and More",Box inserts that hold everything in place,box inserts,box inserts,,keep,
+/materials,materials,Packaging Materials for Boxes,Packaging materials for every box,packaging materials for boxes,,,keep,
 /packages,packages,Design and Packaging Bundles,Design and boxes in one scope,design and packaging bundles,,,keep,
 /packaging-design/3d-packaging-mockups,packaging-design,Product Mockup Design,Product mockup design that looks like a photograph,product mockup design,,,keep,
 /packaging-design/amazon-packaging-design,packaging-design,Amazon Packaging Design,Amazon packaging design and listing images that sell,amazon packaging design,,,keep,
@@ -314,7 +314,7 @@ url,type,title,h1,target,cluster,priority,action,note
 /packaging-design/private-label-packaging-design,packaging-design,Private Label Packaging Design,Private label packaging design for brands and manufacturers,private label packaging design,,,keep,
 /packaging-design/retail-display-design,packaging-design,Retail Display Design,Retail display design that earns space by the till,retail display design,,,keep,
 /packaging-design/retail-packaging-design,packaging-design,Retail Packaging Design,Retail packaging design that wins the shelf,retail packaging design,,,keep,
-/packaging-design/rigid-luxury-box-design,packaging-design,Rigid & Luxury Box Design,Rigid box design for products that deserve a keepsake,rigid box design,,,keep,"owns rigid box design; already links to /rigid-boxes"
+/packaging-design/rigid-luxury-box-design,packaging-design,Rigid & Luxury Box Design,Rigid box design for products that deserve a keepsake,rigid box design,,,keep,owns rigid box design; already links to /rigid-boxes
 /packaging-design/shoe-box-design,packaging-design,Shoe Box Design,Shoe box design for boxes customers keep,shoe box design,,,keep,
 /packaging-design/shopping-bag-design,packaging-design,Bag & Shopping Bag Design,Shopping bag design that turns customers into walking ads,bag & shopping bag design,,,keep,
 /packaging-design/skincare-packaging-design,packaging-design,Skincare Packaging Design,Skincare packaging design that looks as clean as the formula,skincare packaging design,,,keep,
@@ -331,28 +331,28 @@ url,type,title,h1,target,cluster,priority,action,note
 /packaging-design/watch-packaging-design,packaging-design,Watch Packaging Design,Watch packaging design with presentation-box quality,watch packaging design,,,keep,
 /packaging-design/wine-spirits-label-design,packaging-design,Liquor Label Design,"Liquor label design for spirits, wine and beer",liquor label design,,,keep,
 /pricing,pricing,Packaging Design Cost and Pricing,Packaging design cost and box pricing,packaging minimum order,packaging minimum order,,keep,
-/printed-boxes,printed-boxes,Custom Printed Boxes,Printed boxes in any size,custom printed boxes,custom printed boxes,,keep,
-/printed-boxes/display,printed-boxes,Custom Printed Display Box,Display Box,custom printed display box,,,keep,
-/printed-boxes/folding-carton,printed-boxes,Custom Printed Folding Carton,Folding Carton,custom printed folding carton,,,keep,
-/printed-boxes/gable,printed-boxes,Custom Printed Gable Box,Gable Box,custom printed gable box,,,keep,
-/printed-boxes/mailer,printed-boxes,Custom Printed Mailer Box,Mailer Box,custom mailer boxes,custom mailer boxes,,keep,
-/printed-boxes/pillow,printed-boxes,Custom Printed Pillow Box,Pillow Box,custom printed pillow box,,,keep,
-/printed-boxes/shipping,printed-boxes,Custom Printed Shipping Carton,Shipping Carton,custom printed shipping carton,,,keep,
-/printed-boxes/sleeve,printed-boxes,Custom Printed Sleeve Box,Sleeve Box,custom printed sleeve box,,,keep,
-/printed-boxes/tuck-end,printed-boxes,Custom Printed Tuck End Box,Tuck End Box,custom printed tuck end box,,,keep,
-/printed-boxes/window,printed-boxes,Custom Printed Window Box,Window Box,custom printed window box,,,keep,
+/printed-boxes,printed-boxes,Custom Printed Boxes,Custom printed boxes in any size,custom printed boxes,custom printed boxes,,keep,
+/printed-boxes/display,printed-boxes,Custom Printed Display Boxes,Custom printed display boxes,custom printed display box,,,keep,
+/printed-boxes/folding-carton,printed-boxes,Custom Printed Folding Cartons,Custom printed folding cartons,custom printed folding carton,,,keep,
+/printed-boxes/gable,printed-boxes,Custom Printed Gable Boxes,Custom printed gable boxes,custom printed gable box,,,keep,
+/printed-boxes/mailer,printed-boxes,Custom Printed Mailer Boxes,Custom printed mailer boxes,custom mailer boxes,custom mailer boxes,,keep,
+/printed-boxes/pillow,printed-boxes,Custom Printed Pillow Boxes,Custom printed pillow boxes,custom printed pillow box,,,keep,
+/printed-boxes/shipping,printed-boxes,Custom Printed Shipping Cartons,Custom printed shipping cartons,custom printed shipping carton,,,keep,
+/printed-boxes/sleeve,printed-boxes,Custom Printed Sleeve Boxes,Custom printed sleeve boxes,custom printed sleeve box,,,keep,
+/printed-boxes/tuck-end,printed-boxes,Custom Printed Tuck End Boxes,Custom printed tuck end boxes,custom printed tuck end box,,,keep,
+/printed-boxes/window,printed-boxes,Custom Printed Window Boxes,Custom printed window boxes,custom printed window box,,,keep,
 /privacy,privacy,Privacy Policy,Privacy Policy,privacy policy,,,keep,"utility page, no target query"
-/rigid-boxes/book-style,rigid-boxes,Custom Book Style Boxes,Book Style Box,custom book style boxes,,,keep,
+/rigid-boxes/book-style,rigid-boxes,Custom Book Style Boxes,Custom book style boxes,custom book style boxes,,,keep,
 /rigid-boxes/collapsible,rigid-boxes,Custom Collapsible Rigid Boxes,Collapsible Rigid Box,,,,canonical,canonical to /collapsible-rigid-boxes
-/rigid-boxes/drawer,rigid-boxes,Custom Drawer Boxes,Drawer Box,custom drawer boxes,,,keep,
-/rigid-boxes/lid-and-base,rigid-boxes,Custom Lid & Base Boxes,Lid & Base Box,custom lid & base boxes,,,keep,
-/rigid-boxes/shoulder-neck,rigid-boxes,Custom Shoulder Neck Boxes,Shoulder Neck Box,custom shoulder neck boxes,,,keep,
-/rigid-boxes/tube,rigid-boxes,Custom Rigid Tubes,Rigid Tube,custom rigid tubes,,,keep,
-/rigid-boxes/window,rigid-boxes,Custom Window Rigid Boxes,Window Rigid Box,custom window rigid boxes,,,keep,
+/rigid-boxes/drawer,rigid-boxes,Custom Drawer Boxes,Custom drawer boxes,custom drawer boxes,,,keep,
+/rigid-boxes/lid-and-base,rigid-boxes,Custom Lid & Base Boxes,Custom lid & base boxes,custom lid & base boxes,,,keep,
+/rigid-boxes/shoulder-neck,rigid-boxes,Custom Shoulder Neck Boxes,Custom shoulder neck boxes,custom shoulder neck boxes,,,keep,
+/rigid-boxes/tube,rigid-boxes,Custom Rigid Tubes,Custom rigid tubes,custom rigid tubes,,,keep,
+/rigid-boxes/window,rigid-boxes,Custom Window Rigid Boxes,Custom window rigid boxes,custom window rigid boxes,,,keep,
 /services,services,Branding Services,Branding and packaging design that gets made,branding services,,,keep,
-/services/brand-identity,services,Brand Identity,Brand Identity,brand identity,,,keep,
+/services/brand-identity,services,Brand Identity Design,Brand Identity design,brand identity,,,keep,
 /services/logo-design,services,Logo Design,Logo Design,logo design,,,keep,
-/shipping,shipping,Worldwide Shipping: air and sea,From our factory to your door,worldwide shipping: air and sea,,,keep,
+/shipping,shipping,Worldwide Shipping: air and sea,"Packaging shipped worldwide, by air or sea",worldwide shipping: air and sea,,,keep,
 /start-a-project,start-a-project,Start a Project,Start your packaging project,start a project,,,keep,"utility page, no target query"
 /team,team,Our Design and Factory Team,One team from sketch to box,our design and factory team,,,keep,
 /terms,terms,Terms,Terms,terms,,,keep,"utility page, no target query"
@@ -367,3 +367,9 @@ url,type,title,h1,target,cluster,priority,action,note
 /work/submersible-mailer-unboxing,work,Submersible Packaging,Submersible: E-commerce mailer and unboxing kit,,,,noindex,utility or placeholder
 /work/united-gift-club-magnetic-gift-box,work,United Gift Club Packaging,United Gift Club: Magnetic closure rigid gift box,,,,noindex,utility or placeholder
 /work/wild-flowers-floral-gift-box,work,Wild Flowers Packaging,Wild Flowers: Floral printed gift box,,,,noindex,utility or placeholder
+/blog/rigid-box-cost,blog,Rigid Box Cost: What Sets the Price,Rigid box cost: what sets the price and how to lower it,rigid box cost,rigid box cost,P2,keep,new guide 2026-12-29
+/blog/types-of-rigid-boxes,blog,Types of Rigid Boxes: 8 Styles,Types of rigid boxes: eight styles and how to choose,types of rigid boxes,types of rigid boxes,P2,keep,new guide 2026-12-29
+/blog/how-rigid-boxes-are-made,blog,How Rigid Boxes Are Made,How rigid boxes are made: from greyboard to finished box,how are rigid boxes made,how are rigid boxes made,P2,keep,new guide 2026-12-29
+/blog/packaging-moq-explained,blog,Packaging MOQ Explained,Packaging MOQ explained: why minimums exist and how to work with them,packaging moq,packaging moq,P2,keep,new guide 2026-12-29
+/blog/e-flute-vs-b-flute,blog,E-Flute vs B-Flute for Mailer Boxes,E-flute vs B-flute: which board for mailer boxes?,e flute vs b flute,e flute vs b flute,P2,keep,new guide 2026-12-29
+/blog/bilingual-packaging-design-canada,blog,Bilingual Packaging Design Canada,Bilingual packaging design in Canada: English and French layouts that work,bilingual packaging design,bilingual packaging design,P2,keep,new guide 2026-12-29

@@ -1,3 +1,4 @@
+import { STOCK } from "./photos";
 import { designHref, designServices } from "./designServices";
 import { industries } from "./industries";
 import { featuredCountries } from "./linking";
@@ -34,6 +35,7 @@ export const boxesPromo = {
   title: "Collapsible rigid boxes ship flat",
   text: "Rigid when it arrives, flat when it travels.",
   href: "/collapsible-rigid-boxes",
+  image: { src: `${STOCK.navyMagnetic.file}-1200.webp`, alt: STOCK.navyMagnetic.alt },
 };
 
 /** Packaging Design mega menu: By Product, By Format, Branding, By Industry. */

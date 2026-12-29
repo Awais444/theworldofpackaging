@@ -5,7 +5,7 @@ export type Step = { title: string; body: string };
 /** Numbered steps joined by a line: horizontal on desktop, vertical on mobile. */
 export function StepList({ steps, dark = false }: { steps: Step[]; dark?: boolean }) {
   return (
-    <ol className={cn("relative grid gap-8 lg:gap-6", steps.length >= 4 ? "lg:grid-cols-4" : "lg:grid-cols-3")} style={{ ["--n" as string]: steps.length }}>
+    <ol className={cn("relative grid gap-8 lg:gap-6", steps.length === 5 ? "lg:grid-cols-5" : steps.length === 4 || steps.length > 6 ? "lg:grid-cols-4" : "lg:grid-cols-3")} style={{ ["--n" as string]: steps.length }}>
       {steps.map((s, i) => (
         <li key={s.title} className="relative flex gap-5 lg:block">
           {/* Connector: down to the next step on mobile, across to it on desktop. */}

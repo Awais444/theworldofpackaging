@@ -576,6 +576,7 @@ const photos: Record<string, Photo> = {
   "printed-shipping-gallery-2": STOCK.shipStack,
   "finish-embossing": STOCK.embossCover,
   "printed-gable-gallery-1": { ...PHOTOS.soapSet, position: "0% 20%" },
+  "rigid-collapsible-hero": STOCK.navyMagnetic,
   // Homepage finishes bento: close-up crops of existing photos.
   "finish-foil-stamping": { ...STOCK.navyMagnetic, position: "72% 48%" },
   "finish-window-patch": { ...PHOTOS.soapCartons, position: "52% 38%" },

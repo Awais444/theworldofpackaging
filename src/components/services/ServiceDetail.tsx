@@ -38,7 +38,7 @@ export function ServiceDetail({ s }: { s: ServicePage }) {
         crumbs={[{ label: "Services", href: "/services" }, { label: s.name }]}
         eyebrow="Design service"
         title={s.name}
-        intro={<p>{fitAnswer([s.intro, s.summary, `We design it alongside packaging and make the boxes in our own factory, so the brand works on pack from the start.`])}</p>}
+        intro={fitAnswer([s.intro, s.summary, `We design it alongside packaging and make the boxes in our own factory, so the brand works on pack from the start.`])}
         slotId={`service-${s.slug}-hero`}
         actions={
           <>

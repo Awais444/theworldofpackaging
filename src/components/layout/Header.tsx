@@ -2,12 +2,12 @@
 
 import { AnimatePresence, m, useReducedMotion } from "framer-motion";
 import { ArrowRight, ChevronDown, MessageCircle } from "lucide-react";
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useRef, useState, createContext, useContext } from "react";
 import { site, whatsappMessage, whatsappUrl } from "@/config/site";
 import type { HeaderNav, MenuId } from "@/content/navigation";
-import { MagneticBoxClosed } from "@/components/illustrations";
 import { Button } from "@/components/ui/Button";
 import { Logo } from "@/components/ui/Logo";
 import { cn } from "@/lib/utils";
@@ -58,10 +58,10 @@ function BoxesPanel({ onNavigate }: { onNavigate: () => void }) {
         </div>
       ))}
       <Link href={boxesPromo.href} onClick={onNavigate} data-col className="group flex flex-col rounded-2xl bg-blue-50 p-5">
-        <div className="aspect-[4/3]">
-          <MagneticBoxClosed collapsible />
+        <div className="relative aspect-[4/3] overflow-hidden rounded-xl bg-silver-100">
+          <Image src={boxesPromo.image.src} alt={boxesPromo.image.alt} fill sizes="280px" className="object-cover transition-transform duration-500 group-hover:scale-[1.04]" />
         </div>
-        <p className="mt-2 font-heading text-lg font-bold leading-snug">{boxesPromo.title}</p>
+        <p className="mt-4 font-heading text-lg font-bold leading-snug">{boxesPromo.title}</p>
         <p className="mt-1 text-sm text-ink-500">{boxesPromo.text}</p>
         <span className="mt-3 inline-flex items-center gap-1 text-sm font-semibold text-blue-600">
           See collapsible boxes <ArrowRight aria-hidden="true" className="h-4 w-4 transition-transform group-hover:translate-x-1" />

@@ -50,12 +50,8 @@ export default function CollapsiblePage() {
         eyebrow="Ships flat"
         title="Collapsible rigid boxes that ship flat"
         highlight="flat"
-        intro={
-          <p>
-            A collapsible rigid box is a premium rigid box made from greyboard wrapped in printed paper, with hinged walls that let it fold flat. It looks and feels like a fixed rigid box once assembled, but ships and stores flat, so you need fewer cartons, pay for less freight volume and use less warehouse space. It assembles in seconds. We make them from {site.facts.collapsibleMoq} boxes, with a digital proof before print.
-          </p>
-        }
-        slotId="collapsible-flat"
+        intro={`A collapsible rigid box is a premium rigid box made from greyboard wrapped in printed paper, with hinged walls that let it fold flat. It looks and feels like a fixed rigid box once assembled, but ships and stores flat, so you need fewer cartons, pay for less freight volume and use less warehouse space. It assembles in seconds. We make them from ${site.facts.collapsibleMoq} boxes, with a digital proof before print.`}
+        slotId="rigid-collapsible-hero"
         actions={
           <>
             <Button href={`${quoteHref}?box=collapsible`} size="lg" arrow>

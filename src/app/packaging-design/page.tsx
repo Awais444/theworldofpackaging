@@ -47,7 +47,7 @@ export default function PackagingDesignHub() {
         eyebrow="Packaging design services"
         title="Packaging design services for every product"
         highlight="every"
-        intro={<p>Packaging design is the work of turning your product and brand into a box, label or pouch that protects, sells and meets the labelling rules. It covers structure and dieline, graphics, mandatory text and print files. Our studio designs boxes, labels, pouches and displays, with a 3D mockup and a digital proof before print, and our own press prints them. Choose your product or format below.</p>}
+        intro={<p>Packaging design turns your product and brand into a box, label or pouch that protects, sells and meets the labelling rules.</p>}
         slotId="packaging-design-hub"
         actions={
           <>
@@ -59,6 +59,7 @@ export default function PackagingDesignHub() {
       />
 
       <Section bg="silver" className="!py-12 md:!py-16">
+        <p className="mb-10 max-w-3xl text-ink-500">It covers structure and dieline, graphics, mandatory text and print files. Our studio designs boxes, labels, pouches and displays, with a 3D mockup and a digital proof before print, and our own press prints them.</p>
         <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {reasons.map((b) => (
             <li key={b.title} className="flex gap-3">

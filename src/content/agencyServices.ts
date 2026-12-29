@@ -14,7 +14,7 @@ export type AgencyService = {
   intro: string;
   deliverables: Option[];
   process: { title: string; body: string }[];
-  /** USD. TODO: real "from" prices. null renders as "Get a quote". */
+  /** USD. TODO: real "from" prices. null renders as "Quoted per project". */
   priceFrom: number | null;
   /** Typical duration, neutral wording until confirmed. */
   timeline: string;

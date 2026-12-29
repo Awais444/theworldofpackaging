@@ -23,7 +23,7 @@ export function FadeIn({ children, className, delay = 0 }: { children: ReactNode
   const hidden = armed && !inView;
   const style: CSSProperties | undefined = armed ? { transitionDelay: `${delay}s` } : undefined;
   return (
-    <div ref={ref} style={style} className={cn(armed && "transition-[opacity,transform] duration-[600ms] ease-[cubic-bezier(0.22,1,0.36,1)]", hidden && "translate-y-6 opacity-0", className)}>
+    <div ref={ref} data-fade style={style} className={cn(armed && "transition-[opacity,transform] duration-[600ms] ease-[cubic-bezier(0.22,1,0.36,1)]", hidden && "translate-y-6 opacity-0", className)}>
       {children}
     </div>
   );

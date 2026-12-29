@@ -504,3 +504,30 @@ html.lenis body {
     main > .section-y:last-child { padding-bottom: 6rem !important; }
   }
 }
+
+/* Inner-page heroes fill the screen under the utility bar and header (desktop). */
+@media (width >= 64rem) {
+  .hero-screen {
+    display: flex;
+    flex-direction: column;
+    min-height: calc(100svh - var(--utility-h) - var(--header-h));
+  }
+  /* Short laptop screens: a smaller title keeps the buttons in view. */
+  @media (height <= 50rem) {
+    .hero-screen .hero-title {
+      font-size: 2.75rem;
+    }
+  }
+}
+
+/* Page change and scroll reveal (components/motion/PageTransition.tsx). */
+@media (prefers-reduced-motion: no-preference) {
+  .page-in { animation: page-in 0.5s cubic-bezier(0.22, 1, 0.36, 1); }
+  [data-reveal="out"] { opacity: 0; transform: translateY(32px); }
+  [data-reveal="in"] {
+    opacity: 1;
+    transform: none;
+    transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms) !important;
+  }
+}
+@keyframes page-in { from { opacity: 0; transform: translateY(16px); } }

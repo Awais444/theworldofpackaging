@@ -24,7 +24,7 @@ import { rigidStyles } from "@/content/rigidStyles";
 import { publicTestimonials } from "@/content/testimonials";
 import Link from "next/link";
 import { Media } from "@/components/media/Media";
-import type { MediaSlotId } from "@/content/media";
+import { getMedia, type MediaSlotId } from "@/content/media";
 import { cn } from "@/lib/utils";
 import { FadeIn } from "@/components/motion/FadeIn";
 import { JsonLd } from "@/components/seo/JsonLd";
@@ -43,7 +43,6 @@ import { TestimonialSlider } from "@/components/ui/TestimonialSlider";
 import { workMarqueeRows } from "@/lib/workMarquee";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import { Tabs } from "@/components/ui/Tabs";
-import { illustrations } from "@/components/illustrations";
 import { industryIcon } from "@/components/industries/industryIcons";
 import { printedCard, rigidCard } from "@/lib/boxView";
 import { faqPage } from "@/lib/schema";
@@ -152,9 +151,6 @@ export function Services() {
   );
 }
 
-const CollapsibleFlat = illustrations["collapsible-flat"];
-const CollapsibleAssembled = illustrations["collapsible-assembled"];
-
 export function CollapsibleFeature() {
   const benefits = [
     {
@@ -203,23 +199,9 @@ export function CollapsibleFeature() {
             </Button>
           </div>
         </FadeIn>
-        <FadeIn delay={0.1} className="grid grid-cols-2 gap-4">
-          <figure className="rounded-3xl bg-white/10 p-4">
-            <div className="aspect-square">
-              <CollapsibleFlat className="illo--white" />
-            </div>
-            <figcaption className="mt-2 text-center text-sm font-semibold">
-              Shipped flat
-            </figcaption>
-          </figure>
-          <figure className="rounded-3xl bg-white/10 p-4">
-            <div className="aspect-square">
-              <CollapsibleAssembled />
-            </div>
-            <figcaption className="mt-2 text-center text-sm font-semibold">
-              Assembled
-            </figcaption>
-          </figure>
+        <FadeIn delay={0.1}>
+          <Media slot="rigid-collapsible-hero" sizes="(min-width: 1024px) 50vw, 100vw" />
+          <p className="mt-4 text-center text-sm font-semibold">Assembled, it looks and feels like a regular rigid box.</p>
         </FadeIn>
       </div>
     </Section>
@@ -340,6 +322,8 @@ const finishes: Finish[] = [
 
 /** The slot image, optionally zoomed into a close-up. */
 function Zoomed({ f, sizes }: { f: Finish; sizes: string }) {
+  // No photo yet: the card stays a plain brand panel instead of an illustration.
+  if (!getMedia(f.slot).src) return null;
   if (!f.zoom) return <Media slot={f.slot} fill panel="blue" sizes={sizes} card />;
   return (
     <div className="absolute inset-0" style={{ transform: `scale(${f.zoom.scale})`, transformOrigin: f.zoom.origin }}>
@@ -365,7 +349,7 @@ function FinishCard({ f, className, sizes, wide = false }: { f: Finish; classNam
     <Link
       href={f.href}
       className={cn(
-        "finish-card group relative isolate block overflow-hidden rounded-[20px] bg-blue-50 focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-blue-600/30",
+        "finish-card group relative isolate block overflow-hidden rounded-[20px] bg-blue-900 focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-blue-600/30",
         className,
       )}
     >

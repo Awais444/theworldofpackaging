@@ -75,7 +75,7 @@ export default async function IndustryPage({ params }: Props) {
         eyebrow="Industry"
         title={`Custom ${ind.boxNoun.toLowerCase().replace(/\bcbd\b/, "CBD").replace(/\bpr\b/, "PR")} boxes and packaging`}
         highlight="boxes"
-        intro={<p>{industryAnswer(ind)}</p>}
+        intro={industryAnswer(ind)}
         slotId={`industry-${ind.slug}-hero`}
         actions={
           <>

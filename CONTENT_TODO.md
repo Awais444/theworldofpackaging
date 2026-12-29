@@ -136,7 +136,7 @@ Secondary gallery images (`SECONDARY` in `src/content/photos.ts`, 1200px only, l
 - [ ] 8fa2bed0 pile of sweet wrappers (confectionery brand) → `design-bakery-confectionery-packaging-design-5`
 - [ ] df2d0b72 CBD tinctures and cartons (a real CBD brand is legible) → `design-cbd-packaging-design-4` (main batch, but please review)
 
-- [ ] Real photos still needed (these places show an illustration, no fitting photo exists): collapsible rigid box (flat, walls up, assembled) and a spot UV close-up. A clearer rigid window box photo would also help.
+- [ ] Real photos still needed (these places show an illustration, no fitting photo exists): collapsible rigid box (flat, walls up, assembled; until then a magnetic rigid box photo stands in for the assembled box, and the step-by-step diagram on `/collapsible-rigid-boxes` stays) and a spot UV close-up (plain blue card on the homepage). A clearer rigid window box photo would also help.
 - [ ] Real factory photos (cutting, printing press, wrapping, corners, inserts, QC). The gallery on `/factory` stays hidden until `factory-*` slots have photos.
 - [ ] Closer category photos: pharmaceutical, household and toy pages show the same packaging format from other categories.
 - [ ] Optional: a 5–8 s muted video loop for the homepage hero (`home-hero` supports `video`)

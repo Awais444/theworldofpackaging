@@ -1,7 +1,7 @@
 import { CheckCircle2, Clock, Factory, Tag as TagIcon } from "lucide-react";
 import { lastModified } from "@/lib/contentDates";
 import { LastUpdated } from "@/components/seo/LastUpdated";
-import { designAnswer } from "@/content/answers";
+import { designAnswer, splitLead } from "@/content/answers";
 import Link from "next/link";
 import { site } from "@/config/site";
 import { designHref, getDesignService, type DesignService } from "@/content/designServices";
@@ -27,6 +27,7 @@ import { StepList } from "@/components/ui/StepList";
 import { WhatsAppButton } from "@/components/ui/WhatsAppButton";
 import { boxRefCard, type BoxCard } from "@/lib/boxView";
 import { faqPage, service as serviceSchema } from "@/lib/schema";
+import { cn } from "@/lib/utils";
 import { PharmaExperience } from "./ClientExperience";
 import { DesignCard } from "./DesignCard";
 
@@ -37,6 +38,9 @@ const steps = [
   { title: "Artwork & proof", body: "Print-ready files on the real dieline, checked against our press." },
   { title: "Production", body: "Made in our factory if you want it, with production photos on WhatsApp before dispatch." },
 ];
+
+/** Desktop columns by item count, so a short row fills the width. */
+const galleryCols: Record<number, string> = { 1: "lg:grid-cols-2", 2: "lg:grid-cols-2", 3: "lg:grid-cols-3", 4: "lg:grid-cols-4", 5: "lg:grid-cols-5" };
 
 /** Packaging design service page. */
 export function DesignServicePage({ s }: { s: DesignService }) {
@@ -49,45 +53,31 @@ export function DesignServicePage({ s }: { s: DesignService }) {
   const regions = countriesForService(s.slug);
   const industry = getIndustry(industryForService(s.slug) ?? "");
 
-  const portfolio = withPhotos(s.portfolioSlots);
+  // The hero already shows the first photo, so the gallery starts from the second.
+  const portfolio = withPhotos(s.portfolioSlots).slice(1);
+  const { lead, rest } = splitLead(designAnswer(s));
   return (
     <>
       <JsonLd data={[serviceSchema({ name: s.name, description: s.intro, path: href, category: "Packaging design" }), faqPage(s.faqs)]} />
 
       {/* Hero */}
-      <section className="relative overflow-hidden bg-white pb-16 pt-8 md:pb-24">
+      <section className="hero-screen relative overflow-hidden bg-white pb-12 pt-6">
         <span aria-hidden="true" className="absolute -right-48 -top-48 h-[30rem] w-[30rem] rounded-full bg-blue-50" />
-        <div className="container-x relative">
+        <div className="container-x relative flex grow flex-col">
           <Breadcrumbs items={[{ label: "Packaging Design", href: "/packaging-design" }, { label: s.name }]} />
-          <div className="mt-10 grid items-center gap-12 lg:grid-cols-12 lg:gap-16">
+          <div className="mt-8 grid grow items-center gap-10 lg:mt-4 lg:grid-cols-12 lg:gap-16">
             <div className="lg:col-span-6">
               <p className="text-eyebrow text-blue-600">Packaging design service</p>
-              <h1 className="text-h1 mt-3">{s.h1}</h1>
-              <p className="text-lead mt-5 text-ink-500">{designAnswer(s)}</p>
+              <h1 className="hero-title text-h1 mt-3">{s.h1}</h1>
+              <p className="text-lead mt-5 max-w-xl text-ink-500">{lead}</p>
               <ul className="mt-6 flex flex-wrap gap-3 text-sm font-semibold">
                 <li className="inline-flex items-center gap-2 rounded-full bg-blue-50 px-4 py-2 text-blue-600">
-                  <TagIcon aria-hidden="true" className="h-4 w-4" /> {priceLabel(s.priceFrom ?? null)}
+                  <TagIcon aria-hidden="true" className="h-4 w-4" /> {s.priceFrom ? priceLabel(s.priceFrom) : `MOQ ${site.facts.rigidMoq} boxes`}
                 </li>
                 <li className="inline-flex items-center gap-2 rounded-full bg-orange-50 px-4 py-2 text-orange-text">
                   <Clock aria-hidden="true" className="h-4 w-4" /> {turnaround}
                 </li>
               </ul>
-              <dl className="mt-6 grid grid-cols-2 gap-3 text-sm">
-                {[
-                  ["Minimum order", `${site.facts.rigidMoq} boxes (rigid)`],
-                  ["First concepts", `${site.facts.firstConceptHours} hours`],
-                  ["You receive", "Print-ready PDF + dieline"],
-                  ["Production", "Our own factory"],
-                  ["Approval", "Digital proof + 3D mockup"],
-                  ["Shipping", "Worldwide, air or sea"],
-                ].map(([k, v]) => (
-                  <div key={k} className="rounded-xl bg-silver-50 px-4 py-3">
-                    <dt className="text-xs font-semibold uppercase tracking-wider text-ink-500">{k}</dt>
-                    <dd className="mt-0.5 font-semibold text-ink-900">{v}</dd>
-                  </div>
-                ))}
-              </dl>
-              <LastUpdated date={lastModified("src/app/packaging-design/[slug]/page.tsx", "src/content/designServices*", "src/components/design/*")} className="mt-4" />
               <div className="mt-8 flex flex-wrap gap-3">
                 <Button href={`${quoteHref}?service=${s.slug}`} size="lg" arrow>
                   Get a Free Quote
@@ -102,11 +92,32 @@ export function DesignServicePage({ s }: { s: DesignService }) {
         </div>
       </section>
 
+      {/* Key facts */}
+      <Section bg={s.seo ? "silver" : "blue-50"} className="!py-8 md:!py-10">
+        <dl className="grid grid-cols-2 gap-3 text-sm md:grid-cols-3 lg:grid-cols-6">
+          {[
+            ["Minimum order", `${site.facts.rigidMoq} boxes (rigid)`],
+            ["First concepts", `${site.facts.firstConceptHours} hours`],
+            ["You receive", "Print-ready PDF + dieline"],
+            ["Production", "Our own factory"],
+            ["Approval", "Digital proof + 3D mockup"],
+            ["Shipping", "Worldwide, air or sea"],
+          ].map(([k, v]) => (
+            <div key={k} className="rounded-xl bg-white px-4 py-3">
+              <dt className="text-xs font-semibold uppercase tracking-wider text-ink-500">{k}</dt>
+              <dd className="mt-0.5 font-semibold text-ink-900">{v}</dd>
+            </div>
+          ))}
+        </dl>
+        <LastUpdated date={lastModified("src/app/packaging-design/[slug]/page.tsx", "src/content/designServices*", "src/components/design/*")} className="mt-4" />
+      </Section>
+
       {/* Long-form copy (SEO plan) with related guides */}
       {s.seo && (
         <Section>
           <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
             <article className="max-w-[70ch] lg:col-span-8">
+              {rest && <p className="text-lead mb-12 text-ink-500">{rest}</p>}
               {s.seo.sections.map((sec, i) => (
                 <div key={sec.h2} className={i > 0 ? "mt-12" : undefined}>
                   <h2 className="text-h3">{sec.h2}</h2>
@@ -150,7 +161,7 @@ export function DesignServicePage({ s }: { s: DesignService }) {
       {/* What we design */}
       <Section bg="silver">
         <FadeIn>
-          <SectionHeader eyebrow="What we design" title={`${s.name.replace(/ Design$/, "")} formats we design`} highlight="formats" />
+          <SectionHeader eyebrow="What we design" title={`${s.name.replace(/ Design$/, "")} formats we design`} highlight="formats" lead={s.seo ? undefined : rest || undefined} />
         </FadeIn>
         <ul className="mt-10 grid grid-cols-2 gap-4 md:grid-cols-3">
           {s.formats.map((f) => (
@@ -166,7 +177,7 @@ export function DesignServicePage({ s }: { s: DesignService }) {
       {portfolio.length > 1 && (
       <Section>
         <SectionHeader eyebrow="Category examples" title="Design directions for this category" highlight="directions" lead="Example visuals of this packaging format, not client projects." />
-        <div className="mt-10 grid grid-cols-2 gap-4 md:gap-6 lg:grid-cols-3">
+        <div className={cn("mt-10 grid grid-cols-2 gap-4 md:gap-6", galleryCols[portfolio.length] ?? "lg:grid-cols-3")}>
           {portfolio.map((slot) => (
             <Media key={slot} slot={slot} sizes="(min-width: 1024px) 33vw, 50vw" />
           ))}
@@ -232,7 +243,7 @@ export function DesignServicePage({ s }: { s: DesignService }) {
             </div>
             <Factory aria-hidden="true" className="h-16 w-16 text-orange-500" />
           </div>
-          <div className="mt-10 grid grid-cols-2 gap-x-4 gap-y-8 rounded-3xl bg-white p-4 text-ink-900 md:gap-6 md:p-6 lg:grid-cols-4">
+          <div className={cn("mt-10 grid grid-cols-2 gap-x-4 gap-y-8 rounded-3xl bg-white p-4 text-ink-900 md:gap-6 md:p-6", galleryCols[Math.min(boxes.length, 4)])}>
             {boxes.map((b) => (
               <ProductCard key={b.href} {...b} />
             ))}
@@ -245,11 +256,11 @@ export function DesignServicePage({ s }: { s: DesignService }) {
         <SectionHeader eyebrow="Pricing" title="Design packages" highlight="packages" lead={designFeeNote} />
         <div className="mt-10 grid gap-6 md:grid-cols-3">
           {designTiers.map((t) => (
-            <div key={t.id} className={t.id === "standard" ? "rounded-3xl border-2 border-blue-600 p-6" : "rounded-3xl border border-silver-300 p-6"}>
+            <div key={t.id} className={t.id === "standard" ? "flex flex-col rounded-3xl border-2 border-blue-600 p-6" : "flex flex-col rounded-3xl border border-silver-300 p-6"}>
               <h3 className="text-h4">{t.name}</h3>
               <p className="mt-1 text-sm text-ink-500">{t.summary}</p>
               <p className="mt-4 font-heading text-2xl font-bold">{priceLabel(t.priceFrom)}</p>
-              <ul className="mt-4 space-y-2 text-sm">
+              <ul className="mb-6 mt-4 space-y-2 text-sm">
                 {t.includes.map((i) => (
                   <li key={i} className="flex gap-2">
                     <CheckCircle2 aria-hidden="true" className="mt-0.5 h-4 w-4 shrink-0 text-orange-500" />
@@ -257,7 +268,7 @@ export function DesignServicePage({ s }: { s: DesignService }) {
                   </li>
                 ))}
               </ul>
-              <Button href={`${quoteHref}?service=${s.slug}&tier=${t.id}`} variant={t.id === "standard" ? "primary" : "secondary"} className="mt-6 w-full">
+              <Button href={`${quoteHref}?service=${s.slug}&tier=${t.id}`} variant={t.id === "standard" ? "primary" : "secondary"} className="mt-auto w-full">
                 Get a quote
               </Button>
             </div>

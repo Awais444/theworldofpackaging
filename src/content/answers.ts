@@ -26,6 +26,14 @@ export function fitAnswer(parts: string[], min = 40, max = 60): string {
   return out.join(" ");
 }
 
+/** Split a long answer: whole sentences up to `max` words for the hero, the remainder for the next section. */
+export function splitLead(text: string, max = 28): { lead: string; rest: string } {
+  const all = sentences(text);
+  let n = 1;
+  while (n < all.length && words(all.slice(0, n + 1).join(" ")) <= max) n++;
+  return { lead: all.slice(0, n).join(" "), rest: all.slice(n).join(" ") };
+}
+
 const f = site.facts;
 const factory = "in our own factory";
 
@@ -49,10 +57,10 @@ export function designAnswer(d: { name: string; short: string; intro: string }) 
 }
 
 /** Industry: "What packaging does {industry} need?" */
-export function industryAnswer(i: { name: string; intro: string; styles: string[]; challenges: { title: string }[] }) {
+export function industryAnswer(i: { boxNoun: string; intro: string; styles: string[]; challenges: { title: string }[] }) {
   const list = andList(i.challenges.map((c) => lowerFirst(c.title))) || "clear branding";
   return fitAnswer([
-    `${i.name} packaging has to handle ${list}.`,
+    `${i.boxNoun} packaging has to handle ${list}.`,
     i.intro,
     `Popular formats include ${andList(i.styles.map((x) => lowerFirst(x)))}.`,
     `We design them and make them ${factory} from MOQ ${f.rigidMoq}, shipping worldwide.`,

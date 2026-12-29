@@ -7,6 +7,7 @@ import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
 import { headerNav } from "@/content/navigation";
 import { ConsentAndAnalytics } from "@/components/providers/ConsentAndAnalytics";
+import { PageTransition } from "@/components/motion/PageTransition";
 import { SmoothScroll } from "@/components/motion/SmoothScroll";
 import { MotionProvider } from "@/components/providers/MotionProvider";
 import { WhatsAppFloat } from "@/components/ui/WhatsAppFloat";
@@ -51,7 +52,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <ConsentAndAnalytics />
         <Header nav={headerNav()} />
         <main id="main" className="flex-1">
-          {children}
+          <PageTransition>{children}</PageTransition>
         </main>
         <Footer />
         <WhatsAppFloat />

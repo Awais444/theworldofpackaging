@@ -1,5 +1,5 @@
 /**
- * Public "from" prices (USD). Every value is null until confirmed: null renders as "Get a quote".
+ * Public "from" prices (USD). Every value is null until confirmed: null renders as "Quoted per project".
  * TODO: fill in real starting prices. Nothing here is shown as a number while it is null.
  */
 
@@ -49,7 +49,7 @@ export const designPricing: Array<{ id: string; name: string; summary: string; p
 /** Note shown with design prices. */
 export const designFeeNote = "Design fee credited when we manufacture your order.";
 
-/** "From $X" or "Get a quote" when no price is set. */
+/** "From $X" or "Quoted per project" when no price is set. */
 export function priceLabel(price: PriceFrom): string {
-  return price ? `From $${price.toLocaleString("en-US")}` : "Get a quote";
+  return price ? `From $${price.toLocaleString("en-US")}` : "Quoted per project";
 }

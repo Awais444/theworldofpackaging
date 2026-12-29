@@ -73,7 +73,7 @@ export function Footer() {
 
         {/* Main grid */}
         <div className="grid min-w-0 gap-8 py-12 [&>*]:min-w-0 lg:grid-cols-12">
-          <div className="lg:col-span-4">
+          <div className="lg:col-span-3">
             <Logo variant="onDark" />
             <p className="mt-4 max-w-xs text-[15px] text-white/[.72]">{site.tagline}</p>
             <p className="mt-2 text-[14px] font-semibold text-white">{yearsLabel()} in packaging.</p>
@@ -97,7 +97,7 @@ export function Footer() {
             )}
           </div>
 
-          <nav aria-label="Footer" className="grid min-w-0 content-start [&>*]:min-w-0 gap-x-8 md:grid-cols-3 md:gap-y-8 lg:col-span-8 lg:grid-cols-5">
+          <nav aria-label="Footer" className="grid min-w-0 content-start [&>*]:min-w-0 gap-x-8 md:grid-cols-3 md:gap-y-8 lg:col-span-9 lg:grid-cols-[1fr_1fr_1fr_1fr_2fr]">
             {footerNav.map((group) => (
               <FooterGroup key={group.title} title={group.title}>
                 <ul>
@@ -122,7 +122,7 @@ export function Footer() {
                   </ContactItem>
                 )}
                 <ContactItem icon={<Mail aria-hidden="true" className={icon} />}>
-                  <a href={`mailto:${site.email}`} className="break-all hover:text-white hover:underline">
+                  <a href={`mailto:${site.email}`} className="break-words hover:text-white hover:underline">
                     {site.email}
                   </a>
                 </ContactItem>

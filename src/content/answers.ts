@@ -1,5 +1,3 @@
-import fs from "node:fs";
-import path from "node:path";
 import { site } from "@/config/site";
 
 /**
@@ -78,17 +76,4 @@ export function countryAnswer(c: { name: string; lead: string }) {
     "Boxes ship by air or sea, assembled or flat-packed, with export documents prepared.",
     `We have ${f.yearsExperience}+ years in packaging.`,
   ]);
-}
-
-/** Guide: description + what the guide covers (its first H2s). */
-export function guideAnswer(g: { slug: string; description: string }) {
-  let heads: string[] = [];
-  try {
-    const mdx = fs.readFileSync(path.join(process.cwd(), "src/content/blog", `${g.slug}.mdx`), "utf8");
-    heads = [...mdx.matchAll(/^## (.+)$/gm)].map((m) => m[1]!.replace(/[*_`]/g, "").trim()).filter((h) => !/^how we help|\?$/i.test(h)).slice(0, 3);
-  } catch {
-    /* guide without an .mdx body */
-  }
-  const covers = heads.length ? `This guide covers ${heads.map((h) => lowerFirst(h)).join(", ").replace(/, ([^,]+)$/, " and $1")}.` : "";
-  return fitAnswer([g.description, covers, `It is written by our packaging team, drawing on ${f.yearsExperience}+ years of designing and printing boxes.`]);
 }

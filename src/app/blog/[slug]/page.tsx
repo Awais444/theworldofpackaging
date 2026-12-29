@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import { GuideTerms } from "@/components/blog/GuideTerms";
 import { site } from "@/config/site";
 import { LastUpdated } from "@/components/seo/LastUpdated";
-import { guideAnswer } from "@/content/answers";
 import { metaDescription, ogFor } from "@/lib/seo";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -53,26 +52,26 @@ export default async function PostPage({ params }: Props) {
     <article>
       <JsonLd data={article({ title: post.title, description: post.description, path: `/blog/${post.slug}`, date: post.date, modified: post.reviewed, image: `/blog/${post.slug}/opengraph-image` })} />
       {post.faqs && post.faqs.length > 0 && <JsonLd data={faqPage(post.faqs)} />}
-      <header className="bg-white pt-8">
-        <div className="container-x">
+      <header className="hero-screen relative overflow-hidden bg-white pb-12 pt-6">
+        <span aria-hidden="true" className="absolute -right-48 -top-48 h-[30rem] w-[30rem] rounded-full bg-blue-50" />
+        <div className="container-x relative flex grow flex-col">
           <Breadcrumbs items={[{ label: "Blog", href: "/blog" }, { label: post.title }]} />
-          <div className="mx-auto mt-10 max-w-3xl">
-            <div className="flex flex-wrap gap-2">
-              {post.tags.map((t) => (
-                <Tag key={t}>{t}</Tag>
-              ))}
+          <div className="mt-8 grid grow items-center gap-10 lg:mt-4 lg:grid-cols-12 lg:gap-16">
+            <div className="lg:col-span-6">
+              <div className="flex flex-wrap gap-2">
+                {post.tags.map((t) => (
+                  <Tag key={t}>{t}</Tag>
+                ))}
+              </div>
+              <h1 className="hero-title text-h1 mt-4">{post.title}</h1>
+              <p className="text-lead mt-5 text-ink-500">{post.description}</p>
+              <LastUpdated date={new Date(post.reviewed ?? post.date)} note={`${post.readingMinutes} min read`} className="mt-6 font-semibold text-ink-900" />
+              <p className="mt-1 text-sm text-ink-500">
+                Written by the packaging team at {site.name}{post.reviewed ? `; regulatory sections reviewed on ${dateFmt.format(new Date(post.reviewed))}` : ""}.
+              </p>
             </div>
-            <h1 className="text-h1 mt-4">{post.title}</h1>
-            <p className="text-lead mt-4 text-ink-500">{guideAnswer(post)}</p>
-            <p className="mt-4 text-sm text-ink-500">
-              {dateFmt.format(new Date(post.date))} · {post.readingMinutes} min read
-            </p>
-            <LastUpdated date={new Date(post.reviewed ?? post.date)} className="mt-1 font-semibold text-ink-900" />
-            <p className="mt-1 text-sm text-ink-500">
-              Written by the packaging team at {site.name}{post.reviewed ? `; regulatory sections reviewed on ${dateFmt.format(new Date(post.reviewed))}` : ""}.
-            </p>
+            <BlogCover post={post} priority sizes="(min-width: 1024px) 45vw, 90vw" className="aspect-[4/3] rounded-3xl lg:col-span-6" />
           </div>
-          <BlogCover post={post} priority sizes="(min-width: 960px) 896px, 100vw" className="mx-auto mt-10 max-w-4xl rounded-3xl" />
         </div>
       </header>
       <div className="container-x py-12 md:py-16">

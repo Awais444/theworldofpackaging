@@ -6,7 +6,7 @@ const base = (process.argv[2] ?? "http://localhost:3100").replace(/\/$/, "");
 const locs = (x) => [...x.matchAll(/<loc>([^<]+)/g)].map((m) => new URL(m[1]).pathname);
 const get = async (p) => (await fetch(base + p)).text();
 const all = (await Promise.all(locs(await get("/sitemap.xml")).map(get))).flatMap(locs);
-const pages = [...new Set(all)].filter((p) => /^\/(packaging-design|industries|services|packages|pricing|about|factory|shipping|collapsible-rigid-boxes)(\/|$)/.test(p));
+const pages = [...new Set(all)].filter((p) => /^\/(packaging-design|industries|services|packages|pricing|about|factory|shipping|collapsible-rigid-boxes)(\/|$)|^\/blog\/(?!category)/.test(p));
 const sizes = [[1536, 700], [1280, 720], [1440, 900], [1920, 950]];
 const browser = await chromium.launch({ channel: "chrome" });
 const rows = [];

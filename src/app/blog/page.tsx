@@ -103,6 +103,7 @@ export default function BlogPage() {
 
       {/* One row per category: the 3 newest posts not already featured above, "View all" to the category page.
           Rows with fewer than 3 posts end with a "More guides" card, so no slot is empty. Swipe row on mobile. */}
+      <div className="pb-16 md:pb-24">
       {blogCategories.map((c) => {
         const inCat = newest.filter((p) => p.category === c.id);
         const rowPosts = inCat.filter((p) => !featuredSlugs.has(p.slug)).slice(0, 3);
@@ -139,6 +140,7 @@ export default function BlogPage() {
           </Section>
         );
       })}
+      </div>
     </>
   );
 }

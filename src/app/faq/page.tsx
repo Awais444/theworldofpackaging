@@ -17,7 +17,6 @@ export const metadata: Metadata = {
   alternates: { canonical: "/faq" }, openGraph: ogFor("/faq"),
 };
 
-const total = faqGroups.reduce((n, g) => n + g.faqs.length, 0);
 
 export default function FaqPage() {
   return (
@@ -25,7 +24,6 @@ export default function FaqPage() {
       <JsonLd data={faqPage(faqGroups.flatMap((g) => g.faqs))} />
       <PageHero
         crumbs={[{ label: "FAQ" }]}
-        eyebrow={`FAQ · ${total} answers`}
         title="Custom packaging questions, answered"
         highlight="answered"
         intro={<p>The things clients ask before their first order, grouped by topic. Missing one? Ask us directly, or look a word up in the <Link href="/glossary" className="font-semibold text-blue-600 hover:underline">packaging glossary</Link>.</p>}
@@ -40,14 +38,11 @@ export default function FaqPage() {
           <Tabs label="FAQ topics" items={faqGroups.map((g) => ({ id: g.id, label: g.title, content: <Accordion items={g.faqs} defaultOpen={null} /> }))} />
         </div>
       </Section>
-      <Section className="!pt-0">
-        <CTABand
+      <CTABand
           title="Still have a question?"
-          highlight="question"
           text="Send it with your brief and we will answer both."
           primary={{ href: "/contact", label: "Contact us" }}
         />
-      </Section>
     </>
   );
 }

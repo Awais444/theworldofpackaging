@@ -18,7 +18,7 @@ export function UtilityBar() {
           {site.whatsapp && (
             <li className="inline-flex items-center">
               <a href={whatsappUrl() ?? undefined} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 hover:underline">
-                <MessageCircle aria-hidden="true" className="h-3.5 w-3.5" /> WhatsApp <span className="select-all">{site.whatsapp}</span>
+                <MessageCircle aria-hidden="true" className="h-3.5 w-3.5" /> WhatsApp <span className="select-all whitespace-nowrap">{site.whatsapp}</span>
               </a>
               <CopyButton value={site.whatsapp} label="WhatsApp number" className="ml-2 h-6 border-white/30 text-white/80 hover:border-white hover:text-white" />
             </li>

@@ -44,7 +44,6 @@ export default function PackagesPage() {
       <JsonLd data={faqPage(faqs)} />
       <PageHero
         crumbs={[{ label: "Services", href: "/services" }, { label: "Packages" }]}
-        eyebrow="Packages"
         title="Design and boxes in one scope"
         highlight="one"
         intro={<p>Three bundles for the most common starting points. Each runs through our studio and factory without a hand-off, and each ends with boxes, not just files.</p>}
@@ -62,7 +61,7 @@ export default function PackagesPage() {
       />
 
       <Section id="bundles" bg="silver">
-        <SectionHeader eyebrow="Bundles" title="Pick your starting point" highlight="starting" align="center" />
+        <SectionHeader title="Pick your starting point" highlight="starting" align="center" />
         <div className="mt-12 grid items-start gap-6 lg:grid-cols-3">
           {packages.map((p) => (
             <article
@@ -96,7 +95,7 @@ export default function PackagesPage() {
       <Section>
         <div className="grid gap-12 lg:grid-cols-12">
           <div className="lg:col-span-5">
-            <SectionHeader eyebrow="Every package" title="What's always included" highlight="always" />
+            <SectionHeader title="What's always included" highlight="always" />
           </div>
           <ul className="grid gap-4 sm:grid-cols-2 lg:col-span-7">
             {included.map((i) => (
@@ -110,7 +109,7 @@ export default function PackagesPage() {
       </Section>
 
       <Section bg="blue-50">
-        <SectionHeader eyebrow="Compare" title="Side by side" highlight="side" />
+        <SectionHeader title="Side by side" highlight="side" />
         <div className="mt-12 overflow-x-auto rounded-2xl border border-silver-300 bg-white">
           <table className="w-full min-w-[36rem] border-collapse text-left">
             <caption className="sr-only">What each package includes</caption>
@@ -161,7 +160,7 @@ export default function PackagesPage() {
       <Section>
         <div className="grid gap-12 lg:grid-cols-12">
           <div className="lg:col-span-4">
-            <SectionHeader eyebrow="FAQ" title="Package questions" highlight="questions" />
+            <SectionHeader title="Package questions" highlight="questions" />
           </div>
           <div className="lg:col-span-8">
             <Accordion items={faqs} />
@@ -169,14 +168,11 @@ export default function PackagesPage() {
         </div>
       </Section>
 
-      <Section className="!pt-0">
-        <CTABand
+      <CTABand
           title="Not sure which package fits?"
-          highlight="fits"
           text="Tell us what you are launching and we will recommend a package or a custom scope."
           primary={{ href: "/start-a-project", label: "Start a Project" }}
         />
-      </Section>
     </>
   );
 }

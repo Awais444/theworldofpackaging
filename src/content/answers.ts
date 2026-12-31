@@ -65,15 +65,3 @@ export function industryAnswer(i: { boxNoun: string; intro: string; styles: stri
     `We design them and make them ${factory} from MOQ ${f.rigidMoq}, shipping worldwide.`,
   ]);
 }
-
-/** Country: "Can you design and ship packaging to {country}?" */
-export function countryAnswer(c: { name: string; lead: string }) {
-  // Names that take "the" in running text.
-  const name = /^(United|Netherlands|Philippines|Czech|Dominican|Bahamas|Maldives|Gambia)/.test(c.name) ? `the ${c.name}` : c.name;
-  return fitAnswer([
-    `Yes: we design packaging for brands in ${name} and make it ${factory}, from MOQ ${f.rigidMoq}.`,
-    c.lead,
-    "Boxes ship by air or sea, assembled or flat-packed, with export documents prepared.",
-    `We have ${f.yearsExperience}+ years in packaging.`,
-  ]);
-}

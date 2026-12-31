@@ -9,7 +9,7 @@ import { BLOG_PAGE_SIZE, categoryHref, getBlogCategory, type BlogCategoryId } fr
 import { posts } from "@/content/blog/posts";
 import { BlogCard } from "@/components/blog/BlogCard";
 import { CategoryBar } from "@/components/blog/CategoryBar";
-import { Breadcrumbs } from "@/components/layout/Breadcrumbs";
+import { SplitHero } from "@/components/sections/SplitHero";
 import { Section } from "@/components/ui/Layout";
 import { cn } from "@/lib/utils";
 
@@ -46,21 +46,18 @@ export function CategoryPage({ slug, page }: { slug: string; page: number }) {
   return (
     <>
       <JsonLd data={collectionPage({ name: `${c.name} guides`, description: c.metaDescription, path, items: shown.map((p) => ({ name: p.title, path: `/blog/${p.slug}` })) })} />
-      <section className="bg-white pb-8 pt-8">
-        <div className="container-x">
-          {/* Breadcrumbs also render the BreadcrumbList schema. */}
-          <Breadcrumbs items={[{ label: "Blog", href: "/blog" }, { label: c.name, href: page > 1 ? categoryHref(c.id) : undefined }, ...(page > 1 ? [{ label: `Page ${page}` }] : [])]} />
-          <p className="mt-8 flex items-center gap-2 text-eyebrow text-blue-600">
-            <span aria-hidden="true" className="h-2.5 w-2.5 rounded-full" style={{ background: c.color }} />
-            Packaging guides
-          </p>
-          <h1 className="text-h1 mt-3">
+      {/* Breadcrumbs in the hero also render the BreadcrumbList schema. */}
+      <SplitHero
+        crumbs={[{ label: "Blog", href: "/blog" }, { label: c.name, href: page > 1 ? categoryHref(c.id) : undefined }, ...(page > 1 ? [{ label: `Page ${page}` }] : [])]}
+        title={
+          <>
             {c.name}
-            {page > 1 && <span className="text-ink-400"> · page {page}</span>}
-          </h1>
-          <p className="text-lead mt-4 max-w-3xl text-ink-500">{c.intro}</p>
-        </div>
-      </section>
+            {page > 1 && <span className="text-ink-400"> page {page}</span>}
+          </>
+        }
+      >
+        <p className="text-lead text-ink-500">{c.intro}</p>
+      </SplitHero>
       <CategoryBar active={c.id as BlogCategoryId} />
       <Section className="!pt-12">
         <p className="text-sm text-ink-500">
@@ -68,7 +65,7 @@ export function CategoryPage({ slug, page }: { slug: string; page: number }) {
           {pages > 1 && ` · page ${page} of ${pages}`}
         </p>
         {/* Desktop columns chosen so the last row never holds a single card (e.g. 7 posts: 4 + 3, not 3 + 3 + 1). */}
-        <ul className={cn("mt-6 grid gap-x-6 gap-y-10 sm:grid-cols-2", balancedCols(shown.length) === 4 ? "lg:grid-cols-4" : "lg:grid-cols-3")}>
+        <ul className={cn("mt-6 grid gap-4 sm:grid-cols-2", balancedCols(shown.length) === 4 ? "lg:grid-cols-4" : "lg:grid-cols-3")}>
           {shown.map((p, i) => (
             <li key={p.slug}>
               <BlogCard post={p} priority={i < 3} sizes="(min-width: 1024px) 400px, (min-width: 640px) 50vw, 100vw" />

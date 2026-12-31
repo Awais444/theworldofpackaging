@@ -11,7 +11,7 @@ export default function NotFound() {
     <section className="container-x grid items-center gap-12 py-20 md:py-28 lg:grid-cols-2">
       <div>
         <p className="text-eyebrow text-blue-600">Error 404</p>
-        <h1 className="text-h1 mt-4">
+        <h1 className="page-title mt-4">
           This box is <Highlight>empty</Highlight>.
         </h1>
         <p className="text-lead mt-5 max-w-xl text-ink-500">The page you asked for does not exist or has moved. Try one of these instead.</p>

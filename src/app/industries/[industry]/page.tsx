@@ -72,7 +72,6 @@ export default async function IndustryPage({ params }: Props) {
       <JsonLd data={faqPage(faqs)} />
       <PageHero
         crumbs={[{ label: "Industries", href: "/industries" }, { label: ind.name }]}
-        eyebrow="Industry"
         title={`Custom ${ind.boxNoun.toLowerCase().replace(/\bcbd\b/, "CBD").replace(/\bpr\b/, "PR")} boxes and packaging`}
         highlight="boxes"
         intro={industryAnswer(ind)}
@@ -104,9 +103,9 @@ export default async function IndustryPage({ params }: Props) {
         </Section>
       )}
 
-      <Section bg="silver">
+      <Section bg="silver-50">
         <FadeIn>
-          <SectionHeader eyebrow="Packaging needs" title={`What ${ind.name.toLowerCase()} packaging must do`} highlight="must" />
+          <SectionHeader title={`What ${ind.name.toLowerCase()} packaging must do`} highlight="must" />
         </FadeIn>
         <ul className="mt-12 grid grid-cols-2 gap-x-4 gap-y-8 md:gap-6 lg:grid-cols-4">
           {ind.challenges.slice(0, 3).map((c, i) => {
@@ -135,7 +134,6 @@ export default async function IndustryPage({ params }: Props) {
       <Section>
         <FadeIn>
           <SectionHeader
-            eyebrow="Recommended boxes"
             title={`Boxes that suit ${ind.name.toLowerCase()}`}
             highlight="suit"
             action={
@@ -155,7 +153,7 @@ export default async function IndustryPage({ params }: Props) {
       <Section bg="blue-50">
         <div className="grid gap-12 lg:grid-cols-12">
           <div className="lg:col-span-6">
-            <SectionHeader eyebrow="Finishes" title="Finishes that work" highlight="work" lead="Popular combinations for this category. Every finish is shown on your 3D mockup and digital proof." />
+            <SectionHeader title="Finishes that work" highlight="work" lead="Popular combinations for this category. Every finish is shown on your 3D mockup and digital proof." />
             <ul className="mt-8 flex flex-wrap gap-3">
               {finishes.map((f) => (
                 <li key={f} className="inline-flex h-11 items-center rounded-full bg-white px-5 font-medium">
@@ -175,7 +173,7 @@ export default async function IndustryPage({ params }: Props) {
       <Section>
         <div className="grid gap-12 lg:grid-cols-12">
           <div className="lg:col-span-4">
-            <SectionHeader eyebrow="FAQ" title={`${ind.name} packaging questions`} highlight="questions" />
+            <SectionHeader title={`${ind.name} packaging questions`} highlight="questions" />
           </div>
           <div className="lg:col-span-8">
             <Accordion items={faqs} />
@@ -187,15 +185,12 @@ export default async function IndustryPage({ params }: Props) {
         <GuideCards guides={guidesForIndustry(ind.slug)} title={`Guides for ${ind.name.toLowerCase()} brands`} />
       </Section>
 
-      <Section className="!pt-0">
-        <CTABand
+      <CTABand
           title={`Launching in ${ind.name.toLowerCase()}?`}
           whatsapp={`${ind.name} packaging`}
-          highlight="Launching"
           text="Tell us about the product. We recommend a box and send a quote."
           primary={{ href: `${quoteHref}?industry=${ind.slug}`, label: "Get a Quote" }}
         />
-      </Section>
     </>
   );
 }

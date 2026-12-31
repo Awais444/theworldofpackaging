@@ -26,7 +26,6 @@ export default function AboutPage() {
     <>
       <PageHero
         crumbs={[{ label: "About" }]}
-        eyebrow="About us"
         title="A design studio with its own factory"
         highlight="factory"
         intro={<p>Our designers and our production team work on the same projects, so what you approve on screen is what comes off the line.</p>}
@@ -43,10 +42,10 @@ export default function AboutPage() {
         }
       />
 
-      <Section bg="silver">
+      <Section bg="silver-50">
         <div className="grid gap-12 lg:grid-cols-12">
           <div className="lg:col-span-5">
-            <SectionHeader eyebrow="Who we are" title="Designers and box makers, one team" highlight="one" />
+            <SectionHeader title="Designers and box makers, one team" highlight="one" />
           </div>
           <div className="space-y-5 text-lg lg:col-span-7">
             <p>{story.intro}</p>
@@ -62,7 +61,7 @@ export default function AboutPage() {
 
       <Section>
         <FadeIn>
-          <SectionHeader eyebrow="What makes us different" title="Why brands choose us" highlight="choose" />
+          <SectionHeader title="Why brands choose us" highlight="choose" />
         </FadeIn>
         <ul className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {differences.map((d) => (
@@ -76,7 +75,7 @@ export default function AboutPage() {
       </Section>
 
       <Section bg="blue-50">
-        <SectionHeader eyebrow="Our promises" title="What you can count on" highlight="count" />
+        <SectionHeader title="What you can count on" highlight="count" />
         <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {factStats().map((n) => (
             <StatCard key={n.label} value={n.value} label={n.label} />
@@ -85,7 +84,7 @@ export default function AboutPage() {
       </Section>
 
       <Section bg="silver-50">
-        <SectionHeader eyebrow="Company facts" title="The World of Packaging at a glance" highlight="glance" />
+        <SectionHeader title="The World of Packaging at a glance" highlight="glance" />
         <dl className="mt-8 grid gap-x-8 gap-y-4 sm:grid-cols-2 lg:grid-cols-3">
           {companyFacts().map((f) => (
             <div key={f.label} className="border-t border-silver-300 pt-3">
@@ -99,7 +98,7 @@ export default function AboutPage() {
       <Section>
         {/* Our experience: what we do today. No company history or founding story. */}
         <div className="max-w-3xl">
-          <SectionHeader eyebrow="Our experience" title={`${site.facts.yearsExperience}+ years in packaging`} highlight="packaging" />
+          <SectionHeader title={`${site.facts.yearsExperience}+ years in packaging`} highlight="packaging" />
           <div className="mt-5 space-y-4 text-lg text-ink-500">
             <p>
               We are a packaging design studio and printing press. Our designers and our press work on the same projects, so every design is made for the board, inks and finishes it will be printed with.
@@ -121,7 +120,6 @@ export default function AboutPage() {
 
       <Section>
         <SectionHeader
-          eyebrow="Team"
           title="The people behind your boxes"
           highlight="people"
           action={
@@ -140,8 +138,8 @@ export default function AboutPage() {
         </ul>
       </Section>
 
-      <Section bg="silver">
-        <SectionHeader eyebrow="Values" title="How we work" highlight="work" />
+      <Section bg="silver-50">
+        <SectionHeader title="How we work" highlight="work" />
         <ul className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {values.map((v, i) => (
             <li key={v.title} className="rounded-2xl bg-white p-6">
@@ -157,7 +155,7 @@ export default function AboutPage() {
         <div className="grid items-center gap-12 lg:grid-cols-2">
           <Media slot="rigid-magnetic-closure-gallery-1" panel="blue" sizes="(min-width: 1024px) 50vw, 100vw" />
           <div>
-            <SectionHeader eyebrow="Factory" title="Made under our own roof" highlight="roof" lead="Cutting, printing, wrapping, inserts and quality control happen in one place, so nothing gets lost between suppliers." />
+            <SectionHeader title="Made under our own roof" highlight="roof" lead="Cutting, printing, wrapping, inserts and quality control happen in one place, so nothing gets lost between suppliers." />
             <Button href="/factory" variant="secondary" arrow className="mt-8">
               Inside the factory
             </Button>
@@ -165,14 +163,11 @@ export default function AboutPage() {
         </div>
       </Section>
 
-      <Section className="!pt-0">
-        <CTABand
+      <CTABand
           title="Work with us"
-          highlight="Work"
           text={`Tell us about your product. We reply ${site.facts.quoteReply}.`}
           primary={{ href: quoteHref, label: "Get a Quote" }}
         />
-      </Section>
     </>
   );
 }

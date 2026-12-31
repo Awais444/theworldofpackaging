@@ -47,7 +47,6 @@ export default function CollapsiblePage() {
       <JsonLd data={faqPage(faqs)} />
       <PageHero
         crumbs={[{ label: "Rigid Boxes", href: "/rigid-boxes" }, { label: "Collapsible Rigid Boxes" }]}
-        eyebrow="Ships flat"
         title="Collapsible rigid boxes that ship flat"
         highlight="flat"
         intro={`A collapsible rigid box is a premium rigid box made from greyboard wrapped in printed paper, with hinged walls that let it fold flat. It looks and feels like a fixed rigid box once assembled, but ships and stores flat, so you need fewer cartons, pay for less freight volume and use less warehouse space. It assembles in seconds. We make them from ${site.facts.collapsibleMoq} boxes, with a digital proof before print.`}
@@ -66,7 +65,6 @@ export default function CollapsiblePage() {
       <Section>
         <FadeIn>
           <SectionHeader
-            eyebrow="Freight"
             title="Ship boxes, not air"
             highlight="air"
             lead="Move the slider to compare carton volume for assembled and collapsible boxes. These are example figures; we calculate yours with the quote."
@@ -79,9 +77,9 @@ export default function CollapsiblePage() {
 
       <CanadaOrdering product="collapsible rigid boxes" />
 
-      <Section bg="silver">
+      <Section bg="silver-50">
         <FadeIn>
-          <SectionHeader eyebrow="Styles" title="Available collapsible styles" highlight="collapsible" />
+          <SectionHeader title="Available collapsible styles" highlight="collapsible" />
         </FadeIn>
         <div className="mt-12 grid grid-cols-2 gap-x-4 gap-y-8 md:gap-6 lg:grid-cols-4">
           <ProductCard {...rigidCard(collapsible)} href="/rigid-boxes/collapsible" />
@@ -90,7 +88,7 @@ export default function CollapsiblePage() {
       </Section>
 
       <Section>
-        <SectionHeader eyebrow="Industries" title="Popular with brands that ship abroad" highlight="abroad" />
+        <SectionHeader title="Popular with brands that ship abroad" highlight="abroad" />
         <ul className="mt-10 flex flex-wrap gap-3">
           {industrySlugs.map((slug) => {
             const ind = getIndustry(slug);
@@ -105,10 +103,10 @@ export default function CollapsiblePage() {
         </ul>
       </Section>
 
-      <Section bg="silver">
+      <Section bg="silver-50">
         <div className="grid gap-12 lg:grid-cols-12">
           <div className="lg:col-span-4">
-            <SectionHeader eyebrow="FAQ" title="Collapsible box questions" highlight="questions" />
+            <SectionHeader title="Collapsible box questions" highlight="questions" />
           </div>
           <div className="lg:col-span-8">
             <Accordion items={faqs} />
@@ -116,15 +114,12 @@ export default function CollapsiblePage() {
         </div>
       </Section>
 
-      <Section>
-        <CTABand
+      <CTABand
           title="Get a price for collapsible boxes"
           whatsapp="Collapsible Rigid Boxes"
-          highlight="collapsible"
           text="Send your size and quantity. We include freight options in the quote."
           primary={{ href: `${quoteHref}?box=collapsible`, label: "Get a Quote" }}
         />
-      </Section>
     </>
   );
 }

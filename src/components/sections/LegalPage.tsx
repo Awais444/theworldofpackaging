@@ -7,7 +7,7 @@ export function LegalPage({ title, updated, children }: { title: string; updated
     <article className="container-x pb-24 pt-8">
       <Breadcrumbs items={[{ label: title }]} />
       <div className="mx-auto max-w-3xl">
-        <h1 className="text-h1 mt-10">{title}</h1>
+        <h1 className="page-title mt-10">{title}</h1>
         {/* TODO legal review before launch (CONTENT_TODO.md). */}
         {updated && <p className="mt-3 text-sm text-ink-500">Last updated {updated}</p>}
         <div className="mt-10 space-y-5 text-lg leading-relaxed [&_h2]:text-h3 [&_h2]:mt-12 [&_ul]:list-disc [&_ul]:space-y-1 [&_ul]:pl-6 [&_ul]:marker:text-orange-500">{children}</div>

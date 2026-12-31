@@ -101,9 +101,9 @@ export function BoxStylePage({ box }: { box: BoxView }) {
       </section>
 
       {/* 3. Customize */}
-      <Section bg="silver">
+      <Section bg="silver-50">
         <FadeIn>
-          <SectionHeader eyebrow="Options" title="Customize your box" highlight="box" lead="Every part is made to order. Pick what you need, or ask us to recommend." />
+          <SectionHeader title="Customize your box" highlight="box" lead="Every part is made to order. Pick what you need, or ask us to recommend." />
         </FadeIn>
         <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {box.options.map((g) => (
@@ -125,7 +125,7 @@ export function BoxStylePage({ box }: { box: BoxView }) {
       {/* 4. Features */}
       <Section>
         <FadeIn>
-          <SectionHeader eyebrow="Features" title={`Why choose a ${box.name.toLowerCase()}`} highlight={box.name.toLowerCase().split(" ")[0]} />
+          <SectionHeader title={`Why choose a ${box.name.toLowerCase()}`} highlight={box.name.toLowerCase().split(" ")[0]} />
         </FadeIn>
         <ul className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {box.features.map((f, i) => {
@@ -147,7 +147,7 @@ export function BoxStylePage({ box }: { box: BoxView }) {
       {details.length > 1 && (
       <Section bg="blue-50">
         <FadeIn>
-          <SectionHeader eyebrow="Gallery" title="See the details" highlight="details" />
+          <SectionHeader title="See the details" highlight="details" />
         </FadeIn>
         <div className="mt-12 grid grid-cols-2 gap-4 md:gap-6 lg:grid-cols-3">
           {details.map((s) => (
@@ -161,13 +161,13 @@ export function BoxStylePage({ box }: { box: BoxView }) {
       <Section>
         <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
           <div className="lg:col-span-7">
-            <SectionHeader eyebrow="Specifications" title="Technical specs" highlight="specs" />
+            <SectionHeader title="Technical specs" highlight="specs" />
             <div className="mt-10">
               <SpecTable caption={`${box.name} specifications`} rows={box.specs} />
             </div>
           </div>
           <div className="lg:col-span-5">
-            <SectionHeader eyebrow="Perfect for" title="Industries we pack for" highlight="pack" />
+            <SectionHeader title="Industries we pack for" highlight="pack" />
             <ul className="mt-10 flex flex-wrap gap-3">
               {box.industries.map((slug) => {
                 const ind = getIndustry(slug);
@@ -186,9 +186,9 @@ export function BoxStylePage({ box }: { box: BoxView }) {
       </Section>
 
       {/* 8. How to order */}
-      <Section bg="silver">
+      <Section bg="silver-50">
         <FadeIn>
-          <SectionHeader eyebrow="How to order" title="Four steps to your boxes" highlight="boxes" />
+          <SectionHeader title="Four steps to your boxes" highlight="boxes" />
         </FadeIn>
         <div className="mt-12">
           <StepList steps={orderSteps} />
@@ -201,7 +201,7 @@ export function BoxStylePage({ box }: { box: BoxView }) {
       <Section>
         <div className="grid gap-12 lg:grid-cols-12">
           <div className="lg:col-span-4">
-            <SectionHeader eyebrow="FAQ" title={`${box.name} questions`} highlight="questions" />
+            <SectionHeader title={`${box.name} questions`} highlight="questions" />
           </div>
           <div className="lg:col-span-8">
             <Accordion items={box.faqs} />
@@ -231,9 +231,8 @@ export function BoxStylePage({ box }: { box: BoxView }) {
       <RelatedWork studies={relatedWork({ box: `${box.kind}:${box.slug}` })} bg="silver-50" />
 
       {/* 10. Related */}
-      <Section bg="silver">
+      <Section bg="silver-50">
         <SectionHeader
-          eyebrow="Related"
           title="You might also like"
           highlight="like"
           action={
@@ -250,15 +249,12 @@ export function BoxStylePage({ box }: { box: BoxView }) {
       </Section>
 
       {/* 11. CTA */}
-      <Section>
-        <CTABand
+      <CTABand
           title={`Get a price for your ${box.name.toLowerCase()}`}
           whatsapp={box.name.endsWith("Box") ? `${box.name}es` : `${box.name}s`}
-          highlight="price"
           text="Send your size and quantity. Free design support with every order."
           primary={{ href: quote, label: "Get a Quote" }}
         />
-      </Section>
     </>
   );
 }

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { BlogCard } from "@/components/blog/BlogCard";
 import type { Post } from "@/content/blog/posts";
 import { countryHref, type Country } from "@/content/countries";
 import { Flag } from "@/components/countries/Flag";
@@ -9,14 +10,11 @@ export function GuideCards({ guides, title = "Related guides" }: { guides: Post[
   if (guides.length === 0) return null;
   return (
     <div>
-      <SectionHeader eyebrow="Guides" title={title} highlight={title.includes("guides") ? "guides" : "Guides"} />
+      <SectionHeader title={title} highlight={title.includes("guides") ? "guides" : "Guides"} />
       <ul className="mt-8 grid gap-4 md:grid-cols-3">
         {guides.map((g) => (
           <li key={g.slug}>
-            <Link href={`/blog/${g.slug}`} className="block h-full rounded-2xl border border-silver-300 bg-white p-6 transition hover:-translate-y-1 hover:border-blue-600 hover:shadow-md">
-              <p className="font-heading text-lg font-bold leading-snug">{g.title}</p>
-              <p className="mt-2 text-sm text-ink-500">{g.description}</p>
-            </Link>
+            <BlogCard post={g} sizes="(min-width: 768px) 33vw, 100vw" />
           </li>
         ))}
       </ul>

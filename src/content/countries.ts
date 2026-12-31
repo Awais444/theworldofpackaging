@@ -1,10 +1,10 @@
 import { shippingByRegion } from "@/config/site";
 import type { BoxRef } from "./designServices";
 import type { Faq } from "./rigidStyles";
+import { otherCountries } from "./countries.other";
 import { tier1Countries } from "./countries.tier1";
 import { tier1Extra } from "./countries.tier1.extra";
 import { tier2Countries } from "./countries.tier2";
-import { tier3Countries } from "./countries.tier3";
 
 /**
  * Country landing pages (COUNTRY_PAGES_PLAN.md). Every page must carry country-specific content.
@@ -22,7 +22,7 @@ export type Country = {
   /** Short name for page titles, e.g. "Bosnia & Herzegovina". */
   short?: string;
   iso2: string;
-  tier: 1 | 2 | 3;
+  tier: 1 | 2;
   /** Our home market (Canada): local delivery, no import or duties content. */
   home?: boolean;
   region: Region;
@@ -61,8 +61,10 @@ export const countries: Country[] = [
     return extra ? { ...c, marketNotes: [...c.marketNotes, extra.note], faqs: [...c.faqs, ...extra.faqs], seasons: extra.seasons } : c;
   }),
   ...tier2Countries,
-  ...tier3Countries,
 ];
+
+/** Every country for the quote form, including those without a page. */
+export const quoteCountries = [...countries, ...otherCountries].map(({ slug, name }) => ({ slug, name })).sort((a, b) => a.name.localeCompare(b.name));
 
 export const countryHref = (slug: string) => `/countries/${slug}`;
 
@@ -92,10 +94,6 @@ export const countryName = (c: Country) => c.inText ?? c.name;
  */
 const INDEX_ALL_COUNTRIES: boolean = true;
 
-/**
- * Tier 3 pages are indexed only when every required field is filled (plan §3). Shipping times are not
- * required: they show "Confirmed with your quote" until recalculated from Canada.
- */
 /**
  * Tier-2 pages that share 75%+ of their text with a sibling page (doorway audit, 24 Nov 2026:
  * seo-research/theworldofpackaging/audit/country-pages-doorway-audit.md). Kept live and linked,
@@ -139,10 +137,7 @@ export const pendingLocalContent = new Set<string>([
 ]);
 
 export function isIndexable(c: Country): boolean {
-  if (INDEX_ALL_COUNTRIES) return true;
-  if (pendingLocalContent.has(c.slug)) return false;
-  if (c.tier < 3) return true;
-  return Boolean(c.name && c.region && c.currency.code && c.languages.length && c.measurement && c.labelling.authority && c.marketNotes.length);
+  return INDEX_ALL_COUNTRIES || !pendingLocalContent.has(c.slug);
 }
 
 export const REGIONS: Region[] = ["North America", "Europe", "Middle East", "Asia", "Oceania", "Africa", "Latin America"];

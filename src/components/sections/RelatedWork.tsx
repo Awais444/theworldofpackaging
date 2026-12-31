@@ -13,7 +13,6 @@ export function RelatedWork({ studies, bg = "white", service }: { studies: CaseS
   return (
     <Section bg={bg}>
       <SectionHeader
-        eyebrow="Related work"
         title="Projects we have made"
         highlight="made"
         action={

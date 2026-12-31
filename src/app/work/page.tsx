@@ -1,3 +1,4 @@
+import { PHOTOS } from "@/content/photos";
 import type { Metadata } from "next";
 import { metaDescription, ogFor } from "@/lib/seo";
 import { publicCaseStudies } from "@/content/caseStudies";
@@ -39,7 +40,6 @@ function WhatWeDesignAndMake() {
       <JsonLd data={gallerySchema} />
       <Section className="!pt-0">
         <SectionHeader
-          eyebrow="Design"
           title="Packaging we design"
           highlight="design"
           action={
@@ -54,9 +54,8 @@ function WhatWeDesignAndMake() {
           ))}
         </div>
       </Section>
-      <Section bg="silver">
+      <Section bg="silver-50">
         <SectionHeader
-          eyebrow="Production"
           title="Boxes we make in our factory"
           highlight="make"
           action={
@@ -94,8 +93,7 @@ export default function WorkPage() {
       <section className="bg-white pb-4 pt-5">
         <div className="container-x">
           <Breadcrumbs items={[{ label: "Work" }]} />
-          <p className="text-eyebrow mt-5 text-blue-600">Our work</p>
-          <h1 className="text-h1 mt-2">{withHighlight("Packaging we design and make", "design")}</h1>
+          <h1 className="page-title mt-5">{withHighlight("Packaging we design and make", "design")}</h1>
           <p className="text-lead mt-2 text-ink-500">
             {hasWork ? "Packaging systems, labels and boxes from our studio and factory." : "Ask us for examples in your category."}
           </p>
@@ -120,15 +118,12 @@ export default function WorkPage() {
       ) : (
         <WhatWeDesignAndMake />
       )}
-      <Section>
-        <CTABand
-          title="Your project next"
-          highlight="next"
+      <CTABand
+          title="Your project next" photo={PHOTOS.coffeeRange}
           text="Tell us what you are making. We reply with a design route, a box recommendation and a fixed quote."
           whatsapp="examples of your packaging work"
           primary={{ href: quoteHref, label: "Get a Free Quote" }}
         />
-      </Section>
     </>
   );
 }

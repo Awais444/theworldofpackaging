@@ -74,7 +74,7 @@ export default function DesignSystemPage() {
   return (
     <>
       <Section>
-        <SectionHeader as="h1" eyebrow="Internal" title="Design system" highlight="system" lead="Tokens, type and every shared component. Not indexed." />
+        <SectionHeader as="h1" title="Design system" highlight="system" lead="Tokens, type and every shared component. Not indexed." />
         <div className="mt-16 space-y-16">
           <Block title="Logo">
             <div className="flex flex-wrap items-center gap-10">
@@ -247,11 +247,11 @@ export default function DesignSystemPage() {
       <TrustedBy />
 
       <Section bg="klein">
-        <SectionHeader dark eyebrow="Dark section" title="Klein blue background" highlight="Klein" lead="White text, orange accents." />
+        <SectionHeader dark title="Klein blue background" highlight="Klein" lead="White text, orange accents." />
       </Section>
 
       <Section>
-        <CTABand title="Ready to start your packaging?" highlight="packaging" text="Send a brief and get a quote." primary={{ href: "/get-a-quote", label: "Get a quote" }} />
+        <CTABand title="Ready to start your packaging?" text="Send a brief and get a quote." primary={{ href: "/get-a-quote", label: "Get a quote" }} />
         <div className="mt-8 flex items-center gap-3 text-sm text-ink-500">
           <Sparkles aria-hidden="true" className="h-4 w-4" /> Icons from lucide-react <Factory aria-hidden="true" className="h-4 w-4" />
         </div>

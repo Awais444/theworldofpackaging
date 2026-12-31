@@ -41,7 +41,7 @@ export default function BoxesHubPage() {
       tabs={boxesTabs}
       supporting={
         <Section bg="blue-50">
-          <SectionHeader eyebrow="How it works" title="From brief to boxes" highlight="boxes" />
+          <SectionHeader title="From brief to boxes" highlight="boxes" />
           <div className="mt-12">
             <StepList steps={orderSteps} />
           </div>

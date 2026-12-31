@@ -102,10 +102,10 @@ All 10 are live in `src/content/caseStudies.ts` (placeholder: false). For each, 
 - [ ] Confirm region shipping ranges with shipping agent (`shippingByRegion` in `src/config/site.ts`). Per-country `shipping.air` / `shipping.sea` override them when added.
 - [ ] `shipping.incoterms` per country (e.g. EXW, FOB, DDP): confirm which terms we offer.
 - [ ] City notes: confirm the port and hub notes.
-- [ ] City pages (`/countries/[slug]/[city]`, plan phase 2) are not built. Tier 1 city cards have no links for now; add pages only with genuinely local content.
+- [ ] City pages (`src/content/cities/`): 41 built, facts taken from the sources listed on each page. Have a local adviser check the rules before launch. Status and skipped cities: `CITY_PAGES_PLAN.md`.
 - [ ] `src/content/countries.tier2.ts`: 40 Tier 2 countries. Have a local adviser check each labelling summary and key points, especially fast-changing rules: front-of-pack warnings (Mexico, Chile, Colombia, Argentina, Peru, Brazil, Israel, Sri Lanka), halal phase-in (Indonesia), China import labelling, India Legal Metrology.
 - [ ] Tier 2 source links point to each authority's home page; confirm they open and add deeper guidance links where useful.
-- [ ] `src/content/countries.tier3.ts`: 131 Tier 3 countries are live but **noindex, follow** and out of the sitemap, by design. A page becomes indexable once its labelling authority, an editorial market note and an air or sea shipping time are filled in (see `isIndexable` in `src/content/countries.ts`). Fill those per country, with a local adviser for the authority.
+- [ ] Tier 3 country pages were removed. The country names stay in the quote forms (`src/content/countries.other.ts`).
 - [ ] Tier 3 currencies and official languages: spot-check before launch (e.g. Bulgaria now uses the euro; Zimbabwe uses ZiG).
 - [ ] Excluded countries: North Korea, Iran, Syria, Cuba, Russia and Belarus have no page, pending an export and sanctions check. Add them only if you can legally ship there.
 
@@ -154,7 +154,6 @@ Secondary gallery images (`SECONDARY` in `src/content/photos.ts`, 1200px only, l
 
 ## Company history and clients
 
-- [ ] Get logo permission from Hansol Pharmaceutical and Royal Laboratories (then add the logo file and set `logoApproved: true` in `site.clients`)
 - [ ] Add more client names to `site.clients` in `src/config/site.ts`
 
 ## SEO, GEO and AEO work (2026-10-30): facts to confirm

@@ -1,4 +1,4 @@
-import { CheckCircle2, Clock, Factory, Tag as TagIcon } from "lucide-react";
+import { CheckCircle2, Factory } from "lucide-react";
 import { lastModified } from "@/lib/contentDates";
 import { LastUpdated } from "@/components/seo/LastUpdated";
 import { designAnswer, splitLead } from "@/content/answers";
@@ -12,7 +12,7 @@ import { RelatedWork } from "@/components/sections/RelatedWork";
 import { relatedWork } from "@/content/caseStudies";
 import { quoteHref } from "@/content/navigation";
 import { designFeeNote, designTiers, priceLabel } from "@/content/pricing";
-import { Breadcrumbs } from "@/components/layout/Breadcrumbs";
+import { SplitHero } from "@/components/sections/SplitHero";
 import { Media } from "@/components/media/Media";
 import { withPhotos } from "@/content/media";
 import { FadeIn } from "@/components/motion/FadeIn";
@@ -61,36 +61,23 @@ export function DesignServicePage({ s }: { s: DesignService }) {
       <JsonLd data={[serviceSchema({ name: s.name, description: s.intro, path: href, category: "Packaging design" }), faqPage(s.faqs)]} />
 
       {/* Hero */}
-      <section className="hero-screen relative overflow-hidden bg-white pb-12 pt-6">
-        <span aria-hidden="true" className="absolute -right-48 -top-48 h-[30rem] w-[30rem] rounded-full bg-blue-50" />
-        <div className="container-x relative flex grow flex-col">
-          <Breadcrumbs items={[{ label: "Packaging Design", href: "/packaging-design" }, { label: s.name }]} />
-          <div className="mt-8 grid grow items-center gap-10 lg:mt-4 lg:grid-cols-12 lg:gap-16">
-            <div className="lg:col-span-6">
-              <p className="text-eyebrow text-blue-600">Packaging design service</p>
-              <h1 className="hero-title text-h1 mt-3">{s.h1}</h1>
-              <p className="text-lead mt-5 max-w-xl text-ink-500">{lead}</p>
-              <ul className="mt-6 flex flex-wrap gap-3 text-sm font-semibold">
-                <li className="inline-flex items-center gap-2 rounded-full bg-blue-50 px-4 py-2 text-blue-600">
-                  <TagIcon aria-hidden="true" className="h-4 w-4" /> {s.priceFrom ? priceLabel(s.priceFrom) : `MOQ ${site.facts.rigidMoq} boxes`}
-                </li>
-                <li className="inline-flex items-center gap-2 rounded-full bg-orange-50 px-4 py-2 text-orange-text">
-                  <Clock aria-hidden="true" className="h-4 w-4" /> {turnaround}
-                </li>
-              </ul>
-              <div className="mt-8 flex flex-wrap gap-3">
-                <Button href={`${quoteHref}?service=${s.slug}`} size="lg" arrow>
-                  Get a Free Quote
-                </Button>
-                <WhatsAppButton topic={topic} />
-              </div>
-            </div>
-            <div className="lg:col-span-6">
-              <Media slot={s.portfolioSlots[0]!} panel="blue" priority sizes="(min-width: 1024px) 45vw, 90vw" />
-            </div>
-          </div>
+      <SplitHero
+        crumbs={[{ label: "Packaging Design", href: "/packaging-design" }, { label: s.name }]}
+        title={s.h1}
+        media={<Media slot={s.portfolioSlots[0]!} panel="blue" fill priority sizes="(min-width: 1024px) 50vw, 100vw" />}
+      >
+        <p className="text-lead text-ink-500">{lead}</p>
+        <p className="mt-5 flex flex-wrap gap-x-6 gap-y-1 font-semibold">
+          <span>{s.priceFrom ? priceLabel(s.priceFrom) : `MOQ ${site.facts.rigidMoq} boxes`}</span>
+          <span>{turnaround}</span>
+        </p>
+        <div className="mt-8 flex flex-wrap gap-3">
+          <Button href={`${quoteHref}?service=${s.slug}`} variant="accent" size="lg" arrow>
+            Get a Free Quote
+          </Button>
+          <WhatsAppButton topic={topic} />
         </div>
-      </section>
+      </SplitHero>
 
       {/* Key facts */}
       <Section bg={s.seo ? "silver" : "blue-50"} className="!py-8 md:!py-10">
@@ -159,9 +146,9 @@ export function DesignServicePage({ s }: { s: DesignService }) {
       )}
 
       {/* What we design */}
-      <Section bg="silver">
+      <Section bg="silver-50">
         <FadeIn>
-          <SectionHeader eyebrow="What we design" title={`${s.name.replace(/ Design$/, "")} formats we design`} highlight="formats" lead={s.seo ? undefined : rest || undefined} />
+          <SectionHeader title={`${s.name.replace(/ Design$/, "")} formats we design`} highlight="formats" lead={s.seo ? undefined : rest || undefined} />
         </FadeIn>
         <ul className="mt-10 grid grid-cols-2 gap-4 md:grid-cols-3">
           {s.formats.map((f) => (
@@ -176,7 +163,7 @@ export function DesignServicePage({ s }: { s: DesignService }) {
       {/* Portfolio */}
       {portfolio.length > 1 && (
       <Section>
-        <SectionHeader eyebrow="Category examples" title="Design directions for this category" highlight="directions" lead="Example visuals of this packaging format, not client projects." />
+        <SectionHeader title="Design directions for this category" highlight="directions" lead="Example visuals of this packaging format, not client projects." />
         <div className={cn("mt-10 grid grid-cols-2 gap-4 md:gap-6", galleryCols[portfolio.length] ?? "lg:grid-cols-3")}>
           {portfolio.map((slot) => (
             <Media key={slot} slot={slot} sizes="(min-width: 1024px) 33vw, 50vw" />
@@ -189,7 +176,7 @@ export function DesignServicePage({ s }: { s: DesignService }) {
       <Section bg="blue-50">
         <div className="grid gap-12 lg:grid-cols-2">
           <div>
-            <SectionHeader eyebrow="Deliverables" title="What you get" highlight="get" />
+            <SectionHeader title="What you get" highlight="get" />
             <ul className="mt-8 space-y-3">
               {s.deliverables.map((d) => (
                 <li key={d} className="flex gap-3 rounded-2xl bg-white p-4">
@@ -200,7 +187,7 @@ export function DesignServicePage({ s }: { s: DesignService }) {
             </ul>
           </div>
           <div>
-            <SectionHeader eyebrow="Good to know" title="What this category needs" highlight="needs" />
+            <SectionHeader title="What this category needs" highlight="needs" />
             <ul className="mt-8 space-y-3">
               {s.categoryNotes.map((n) => (
                 <li key={n} className="rounded-2xl bg-white p-4 text-ink-500">
@@ -217,7 +204,7 @@ export function DesignServicePage({ s }: { s: DesignService }) {
       {/* Process */}
       <Section>
         <FadeIn>
-          <SectionHeader eyebrow="Process" title="Five steps from brief to box" highlight="Five" />
+          <SectionHeader title="Five steps from brief to box" highlight="Five" />
         </FadeIn>
         <div className="mt-12">
           <StepList steps={steps} />
@@ -229,8 +216,7 @@ export function DesignServicePage({ s }: { s: DesignService }) {
         <Section bg="klein">
           <div className="flex flex-wrap items-end justify-between gap-6">
             <div className="max-w-2xl">
-              <p className="text-eyebrow text-white/80">Designed here, made here</p>
-              <h2 className="text-h2 mt-3">We also make the box</h2>
+              <h2 className="section-title">We also make the box</h2>
               <p className="text-lead mt-4 text-white/80">
                 Your design goes straight to our own factory, with {site.facts.yearsExperience}+ years in packaging behind it: rigid and printed boxes from {site.facts.rigidMoq} units, with a digital proof before print.
               </p>
@@ -253,7 +239,7 @@ export function DesignServicePage({ s }: { s: DesignService }) {
 
       {/* Pricing */}
       <Section>
-        <SectionHeader eyebrow="Pricing" title="Design packages" highlight="packages" lead={designFeeNote} />
+        <SectionHeader title="Design packages" highlight="packages" lead={designFeeNote} />
         <div className="mt-10 grid gap-6 md:grid-cols-3">
           {designTiers.map((t) => (
             <div key={t.id} className={t.id === "standard" ? "flex flex-col rounded-3xl border-2 border-blue-600 p-6" : "flex flex-col rounded-3xl border border-silver-300 p-6"}>
@@ -277,10 +263,10 @@ export function DesignServicePage({ s }: { s: DesignService }) {
       </Section>
 
       {/* FAQ */}
-      <Section bg="silver">
+      <Section bg="silver-50">
         <div className="grid gap-12 lg:grid-cols-12">
           <div className="lg:col-span-4">
-            <SectionHeader eyebrow="FAQ" title={`${s.name.replace(/ Design$/, "")} questions`} highlight="questions" />
+            <SectionHeader title={`${s.name.replace(/ Design$/, "")} questions`} highlight="questions" />
           </div>
           <div className="lg:col-span-8">
             <Accordion items={s.faqs} />
@@ -311,7 +297,6 @@ export function DesignServicePage({ s }: { s: DesignService }) {
       {related.length > 0 && (
         <Section>
           <SectionHeader
-            eyebrow="Related services"
             title="You might also need"
             highlight="need"
             action={
@@ -328,15 +313,12 @@ export function DesignServicePage({ s }: { s: DesignService }) {
         </Section>
       )}
 
-      <Section className="!pt-0">
-        <CTABand
+      <CTABand
           title={`Start your ${topic.toLowerCase()} project`}
-          highlight="project"
           text={designFeeNote}
           whatsapp={topic}
           primary={{ href: `${quoteHref}?service=${s.slug}`, label: "Get a Free Quote" }}
         />
-      </Section>
     </>
   );
 }

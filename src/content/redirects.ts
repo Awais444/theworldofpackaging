@@ -1,4 +1,6 @@
-// No imports: next.config.ts loads this file directly, outside the @/ alias.
+import { otherCountries } from "./countries.other";
+
+// Relative imports only: next.config.ts loads this file directly, outside the @/ alias.
 /**
  * Old service URLs and where they now live. /packaging-design is the packaging design hub
  * (design-first focus); /services keeps branding and imagery services.
@@ -46,6 +48,7 @@ export const legacyCountryRedirects: Record<string, string> = {
   "/usa": "/countries/united-states",
   "/uk": "/countries/united-kingdom",
   "/uae": "/countries/uae",
+  ...Object.fromEntries(otherCountries.map((c) => [`/countries/${c.slug}`, "/countries"])),
 };
 
 /** Phase 5 renamed this industry slug to match CLAUDE.md §9. */

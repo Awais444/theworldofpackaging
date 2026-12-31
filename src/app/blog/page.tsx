@@ -21,11 +21,8 @@ export const metadata: Metadata = {
 };
 
 const newest = [...posts].sort((a, b) => b.date.localeCompare(a.date));
-// Featured block: posts flagged featured, topped up with the newest. A photo cover leads (the large card).
-const featured = [...newest.filter((p) => p.featured), ...newest.filter((p) => !p.featured)]
-  .slice(0, 3)
-  .sort((a, b) => Number("photo" in b.cover) - Number("photo" in a.cover));
-const [lead, ...side] = featured;
+// Featured block: posts flagged featured, topped up with the newest.
+const featured = [...newest.filter((p) => p.featured), ...newest.filter((p) => !p.featured)].slice(0, 4);
 // Posts in the featured block are left out of the category rows below, so nothing shows twice on the page.
 const featuredSlugs = new Set(featured.map((p) => p.slug));
 const postCount = (id: BlogCategoryId) => posts.filter((p) => p.category === id).length;
@@ -34,13 +31,13 @@ const postCount = (id: BlogCategoryId) => posts.filter((p) => p.category === id)
 function MoreGuides({ current }: { current: BlogCategoryId }) {
   const others = blogCategories.filter((c) => c.id !== current).sort((a, b) => postCount(b.id) - postCount(a.id)).slice(0, 3);
   return (
-    <div className="flex h-full flex-col rounded-2xl border border-silver-300 bg-silver-50 p-6">
+    <div className="flex h-full flex-col bg-blue-900 p-6 text-white">
       <p className="font-heading text-lg font-bold">More guides</p>
-      <p className="mt-1 text-[15px] text-ink-500">Related topics with more to read.</p>
+      <p className="mt-1 text-[15px] text-white/80">Related topics with more to read.</p>
       <ul className="mt-5 space-y-2">
         {others.map((c) => (
           <li key={c.id}>
-            <Link href={categoryHref(c.id)} className="group flex items-center justify-between gap-3 rounded-xl bg-white px-4 py-3 font-semibold text-ink-900 transition hover:text-blue-600 focus-visible:outline-none focus-visible:shadow-[var(--ring)]">
+            <Link href={categoryHref(c.id)} className="group flex items-center justify-between gap-3 bg-white px-4 py-3 font-semibold text-ink-900 transition hover:text-blue-600 focus-visible:outline-none focus-visible:shadow-[var(--ring)]">
               <span className="flex items-center gap-2.5">
                 <span aria-hidden="true" className="h-2.5 w-2.5 rounded-full" style={{ background: c.color }} />
                 {c.name}
@@ -61,49 +58,50 @@ export default function BlogPage() {
   return (
     <>
       <JsonLd data={collectionPage({ name: "Packaging guides", description: "Packaging guides from The World of Packaging.", path: "/blog", items: posts.map((p) => ({ name: p.title, path: `/blog/${p.slug}` })) })} />
-      <section className="bg-white pb-8 pt-8">
+      {/* Title and search stay in place on the left while the featured guides scroll on the right. */}
+      <section className="bg-white pb-16 pt-8 lg:pb-24">
         <div className="container-x">
           <Breadcrumbs items={[{ label: "Blog" }]} />
-          <h1 className="text-h1 mt-8">{withHighlight("Packaging guides", "guides")}</h1>
-          <p className="text-lead mt-4 max-w-2xl text-ink-500">
-            Practical guides on labelling, design, materials, cost, printing and shipping, written down from the questions clients ask us most. New to the terms? Start with the{" "}
-            <Link href="/glossary" className="font-semibold text-blue-600 hover:underline">
-              packaging glossary
-            </Link>
-            .
-          </p>
-          <div className="mt-6">
-            <BlogSearch
-              posts={posts.map((p) => {
-                const c = blogCategories.find((x) => x.id === p.category)!;
-                return { slug: p.slug, title: p.title, description: p.description, tags: p.tags, category: c.name, color: c.color };
-              })}
-            />
+          <div className="mt-8 grid gap-10 lg:grid-cols-12 lg:gap-12">
+            <div className="flex flex-col gap-8 lg:sticky lg:top-[calc(var(--header-h)+32px)] lg:col-span-5 lg:h-[calc(100svh-var(--header-h)-64px)] lg:max-h-[680px] lg:justify-between lg:self-start">
+              <div>
+                <h1 className="font-heading text-[44px] font-bold leading-none tracking-[-0.03em] lg:text-[clamp(56px,6vw,88px)]">{withHighlight("Packaging guides", "guides")}</h1>
+                <p className="mt-5 max-w-[44ch] text-lg text-ink-500">
+                  Practical guides on labelling, design, materials, cost, printing and shipping, written down from the questions clients ask us most. New to the terms? Start with the{" "}
+                  <Link href="/glossary" className="font-semibold text-blue-600 hover:underline">
+                    packaging glossary
+                  </Link>
+                  .
+                </p>
+              </div>
+              <div className="relative z-10 bg-silver-50 p-5 lg:p-6">
+                <p className="mb-4 font-heading text-xl font-semibold">Find a guide</p>
+                <BlogSearch
+                  posts={posts.map((p) => {
+                    const c = blogCategories.find((x) => x.id === p.category)!;
+                    return { slug: p.slug, title: p.title, description: p.description, tags: p.tags, category: c.name, color: c.color };
+                  })}
+                />
+              </div>
+            </div>
+            <div className="lg:col-span-7">
+              <h2 className="sr-only">Featured guides</h2>
+              <ul className="space-y-4">
+                {featured.map((p, i) => (
+                  <li key={p.slug}>
+                    <BlogCard post={p} wide priority={i === 0} sizes="(min-width: 1024px) 330px, (min-width: 640px) 46vw, 100vw" />
+                  </li>
+                ))}
+              </ul>
+            </div>
           </div>
         </div>
       </section>
       <CategoryBar active="all" />
 
-      {/* Featured: one large post (2/3) and two stacked smaller posts. */}
-      {lead && (
-        <Section className="!pb-0 !pt-12">
-          <h2 className="sr-only">Featured guides</h2>
-          <div className="grid gap-8 lg:grid-cols-3">
-            <div className="lg:col-span-2">
-              <BlogCard post={lead} large priority sizes="(min-width: 1024px) 800px, 100vw" />
-            </div>
-            <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-1">
-              {side.map((p) => (
-                <BlogCard key={p.slug} post={p} sizes="(min-width: 1024px) 400px, (min-width: 640px) 50vw, 100vw" />
-              ))}
-            </div>
-          </div>
-        </Section>
-      )}
-
       {/* One row per category: the 3 newest posts not already featured above, "View all" to the category page.
           Rows with fewer than 3 posts end with a "More guides" card, so no slot is empty. Swipe row on mobile. */}
-      <div className="pb-16 md:pb-24">
+      <div className="bg-silver-50 pb-16 md:pb-24">
       {blogCategories.map((c) => {
         const inCat = newest.filter((p) => p.category === c.id);
         const rowPosts = inCat.filter((p) => !featuredSlugs.has(p.slug)).slice(0, 3);
@@ -111,7 +109,7 @@ export default function BlogPage() {
         const more = rowPosts.length < 3;
         const cols = rowPosts.length + (more ? 1 : 0);
         return (
-          <Section key={c.id} className="!pb-0 !pt-16" aria-labelledby={`cat-${c.id}`}>
+          <Section key={c.id} bg="silver-50" className="!pb-0 !pt-16" aria-labelledby={`cat-${c.id}`}>
             <div className="flex flex-wrap items-end justify-between gap-4">
               <div>
                 <h2 id={`cat-${c.id}`} className="flex items-center gap-3 font-heading text-h3 font-bold">
@@ -125,10 +123,10 @@ export default function BlogPage() {
                 <ArrowRight aria-hidden="true" className="h-4 w-4" />
               </Link>
             </div>
-            <ul className={cn("-mx-4 mt-6 flex snap-x snap-mandatory gap-6 overflow-x-auto px-4 pb-2 [scrollbar-width:thin] md:mx-0 md:grid md:overflow-visible md:px-0 md:pb-0", cols === 3 ? "md:grid-cols-3" : "md:grid-cols-2")}>
+            <ul className={cn("-mx-4 mt-6 flex snap-x snap-mandatory gap-4 overflow-x-auto px-4 pb-2 [scrollbar-width:thin] md:mx-0 md:grid md:overflow-visible md:px-0 md:pb-0", cols === 3 ? "md:grid-cols-3" : "md:grid-cols-2")}>
               {rowPosts.map((p) => (
                 <li key={p.slug} className="w-[82%] shrink-0 snap-start md:w-auto">
-                  <BlogCard post={p} />
+                  <BlogCard post={p} tone="white" />
                 </li>
               ))}
               {more && (

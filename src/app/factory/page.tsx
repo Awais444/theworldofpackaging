@@ -29,7 +29,6 @@ export default function FactoryPage() {
     <>
       <PageHero
         crumbs={[{ label: "About", href: "/about" }, { label: "Factory" }]}
-        eyebrow="Our factory"
         title="Our rigid box factory, where your boxes are made"
         highlight="made"
         intro={<p>Rigid boxes are cut, printed, wrapped and checked in our own factory. No outsourcing, no hand-offs between suppliers.</p>}
@@ -43,9 +42,9 @@ export default function FactoryPage() {
         }
       />
 
-      <Section bg="silver">
+      <Section bg="silver-50">
         <FadeIn>
-          <SectionHeader eyebrow="Capabilities" title="Machines on our floor" highlight="floor" lead="Machine types we run. Make and model details to follow." />
+          <SectionHeader title="Machines on our floor" highlight="floor" lead="Machine types we run. Make and model details to follow." />
         </FadeIn>
         {/* TODO: real machine list in content/company.ts */}
         <ul className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
@@ -65,7 +64,7 @@ export default function FactoryPage() {
 
       <Section>
         <FadeIn>
-          <SectionHeader eyebrow="Production" title="Seven steps to a finished box" highlight="finished" />
+          <SectionHeader title="Seven steps to a finished box" highlight="finished" />
         </FadeIn>
         <div className="mt-12">
           <StepList steps={productionSteps} />
@@ -75,7 +74,7 @@ export default function FactoryPage() {
       <Section bg="blue-50">
         <div className="grid gap-12 lg:grid-cols-12">
           <div className="lg:col-span-5">
-            <SectionHeader eyebrow="Quality control" title="Checked at every stage" highlight="every" />
+            <SectionHeader title="Checked at every stage" highlight="every" />
             <div className="mt-8 rounded-2xl bg-white p-6">
               <p className="font-heading text-lg font-bold">Capacity</p>
               {/* TODO: real capacity figures */}
@@ -94,7 +93,7 @@ export default function FactoryPage() {
       </Section>
 
       <Section>
-        <SectionHeader eyebrow="Sustainability" title="Materials and footprint" highlight="footprint" />
+        <SectionHeader title="Materials and footprint" highlight="footprint" />
         {/* TODO: verify sustainability claims before launch (content/company.ts). */}
         <ul className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {sustainability.map((s) => (
@@ -106,8 +105,8 @@ export default function FactoryPage() {
         </ul>
       </Section>
 
-      {gallery.length > 0 && <Section bg="silver">
-        <SectionHeader eyebrow="Gallery" title="On the factory floor" highlight="floor" />
+      {gallery.length > 0 && <Section bg="silver-50">
+        <SectionHeader title="On the factory floor" highlight="floor" />
         <div className="mt-12 grid gap-4 sm:grid-cols-2 md:gap-6 lg:grid-cols-3">
           {gallery.map((slot) => (
             <Media key={slot} slot={slot} panel="white" sizes="(min-width: 1024px) 33vw, 50vw" />
@@ -119,14 +118,11 @@ export default function FactoryPage() {
         <GuideCards guides={guidesForPage("factory")} title="Guides to rigid boxes" />
       </Section>
 
-      <Section className="!pt-0">
-        <CTABand
+      <CTABand
           title="See it in your hands"
-          highlight="hands"
           text="Approve a digital proof and 3D mockup, then we share production photos on WhatsApp before dispatch."
           primary={{ href: quoteHref, label: "Get a Quote" }}
         />
-      </Section>
     </>
   );
 }

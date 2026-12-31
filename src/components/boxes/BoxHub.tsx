@@ -52,7 +52,6 @@ export function BoxHub(p: BoxHubProps) {
     <>
       <PageHero
         crumbs={[{ label: p.crumb }]}
-        eyebrow={p.eyebrow}
         title={p.title}
         highlight={p.highlight}
         intro={p.intro}
@@ -69,7 +68,7 @@ export function BoxHub(p: BoxHubProps) {
         }
       />
 
-      <Section bg="silver" className="!py-12 md:!py-16">
+      <Section className="!py-12 md:!py-16">
         <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {p.benefits.map((b) => (
             <li key={b.title} className="flex gap-3">
@@ -85,7 +84,7 @@ export function BoxHub(p: BoxHubProps) {
 
       <Section>
         <FadeIn>
-          <SectionHeader eyebrow="Styles" title={p.gridTitle} highlight={p.gridHighlight} />
+          <SectionHeader title={p.gridTitle} highlight={p.gridHighlight} />
         </FadeIn>
         <div className="mt-10">
           <Tabs label="Filter box styles" items={p.tabs.map((t) => ({ id: t.id, label: t.label, content: grid(t.cards) }))} />
@@ -100,10 +99,10 @@ export function BoxHub(p: BoxHubProps) {
         </Section>
       )}
 
-      <Section bg={p.guides ? "silver" : "white"} className={p.guides ? "mb-16 md:mb-24" : undefined}>
+      <Section bg={p.guides ? "silver-50" : "white"}>
         <div className="grid gap-12 lg:grid-cols-12">
           <div className="lg:col-span-4">
-            <SectionHeader eyebrow="FAQ" title="Common questions" highlight="questions" />
+            <SectionHeader title="Common questions" highlight="questions" />
           </div>
           <div className="lg:col-span-8">
             <Accordion items={p.faqs} />
@@ -112,14 +111,11 @@ export function BoxHub(p: BoxHubProps) {
         <JsonLd data={faqPage(p.faqs)} />
       </Section>
 
-      <Section className="!pt-0">
-        <CTABand
+      <CTABand
           title={p.cta.title}
-          highlight={p.cta.highlight}
           text={p.cta.text}
           primary={{ href: quoteHref, label: "Get a Quote" }}
         />
-      </Section>
     </>
   );
 }
@@ -129,7 +125,7 @@ export function MaterialsTeaser({ items }: { items: Array<{ title: string; text:
   return (
     <Section bg="blue-50">
       <FadeIn>
-        <SectionHeader eyebrow="Make it yours" title="Materials, finishes and inserts" highlight="finishes" />
+        <SectionHeader title="Materials, finishes and inserts" highlight="finishes" />
       </FadeIn>
       <div className="mt-12 grid gap-6 md:grid-cols-3">
         {items.map((i) => (

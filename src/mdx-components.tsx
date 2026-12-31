@@ -3,12 +3,12 @@ import Link from "next/link";
 import { StockPhoto } from "@/components/blog/StockPhoto";
 import type { ComponentPropsWithoutRef, ReactNode } from "react";
 
-/** Note box for guides: <Note title="Rule of thumb">…</Note> */
+/** Key point in a guide, set as large type between two rules: <Note title="Rule of thumb">…</Note> */
 function Note({ title, children }: { title?: string; children: ReactNode }) {
   return (
-    <aside className="my-8 rounded-2xl border-l-4 border-orange-500 bg-orange-50 px-6 py-5">
-      {title && <p className="text-eyebrow mb-2 text-orange-text">{title}</p>}
-      <div className="[&>p]:my-0">{children}</div>
+    <aside className="my-12 grid gap-3 border-y border-ink-900 py-7 md:grid-cols-[9rem_1fr] md:gap-8 md:py-9">
+      {title && <p className="font-heading text-lg font-bold leading-snug text-blue-600">{title}</p>}
+      <div className="font-heading text-[22px] font-medium leading-[1.35] tracking-[-0.01em] text-ink-900 md:col-start-2 md:text-[26px] [&>p+p]:mt-3 [&>p]:my-0 [&>p]:text-[1em] [&>p]:leading-[inherit]">{children}</div>
     </aside>
   );
 }
@@ -22,7 +22,7 @@ const components: MDXComponents = {
   ul: (p) => <ul className="my-5 list-disc space-y-2 pl-6 text-lg marker:text-orange-500" {...p} />,
   ol: (p) => <ol className="my-5 list-decimal space-y-2 pl-6 text-lg marker:font-bold marker:text-blue-600" {...p} />,
   strong: (p) => <strong className="font-bold" {...p} />,
-  blockquote: (p) => <blockquote className="my-8 border-l-4 border-blue-600 pl-5 text-xl text-ink-500" {...p} />,
+  blockquote: (p) => <blockquote className="my-12 font-heading text-[26px] font-medium leading-[1.35] text-blue-600" {...p} />,
   code: (p) => <code className="rounded bg-silver-100 px-1.5 py-0.5 font-mono text-[0.9em]" {...p} />,
   table: (p) => (
     <div className="my-8 overflow-x-auto rounded-2xl border border-silver-300">

@@ -36,7 +36,6 @@ export function ServiceDetail({ s }: { s: ServicePage }) {
       <JsonLd data={[serviceSchema({ name: s.name, description: s.summary, path: href, category: s.hub === "branding" ? "Branding" : "Packaging design" }), faqPage(s.faqs)]} />
       <PageHero
         crumbs={[{ label: "Services", href: "/services" }, { label: s.name }]}
-        eyebrow="Design service"
         title={/design$/i.test(s.name) ? s.name : `${s.name} design`}
         intro={fitAnswer([s.intro, s.summary, `We design it alongside packaging and make the boxes in our own factory, so the brand works on pack from the start.`])}
         slotId={`service-${s.slug}-hero`}
@@ -52,10 +51,10 @@ export function ServiceDetail({ s }: { s: ServicePage }) {
         }
       />
 
-      <Section bg="silver">
+      <Section bg="silver-50">
         <div className="grid gap-12 lg:grid-cols-12">
           <div className="lg:col-span-4">
-            <SectionHeader eyebrow="Deliverables" title="What you get" highlight="get" lead={s.summary} />
+            <SectionHeader title="What you get" highlight="get" lead={s.summary} />
           </div>
           <ul className="grid gap-4 sm:grid-cols-2 lg:col-span-8">
             {s.deliverables.map((d) => (
@@ -73,7 +72,7 @@ export function ServiceDetail({ s }: { s: ServicePage }) {
 
       <Section>
         <FadeIn>
-          <SectionHeader eyebrow="Process" title={`Our process for ${s.name.toLowerCase()}`} highlight="process" />
+          <SectionHeader title={`Our process for ${s.name.toLowerCase()}`} highlight="process" />
         </FadeIn>
         <div className="mt-12">
           <StepList steps={s.process} />
@@ -83,7 +82,6 @@ export function ServiceDetail({ s }: { s: ServicePage }) {
       {related.length > 0 && (
       <Section bg="blue-50">
         <SectionHeader
-          eyebrow="Related work"
           title="Projects like this"
           highlight="this"
           action={
@@ -101,7 +99,7 @@ export function ServiceDetail({ s }: { s: ServicePage }) {
       )}
 
       <Section>
-        <SectionHeader eyebrow="Production" title="Pair it with production" highlight="production" lead={`We make the boxes too, with ${site.facts.yearsExperience}+ years in packaging. Designs go straight to our factory, with no hand-off to another printer.`} />
+        <SectionHeader title="Pair it with production" highlight="production" lead={`We make the boxes too, with ${site.facts.yearsExperience}+ years in packaging. Designs go straight to our factory, with no hand-off to another printer.`} />
         <div className="mt-12 grid grid-cols-2 gap-x-4 gap-y-8 md:gap-6 lg:grid-cols-4">
           {pair.map((c) => (
             <ProductCard key={c.href} {...c} />
@@ -109,7 +107,7 @@ export function ServiceDetail({ s }: { s: ServicePage }) {
         </div>
       </Section>
 
-      <Section bg="silver">
+      <Section bg="silver-50">
         <div className="grid gap-12 lg:grid-cols-12">
           <div className="lg:col-span-4">
             <div className="rounded-3xl bg-white p-8 shadow-sm">
@@ -127,7 +125,7 @@ export function ServiceDetail({ s }: { s: ServicePage }) {
             </div>
           </div>
           <div className="lg:col-span-8">
-            <SectionHeader eyebrow="FAQ" title="Common questions" highlight="questions" />
+            <SectionHeader title="Common questions" highlight="questions" />
             <div className="mt-8">
               <Accordion items={s.faqs} />
             </div>
@@ -135,15 +133,12 @@ export function ServiceDetail({ s }: { s: ServicePage }) {
         </div>
       </Section>
 
-      <Section>
-        <CTABand
+      <CTABand
           title={`Start your ${s.name.toLowerCase()} project`}
           whatsapp={s.name}
-          highlight="project"
           text="Tell us about your brand. We reply with a proposal and a fixed quote."
           primary={{ href: `/start-a-project?service=${s.path}`, label: "Start a Project" }}
         />
-      </Section>
     </>
   );
 }

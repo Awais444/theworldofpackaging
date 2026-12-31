@@ -16,7 +16,7 @@ export function PharmaExperience() {
     <Section bg="blue-50">
       <div className="grid gap-10 lg:grid-cols-12">
         <div className="lg:col-span-6">
-          <SectionHeader eyebrow="Experience" title="Pharma packaging experience" highlight="experience" />
+          <SectionHeader title="Pharma packaging experience" highlight="experience" />
           <p className="text-lead mt-5 text-ink-500">
             We have printed packaging for pharmaceutical clients such as {names}.
           </p>

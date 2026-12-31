@@ -9,13 +9,15 @@ import { getPost, posts } from "@/content/blog/posts";
 import { designHref, getDesignService, type DesignService } from "@/content/designServices";
 import { relatedGuides } from "@/content/linking";
 import { quoteHref } from "@/content/navigation";
-import { Breadcrumbs } from "@/components/layout/Breadcrumbs";
-import { BlogCover } from "@/components/blog/BlogCard";
+import { SplitHero } from "@/components/sections/SplitHero";
+import { BlogCard, BlogCover, CategoryLabel } from "@/components/blog/BlogCard";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { Button } from "@/components/ui/Button";
 import { CTABand } from "@/components/ui/CTABand";
 import { Section } from "@/components/ui/Layout";
-import { Tag } from "@/components/ui/Tag";
+import { Accordion } from "@/components/ui/Accordion";
+import { ArrowUpRight } from "lucide-react";
+import { cn } from "@/lib/utils";
 import { article, faqPage } from "@/lib/schema";
 import { boxRefCard, type BoxCard } from "@/lib/boxView";
 
@@ -52,37 +54,30 @@ export default async function PostPage({ params }: Props) {
     <article>
       <JsonLd data={article({ title: post.title, description: post.description, path: `/blog/${post.slug}`, date: post.date, modified: post.reviewed, image: `/blog/${post.slug}/opengraph-image` })} />
       {post.faqs && post.faqs.length > 0 && <JsonLd data={faqPage(post.faqs)} />}
-      <header className="hero-screen relative overflow-hidden bg-white pb-12 pt-6">
-        <span aria-hidden="true" className="absolute -right-48 -top-48 h-[30rem] w-[30rem] rounded-full bg-blue-50" />
-        <div className="container-x relative flex grow flex-col">
-          <Breadcrumbs items={[{ label: "Blog", href: "/blog" }, { label: post.title }]} />
-          <div className="mt-8 grid grow items-center gap-10 lg:mt-4 lg:grid-cols-12 lg:gap-16">
-            <div className="lg:col-span-6">
-              <div className="flex flex-wrap gap-2">
-                {post.tags.map((t) => (
-                  <Tag key={t}>{t}</Tag>
-                ))}
-              </div>
-              <h1 className="hero-title text-h1 mt-4">{post.title}</h1>
-              <p className="text-lead mt-5 text-ink-500">{post.description}</p>
-              <LastUpdated date={new Date(post.reviewed ?? post.date)} note={`${post.readingMinutes} min read`} className="mt-6 font-semibold text-ink-900" />
-              <p className="mt-1 text-sm text-ink-500">
-                Written by the packaging team at {site.name}{post.reviewed ? `; regulatory sections reviewed on ${dateFmt.format(new Date(post.reviewed))}` : ""}.
-              </p>
-            </div>
-            <BlogCover post={post} priority sizes="(min-width: 1024px) 45vw, 90vw" className="aspect-[4/3] rounded-3xl lg:col-span-6" />
-          </div>
+      <SplitHero
+        crumbs={[{ label: "Blog", href: "/blog" }, { label: post.title }]}
+        title={post.title}
+        media={<BlogCover post={post} priority sizes="(min-width: 1024px) 50vw, 100vw" className="!absolute inset-0 !aspect-auto rounded-none" />}
+      >
+        <p className="text-lead text-ink-500">{post.description}</p>
+        <div className="mt-6 border-t border-silver-300 pt-5">
+          <CategoryLabel post={post} />
+          <LastUpdated date={new Date(post.reviewed ?? post.date)} note={`${post.readingMinutes} min read`} className="mt-3 font-semibold text-ink-900" />
+          <p className="mt-1 text-sm text-ink-500">
+            Written by the packaging team at {site.name}{post.reviewed ? `; regulatory sections reviewed on ${dateFmt.format(new Date(post.reviewed))}` : ""}.
+          </p>
         </div>
-      </header>
-      <div className="container-x py-12 md:py-16">
-        <div className="mx-auto max-w-3xl">
+      </SplitHero>
+      <div className="container-x py-16 lg:py-28">
+        <div className="grid gap-14 lg:grid-cols-12 lg:gap-16">
+          <div className="min-w-0 max-w-3xl lg:col-span-8">
           <Body />
           <GuideTerms slug={post.slug} />
 
           {post.kind === "compliance" && (
-            <aside className="mt-12 rounded-2xl border border-silver-300 bg-silver-50 p-6">
-              <p className="text-eyebrow text-blue-600">Disclaimer</p>
-              <p className="mt-2 text-ink-900">
+            <aside className="mt-12 border-t border-silver-300 pt-5 text-[15px]">
+              <p className="font-bold">Please note</p>
+              <p className="mt-1 text-ink-500">
                 This guide is general information, not legal or regulatory advice. Rules change and depend on your product and market. We lay out the text you supply; final regulatory review is yours, with your adviser.
               </p>
             </aside>
@@ -103,73 +98,53 @@ export default async function PostPage({ params }: Props) {
             </section>
           )}
 
-          {services.length > 0 && (
-            <section className="mt-10 rounded-2xl bg-blue-50 p-6">
-              <h2 className="text-h4">Need this on your packaging?</h2>
-              <ul className="mt-4 space-y-2">
-                {services.map((s) => (
-                  <li key={s.slug}>
-                    <Link href={designHref(s.slug)} className="font-semibold text-blue-600 hover:underline">
-                      {s.name} →
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-              {boxes.length > 0 && (
-                <p className="mt-4 text-sm text-ink-500">
-                  Popular box styles:{" "}
-                  {boxes.map((b, i) => (
-                    <span key={b.href}>
-                      {i > 0 && ", "}
-                      <Link href={b.href} className="font-semibold text-blue-600 hover:underline">
-                        {b.name}
-                      </Link>
-                    </span>
-                  ))}
-                </p>
-              )}
-              <Button href={quoteHref} size="sm" arrow className="mt-5">
-                Get a Free Quote
-              </Button>
-            </section>
-          )}
-
           {post.faqs && post.faqs.length > 0 && (
             <section className="mt-12">
-              <h2 className="text-h3">Questions</h2>
-              <dl className="mt-6 divide-y divide-silver-300 border-y border-silver-300">
-                {post.faqs.map((f) => (
-                  <div key={f.q} className="py-5">
-                    <dt className="text-[17px] font-semibold text-ink-900">{f.q}</dt>
-                    <dd className="mt-2 text-ink-500">{f.a}</dd>
-                  </div>
-                ))}
-              </dl>
+              <h2 className="section-title">Questions</h2>
+              <div className="mt-6">
+                <Accordion items={post.faqs} />
+              </div>
             </section>
           )}
+          </div>
+          <aside className="lg:order-first lg:col-span-4">
+            <div className="lg:sticky lg:top-[120px]">
+              {services.length > 0 && (
+                <>
+                  <h2 className="font-heading text-[26px] font-bold leading-tight tracking-[-0.02em]">Need this on your packaging?</h2>
+                  <ul className="mt-5">
+                    {[...services.map((x) => ({ href: designHref(x.slug), name: x.name })), ...boxes].map((l) => (
+                      <li key={l.href} className="border-t border-silver-300">
+                        <Link href={l.href} className="group flex min-h-12 items-center justify-between gap-3 py-2.5 font-semibold hover:text-blue-600">
+                          {l.name} <ArrowUpRight aria-hidden="true" className="h-4 w-4 shrink-0 text-blue-600" />
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                </>
+              )}
+              <Button href={quoteHref} variant="accent" arrow className="mt-6">
+                Get a Free Quote
+              </Button>
+            </div>
+          </aside>
         </div>
       </div>
-      <Section bg="silver">
-        <h2 className="text-h3">Related guides</h2>
-        <ul className="mt-6 grid gap-4 md:grid-cols-2">
+      <Section bg="silver-50">
+        <h2 className="section-title">Read next</h2>
+        <ul className={cn("mt-10 grid gap-4 sm:grid-cols-2", others.length === 3 && "lg:grid-cols-3", others.length > 3 && "lg:grid-cols-4")}>
           {others.map((p) => (
             <li key={p.slug}>
-              <Link href={`/blog/${p.slug}`} className="block h-full rounded-2xl bg-white p-6 transition hover:-translate-y-1 hover:shadow-md">
-                <p className="font-heading text-lg font-bold">{p.title}</p>
-                <p className="mt-2 text-sm text-ink-500">{p.description}</p>
-              </Link>
+              <BlogCard post={p} tone="white" />
             </li>
           ))}
         </ul>
       </Section>
-      <Section>
-        <CTABand
+      <CTABand
           title="Want us to handle it?"
-          highlight="handle"
           text="Brief us and we take care of structure, artwork and production."
           primary={{ href: quoteHref, label: "Get a Quote" }}
         />
-      </Section>
     </article>
   );
 }

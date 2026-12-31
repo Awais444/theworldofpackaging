@@ -16,12 +16,12 @@ export function GuideTerms({ slug, max = 10 }: { slug: string; max?: number }) {
   const found = glossary.filter((t) => [t.term, ...(t.aliases ?? [])].some((w) => new RegExp(`\\b${esc(w)}\\b`, "i").test(text))).slice(0, max);
   if (found.length < 2) return null;
   return (
-    <aside aria-labelledby="guide-terms" className="mt-12 rounded-2xl border border-silver-300 p-6">
+    <aside aria-labelledby="guide-terms" className="mt-12 border-t border-silver-300 pt-5">
       <h2 id="guide-terms" className="font-heading text-lg font-bold">Terms in this guide</h2>
-      <ul className="mt-3 flex flex-wrap gap-2">
+      <ul className="mt-3 flex flex-wrap gap-x-5 gap-y-1">
         {found.map((t) => (
           <li key={t.id}>
-            <Link href={`/glossary#${t.id}`} className="inline-flex h-8 items-center rounded-full bg-blue-50 px-3 text-sm font-semibold text-blue-600 hover:bg-blue-100">
+            <Link href={`/glossary#${t.id}`} className="inline-flex min-h-8 items-center font-semibold text-blue-600 underline decoration-blue-100 underline-offset-4 hover:decoration-blue-600">
               {t.term}
             </Link>
           </li>

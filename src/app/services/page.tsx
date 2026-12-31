@@ -53,7 +53,6 @@ export default function ServicesHubPage() {
       <JsonLd data={faqPage(faqs)} />
       <PageHero
         crumbs={[{ label: "Services" }]}
-        eyebrow="Design services"
         title="Branding and packaging design that gets made"
         highlight="made"
         intro="We offer brand identity, logo design, packaging design, label design, structural and dieline design, and 3D mockups. Because our studio runs its own factory and press, every design is drawn for the board, inks and finishes it will be made with, so what you approve on screen is what comes off the line. You can hire us for design only, or for design and production together."
@@ -70,7 +69,7 @@ export default function ServicesHubPage() {
         }
       />
 
-      <Section bg="silver" className="!py-12 md:!py-16">
+      <Section className="!py-12 md:!py-16">
         <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {benefits.map((b) => (
             <li key={b.title} className="flex gap-3">
@@ -86,7 +85,7 @@ export default function ServicesHubPage() {
 
       <Section>
         <FadeIn>
-          <SectionHeader eyebrow="Services" title="What we can do for you" highlight="you" />
+          <SectionHeader title="What we can do for you" highlight="you" />
         </FadeIn>
         <div className="mt-10">
           <Tabs
@@ -101,7 +100,7 @@ export default function ServicesHubPage() {
       </Section>
 
       <Section bg="blue-50">
-        <SectionHeader eyebrow="How we work" title="From brief to boxes" highlight="boxes" />
+        <SectionHeader title="From brief to boxes" highlight="boxes" />
         <div className="mt-12">
           <StepList
             steps={[
@@ -117,7 +116,7 @@ export default function ServicesHubPage() {
       <Section>
         <div className="grid gap-12 lg:grid-cols-12">
           <div className="lg:col-span-4">
-            <SectionHeader eyebrow="FAQ" title="Common questions" highlight="questions" />
+            <SectionHeader title="Common questions" highlight="questions" />
           </div>
           <div className="lg:col-span-8">
             <Accordion items={faqs} />
@@ -125,14 +124,11 @@ export default function ServicesHubPage() {
         </div>
       </Section>
 
-      <Section className="!pt-0">
-        <CTABand
+      <CTABand
           title="Tell us about your brand"
-          highlight="brand"
           text="We reply with a proposal and a fixed quote."
           primary={{ href: "/start-a-project", label: "Start a Project" }}
         />
-      </Section>
     </>
   );
 }

@@ -38,8 +38,7 @@ export default function HowItWorksPage() {
           <Breadcrumbs items={[{ label: "How It Works" }]} />
           <div className="mt-10 grid items-end gap-8 lg:grid-cols-12">
             <div className="lg:col-span-7">
-              <p className="text-eyebrow text-blue-600">How it works</p>
-              <h1 className="text-display mt-3">From brief to boxes</h1>
+              <h1 className="page-title page-title-wide">From brief to boxes</h1>
             </div>
             <div className="lg:col-span-5">
               <p className="text-lead text-ink-500">Six steps, one <Link href="/team" className="font-semibold text-blue-600 hover:underline">team</Link>. Here is what happens at each stage and what you get from it, from the first message to boxes at your door.</p>
@@ -63,7 +62,7 @@ export default function HowItWorksPage() {
       <Section bg="silver-50">
         <div className="grid gap-12 lg:grid-cols-12">
           <div className="lg:col-span-5">
-            <SectionHeader eyebrow="Checklist" title="What we need from you" highlight="need" lead="Have these ready and we can quote and start faster." />
+            <SectionHeader title="What we need from you" highlight="need" lead="Have these ready and we can quote and start faster." />
           </div>
           <ul className="grid gap-3 sm:grid-cols-2 lg:col-span-7">
             {whatWeNeed.map((w) => (
@@ -75,26 +74,21 @@ export default function HowItWorksPage() {
           </ul>
         </div>
       </Section>
-
       <Section>
-        <CTABand
-          title="Start at step one"
-          highlight="one"
-          text={`Send your brief. We reply ${site.facts.quoteReply}.`}
-          primary={{ href: quoteHref, label: "Get a Quote" }}
-        />
-      </Section>
-      <Section bg="silver">
         <div className="grid gap-12 lg:grid-cols-12">
           <div className="lg:col-span-4">
-            <SectionHeader eyebrow="FAQ" title="Process questions" highlight="questions" />
+            <SectionHeader title="Process questions" highlight="questions" />
           </div>
           <div className="lg:col-span-8">
             <Accordion items={faqs} />
           </div>
         </div>
       </Section>
-
+      <CTABand
+        title="Start at step one"
+        text={`Send your brief. We reply ${site.facts.quoteReply}.`}
+        primary={{ href: quoteHref, label: "Get a Quote" }}
+      />
     </>
   );
 }

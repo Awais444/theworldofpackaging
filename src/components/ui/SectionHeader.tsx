@@ -3,14 +3,13 @@ import { cn } from "@/lib/utils";
 import { withHighlight } from "./withHighlight";
 
 type SectionHeaderProps = {
-  eyebrow?: string;
   title: string;
   /** One word from `title` shown in orange with the swoosh underline. */
   highlight?: string;
   lead?: ReactNode;
   /** Optional link on the right (wide screens). */
   action?: ReactNode;
-  /** Light text and orange eyebrow for Klein / ink / blue sections. */
+  /** Light text for Klein / ink / blue sections. */
   dark?: boolean;
   align?: "left" | "center";
   as?: "h1" | "h2";
@@ -19,12 +18,10 @@ type SectionHeaderProps = {
   /** Older prop names still used by pages awaiting their phase. */
   intro?: ReactNode;
   aside?: ReactNode;
-  spec?: string[];
 };
 
-/** Eyebrow, heading with one highlighted word, lead and optional right-side link (CLAUDE.md §4.4). */
+/** Heading with one highlighted word, lead and optional right-side link (CLAUDE.md §4.4). */
 export function SectionHeader({
-  eyebrow,
   title,
   highlight,
   lead,
@@ -40,13 +37,12 @@ export function SectionHeader({
   const body = lead ?? intro;
   const side = action ?? aside;
   return (
-    <header className={cn("flex flex-wrap items-end justify-between gap-6", align === "center" && "flex-col items-center text-center", dark && "on-dark", className)}>
-      <div className={cn("max-w-3xl", align === "center" && "mx-auto")}>
-        {eyebrow && <p className={cn("text-eyebrow mb-4", dark ? "text-white/80" : "text-blue-600")}>{eyebrow}</p>}
-        <Tag id={id} className={Tag === "h1" ? "text-h1" : "text-h2"}>
+    <header className={cn("section-head flex flex-wrap items-end justify-between gap-6", align === "center" && "flex-col items-center text-center", dark && "on-dark", className)}>
+      <div className={cn("max-w-4xl", align === "center" && "mx-auto")}>
+        <Tag id={id} className={Tag === "h1" ? "page-title" : "section-title"}>
           {withHighlight(title, highlight)}
         </Tag>
-        {body && <div className={cn("text-lead mt-4", dark && "!text-white/80")}>{body}</div>}
+        {body && <div className={cn("text-lead mt-4 max-w-2xl", dark && "!text-white/80")}>{body}</div>}
       </div>
       {side}
     </header>

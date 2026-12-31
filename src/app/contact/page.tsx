@@ -37,7 +37,6 @@ export default function ContactPage() {
       <PageHero
         crumbs={[{ label: "Contact" }]}
         whatsapp="packaging design"
-        eyebrow="Contact"
         title="Contact our packaging studio"
         highlight="studio"
         intro={<p>Send a message or email us. We reply {site.facts.quoteReply}.</p>}

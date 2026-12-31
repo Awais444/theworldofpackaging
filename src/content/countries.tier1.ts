@@ -275,7 +275,7 @@ export const tier1Countries: Country[] = [
     recommendedBoxes: ["rigid:shoulder-neck", "rigid:magnetic-closure", "rigid:book-style", "rigid:drawer", "rigid:tube", "rigid:lid-and-base"],
     recommendedServices: ["perfume-fragrance-packaging-design", "luxury-packaging-design", "gift-box-pr-kit-design", "chocolate-packaging-design"],
     cities: [
-      { slug: "dubai", name: "Dubai", note: "Fragrance, luxury retail and gifting brands; sea freight usually arrives via Jebel Ali." },
+      { slug: "dubai", name: "Dubai", note: "Fragrance, luxury retail and gifting brands. Freight routes changed in 2026, so timing is confirmed in your quote." },
       { slug: "abu-dhabi", name: "Abu Dhabi", note: "Corporate gifting, hospitality and government-related gift programmes." },
       { slug: "sharjah", name: "Sharjah", note: "Manufacturing and trading businesses, close to Dubai's logistics network." },
     ],

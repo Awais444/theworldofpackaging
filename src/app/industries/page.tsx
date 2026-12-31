@@ -53,7 +53,6 @@ export default function IndustriesPage() {
       <JsonLd data={faqPage(faqs)} />
       <PageHero
         crumbs={[{ label: "Industries" }]}
-        eyebrow="Industries"
         title="Custom packaging for your industry"
         highlight="industry"
         intro="Every product category needs different packaging. Cosmetics and perfume need shelf appeal and ingredient lists; food needs safe materials and nutrition labels; jewellery and watches need rigid boxes with fitted inserts; e-commerce brands need mailers that survive the post. The box protects the product, carries the information the rules require and shapes the unboxing. Pick your industry for recommended boxes, finishes and design services."
@@ -70,7 +69,7 @@ export default function IndustriesPage() {
         }
       />
 
-      <Section bg="silver" className="!py-12 md:!py-16">
+      <Section className="!py-12 md:!py-16">
         <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {[
             { title: "12 categories", text: "From cosmetics to electronics." },
@@ -91,7 +90,7 @@ export default function IndustriesPage() {
 
       <Section>
         <FadeIn>
-          <SectionHeader eyebrow="Categories" title="Find your category" highlight="category" />
+          <SectionHeader title="Find your category" highlight="category" />
         </FadeIn>
         <div className="mt-10">
           <Tabs
@@ -105,7 +104,7 @@ export default function IndustriesPage() {
       </Section>
 
       <Section bg="blue-50">
-        <SectionHeader eyebrow="How it works" title="From brief to boxes" highlight="boxes" />
+        <SectionHeader title="From brief to boxes" highlight="boxes" />
         <div className="mt-12">
           <StepList steps={orderSteps} />
         </div>
@@ -114,7 +113,7 @@ export default function IndustriesPage() {
       <Section>
         <div className="grid gap-12 lg:grid-cols-12">
           <div className="lg:col-span-4">
-            <SectionHeader eyebrow="FAQ" title="Common questions" highlight="questions" />
+            <SectionHeader title="Common questions" highlight="questions" />
           </div>
           <div className="lg:col-span-8">
             <Accordion items={faqs} />
@@ -122,14 +121,11 @@ export default function IndustriesPage() {
         </div>
       </Section>
 
-      <Section className="!pt-0">
-        <CTABand
+      <CTABand
           title="Not on the list?"
-          highlight="list"
           text="We package plenty of other products. Tell us what yours is."
           primary={{ href: quoteHref, label: "Get a Quote" }}
         />
-      </Section>
     </>
   );
 }

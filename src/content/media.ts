@@ -322,7 +322,7 @@ const photos: Record<string, Photo> = {
   // Homepage (each photo used once on the page).
   "home-design-cosmetic-packaging-design": STOCK.greenCartonsStack,
   "home-design-skincare-packaging-design": STOCK.tealCartons,
-  "home-design-makeup-packaging-design": STOCK.lipstickCartons,
+  "home-design-makeup-packaging-design": STOCK.pinkCartons,
   "home-design-food-packaging-design": STOCK.gummyPouches,
   "home-design-coffee-tea-packaging-design": STOCK.espressoBag,
   "home-design-chocolate-packaging-design": STOCK.chocolateBird,

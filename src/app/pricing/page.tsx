@@ -188,7 +188,6 @@ export default function PricingPage() {
       <JsonLd data={faqPage(faqs)} />
       <PageHero
         crumbs={[{ label: "Pricing" }]}
-        eyebrow="Pricing"
         title="Packaging design cost and box pricing"
         highlight="cost"
         intro={<p>Packaging design cost depends on the scope: design is priced per project, and the design fee is credited when we manufacture your order. Box prices depend on size, materials and quantity, so we quote each job {site.facts.quoteReply}.</p>}
@@ -211,10 +210,10 @@ export default function PricingPage() {
           ]}
         />
       </Section>
-      <Section bg="silver">
+      <Section bg="silver-50">
         <div className="grid gap-12 lg:grid-cols-12">
           <div className="lg:col-span-4">
-            <SectionHeader eyebrow="FAQ" title="Pricing questions" highlight="questions" />
+            <SectionHeader title="Pricing questions" highlight="questions" />
           </div>
           <div className="lg:col-span-8">
             <Accordion items={faqs} />
@@ -224,15 +223,12 @@ export default function PricingPage() {
       <Section>
         <GuideCards guides={guidesForPage("pricing")} title="Guides on cost and quantity" />
       </Section>
-      <Section className="!pt-0">
-        <CTABand
+      <CTABand
           title="Get a real number"
-          highlight="real"
           text="Send your product, size and quantity. We reply with a fixed quote."
           whatsapp="pricing for packaging design and boxes"
           primary={{ href: quoteHref, label: "Get a Free Quote" }}
         />
-      </Section>
     </>
   );
 }

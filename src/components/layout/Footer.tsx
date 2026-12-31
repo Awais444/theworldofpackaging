@@ -52,7 +52,7 @@ export function Footer() {
     <footer className="mt-auto bg-blue-900 text-white">
       <div className="container-x">
         {/* CTA strip */}
-        <div className="flex min-w-0 flex-col gap-6 border-b border-white/15 py-10 md:flex-row md:items-center md:justify-between">
+        <div className="footer-cta flex min-w-0 flex-col gap-6 border-b border-white/15 py-10 md:flex-row md:items-center md:justify-between">
           <div className="min-w-0">
             <h2 className="font-heading text-[24px] font-bold tracking-[-0.02em] md:text-[28px]">Ready to start your packaging?</h2>
             <p className="mt-2 text-white/[.72]">Free design check and a digital proof before print.</p>
@@ -162,7 +162,7 @@ export function Footer() {
               </Link>
             ))}
             <Link href="/countries" className={`${chip} font-semibold`}>
-              All 190+ countries <ArrowRight aria-hidden="true" className="h-3.5 w-3.5" />
+              All countries <ArrowRight aria-hidden="true" className="h-3.5 w-3.5" />
             </Link>
           </div>
           <p className="pt-2 text-[13px] text-white/60">{site.facts.yearsExperience}+ years in packaging · MOQ {site.facts.rigidMoq} · Own factory · Free design support · Ships to 190+ countries</p>

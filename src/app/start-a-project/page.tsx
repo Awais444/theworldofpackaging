@@ -4,7 +4,7 @@ import { metaDescription, ogFor } from "@/lib/seo";
 import { site } from "@/config/site";
 import { Breadcrumbs } from "@/components/layout/Breadcrumbs";
 import { QuoteBuilder } from "@/components/forms/QuoteBuilder";
-import { countries } from "@/content/countries";
+import { quoteCountries } from "@/content/countries";
 import { quoteBoxes } from "@/lib/quoteBoxes";
 import { withHighlight } from "@/components/ui/withHighlight";
 
@@ -21,7 +21,7 @@ export default function StartProjectPage() {
       <div className="container-x">
         <Breadcrumbs items={[{ label: "Start a Project" }]} />
         <div className="mb-10 mt-8 max-w-3xl">
-          <h1 className="text-h1">{withHighlight("Start your packaging project", "packaging")}</h1>
+          <h1 className="page-title">{withHighlight("Start your packaging project", "packaging")}</h1>
           <p className="text-lead mt-4 text-ink-500">Tell us about your product in under a minute. We reply {site.facts.quoteReply}.</p>
           <p className="mt-3 text-sm text-ink-500">
             Need a price for boxes you already know?{" "}
@@ -31,7 +31,7 @@ export default function StartProjectPage() {
             .
           </p>
         </div>
-        <QuoteBuilder kind="project" countries={countries.map(({ slug, name }) => ({ slug, name }))} boxes={quoteBoxes} />
+        <QuoteBuilder kind="project" countries={quoteCountries} boxes={quoteBoxes} />
       </div>
     </section>
   );

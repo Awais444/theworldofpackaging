@@ -1,4 +1,4 @@
-import type { ProofItem } from "@/components/home/ProofBar";
+export type ProofItem = { label: string } & ({ number: number; unit?: string } | { text: string });
 
 /**
  * Single place for name, contact details and confirmed business facts (CLAUDE.md §3).
@@ -64,13 +64,10 @@ export const site = {
     yearsExperience: 15,
   },
   /**
-   * Real clients. Names show as text until logoApproved is true (written permission) and a logo file is set.
+   * Real clients, listed only with the owner's go-ahead. Names show as text until logoApproved is true (written permission) and a logo file is set.
    * TODO: add more clients.
    */
-  clients: [
-    { name: "Hansol Pharmaceutical", industry: "Pharmaceutical", logo: null, logoApproved: false },
-    { name: "Royal Laboratories", industry: "Pharmaceutical", logo: null, logoApproved: false },
-  ] as Client[],
+  clients: [] as Client[],
   currency: {
     base: "USD" as CurrencyCode,
     // TODO: static display rates for the configurator, update periodically. 1 USD = rate.
@@ -119,10 +116,10 @@ export function proofItems(): ProofItem[] {
   const f = site.facts as { rigidMoq: number | null; quoteReplyHours: number | null; yearsExperience: number | null };
   // 48h concepts lives in How it works; four items keep the bar uncluttered.
   const items: Array<ProofItem | null> = [
-    f.yearsExperience ? { icon: "award", number: f.yearsExperience, unit: "+", label: "Years in packaging" } : null,
-    f.rigidMoq ? { icon: "package", number: f.rigidMoq, label: "Minimum order, rigid boxes" } : null,
-    f.quoteReplyHours ? { icon: "clock", number: f.quoteReplyHours, unit: "h", label: "Quote reply time" } : null,
-    { icon: "factory", text: "Own factory", label: "Designed and made in-house" },
+    f.yearsExperience ? { number: f.yearsExperience, unit: "+", label: "Years in packaging" } : null,
+    f.rigidMoq ? { number: f.rigidMoq, label: "Minimum order, rigid boxes" } : null,
+    f.quoteReplyHours ? { number: f.quoteReplyHours, unit: "h", label: "Quote reply time" } : null,
+    { text: "Own factory", label: "Designed and made in-house" },
   ];
   return items.filter((x): x is ProofItem => Boolean(x));
 }

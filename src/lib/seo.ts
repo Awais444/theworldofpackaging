@@ -2,16 +2,23 @@ import { site } from "@/config/site";
 
 const MIN = 140;
 const MAX = 155;
+/** Finished sentences may run to here before anything is cut. */
+const HARD_MAX = 160;
 
 /**
  * Meta description in the 140–155 character range. Short texts are completed with true facts from
  * site.ts (own factory, MOQ, 15+ years, worldwide shipping, free quote), skipping any the text already
- * mentions; long texts are cut at a word boundary. Use for every page's `description`.
+ * mentions; long texts end on a whole sentence, or at a word boundary if there is none. Use for every page's `description`.
  */
 export function metaDescription(text: string): string {
   let base = text.replace(/\s+/g, " ").trim();
   if (!/[.!?]$/.test(base)) base += ".";
-  if (base.length > MAX) {
+  if (base.length > HARD_MAX) {
+    // Prefer ending on a whole sentence; the facts below then fill the space.
+    const end = base.slice(0, HARD_MAX).search(/[.!?](?= [^.!?]*$)/);
+    if (end >= 70) base = base.slice(0, end + 1);
+  }
+  if (base.length > HARD_MAX) {
     const cut = base.slice(0, MAX - 1);
     return `${cut.slice(0, cut.lastIndexOf(" ")).replace(/[,;:\-–]$/, "")}…`;
   }

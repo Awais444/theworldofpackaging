@@ -1,21 +1,9 @@
 import type { Metadata } from "next";
 import { metaDescription, ogFor } from "@/lib/seo";
 import { HomeHero } from "@/components/home/HomeHero";
-import { BlogTeaser, DesignForEveryProduct, ShelfProblems } from "@/components/home/HomeDesign";
-import { ProofBar } from "@/components/home/ProofBar";
-import { proofItems, site } from "@/config/site";
-import {
-  BoxTypes,
-  CollapsibleFeature,
-  FeaturedWork,
-  FinalCta,
-  Finishes,
-  Industries,
-  Services,
-  TestimonialsAndFaq,
-  WhyUs,
-} from "@/components/home/HomeSections";
-import { HowItWorks } from "@/components/home/HowItWorks";
+import { site } from "@/config/site";
+import { Finishes, TestimonialsAndFaq } from "@/components/home/HomeSections";
+import { BlogTeaser, BoxBuild, BoxRails, FactoryStory, FinalCta, HowItWorks, Industries, Products, ProblemStack, ServicesFold, Statement, WorkWall } from "@/components/home/HomeStory";
 import { TrustedBy } from "@/components/home/TrustedBy";
 
 export const metadata: Metadata = {
@@ -28,18 +16,18 @@ export default function HomePage() {
   return (
     <>
       <HomeHero />
-      <DesignForEveryProduct />
-      <FeaturedWork />
+      <Statement />
+      <WorkWall />
       <TrustedBy />
-      <ShelfProblems />
-      <ProofBar items={proofItems()} />
-      <Services />
-      <BoxTypes />
-      <CollapsibleFeature />
-      <WhyUs />
+      <Products />
+      <ServicesFold />
+      <BoxRails />
+      <BoxBuild />
+      <FactoryStory />
+      <ProblemStack />
+      <Finishes />
       <HowItWorks />
       <Industries />
-      <Finishes />
       <BlogTeaser />
       <TestimonialsAndFaq />
       <FinalCta />

@@ -1,10 +1,11 @@
+import { PHOTOS } from "@/content/photos";
 import type { Metadata } from "next";
 import { metaDescription, ogFor } from "@/lib/seo";
 import { ArrowRight, CheckCircle2 } from "lucide-react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getCaseStudy, publicCaseStudies as caseStudies } from "@/content/caseStudies";
-import { Breadcrumbs } from "@/components/layout/Breadcrumbs";
+import { SplitHero } from "@/components/sections/SplitHero";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { getMedia, type MediaSlotId } from "@/content/media";
 import { caseStudy } from "@/lib/schema";
@@ -52,44 +53,36 @@ export default async function CaseStudyPage({ params }: Props) {
   return (
     <article>
       <JsonLd data={caseStudy({ name: `${study.client}: ${study.project}`, description: study.summary, path: `/work/${study.slug}`, industry: study.industry, services: study.services, image: getMedia(study.coverSlot as MediaSlotId).src, year: study.year })} />
-      <header className="bg-white pb-12 pt-8">
-        <div className="container-x">
-          <Breadcrumbs items={[{ label: "Work", href: "/work" }, { label: study.client }]} />
-          <div className="mt-10 max-w-3xl">
-            <div className="flex flex-wrap gap-2">
-              <Tag tone="orange">{study.industry}</Tag>
-              {study.placeholder && <Tag tone="white" className="border border-silver-300">Sample project</Tag>}
+      <SplitHero
+        crumbs={[{ label: "Work", href: "/work" }, { label: study.client }]}
+        title={`${study.client}: ${study.project}`}
+        media={<Media slot={study.coverSlot} panel="blue" fill priority sizes="(min-width: 1024px) 50vw, 100vw" />}
+      >
+        <p className="text-lead text-ink-500">{study.summary}</p>
+        {study.placeholder && <Tag tone="orange" className="mt-4">Sample project</Tag>}
+        <dl className="mt-8 grid gap-x-8 sm:grid-cols-2">
+          {meta.map((m) => (
+            <div key={m.label} className="border-t border-silver-300 py-3">
+              <dt className="text-sm text-ink-500">{m.label}</dt>
+              <dd className="font-semibold">{m.value}</dd>
             </div>
-            <h1 className="text-h1 mt-4">
-              {study.client}: {study.project}
-            </h1>
-            <p className="text-lead mt-4 text-ink-500">{study.summary}</p>
-          </div>
-          <Media slot={study.coverSlot} panel="blue" priority className="mt-10" sizes="(min-width: 1280px) 1240px, 100vw" />
-          <dl className={`mt-8 grid grid-cols-2 gap-4 ${meta.length === 4 ? "md:grid-cols-4" : "md:grid-cols-3"}`}>
-            {meta.map((m) => (
-              <div key={m.label} className="rounded-2xl bg-silver-50 px-5 py-4">
-                <dt className="text-xs font-semibold uppercase tracking-wider text-ink-500">{m.label}</dt>
-                <dd className="mt-1 font-semibold">{m.value}</dd>
-              </div>
-            ))}
-          </dl>
-        </div>
-      </header>
+          ))}
+        </dl>
+      </SplitHero>
 
       <Section>
         <div className="grid gap-12 lg:grid-cols-12">
           <div className="lg:col-span-4">
-            <SectionHeader eyebrow="Challenge" title="The brief" highlight="brief" />
+            <SectionHeader title="The brief" highlight="brief" />
           </div>
           <p className="text-lead lg:col-span-8">{study.challenge}</p>
         </div>
       </Section>
 
-      <Section bg="silver">
+      <Section bg="silver-50">
         <div className="grid gap-12 lg:grid-cols-12">
           <div className="lg:col-span-4">
-            <SectionHeader eyebrow="Solution" title="Our approach" highlight="approach" />
+            <SectionHeader title="Our approach" highlight="approach" />
             <div className="mt-6 flex flex-wrap gap-2">
               {study.spec.map((s) => (
                 <Tag key={s}>{s}</Tag>
@@ -110,7 +103,7 @@ export default async function CaseStudyPage({ params }: Props) {
       <Section>
         <div className="grid gap-12 lg:grid-cols-12">
           <div className="lg:col-span-4">
-            <SectionHeader eyebrow="What we made" title="The finished packaging" highlight="finished" />
+            <SectionHeader title="The finished packaging" highlight="finished" />
           </div>
           <ul className="grid gap-3 sm:grid-cols-2 lg:col-span-8">
             {study.made.map((m) => (
@@ -131,7 +124,7 @@ export default async function CaseStudyPage({ params }: Props) {
       </Section>
 
       <Section bg="blue-50">
-        <SectionHeader eyebrow="Results" title="Results" highlight="Results" />
+        <SectionHeader title="Results" highlight="Results" />
         {study.results.length > 0 ? (
           <div className="mt-12 grid gap-6 md:grid-cols-3">
             {study.results.map((r) => (
@@ -156,14 +149,11 @@ export default async function CaseStudyPage({ params }: Props) {
         </div>
       </Link>
 
-      <Section className="!pt-0">
-        <CTABand
-          title="Start your project"
-          highlight="project"
+      <CTABand
+          title="Start your project" photo={PHOTOS.soapSet}
           text="Brand, packaging and production from one team. Tell us what you are launching."
           primary={{ href: "/start-a-project", label: "Start a Project" }}
         />
-      </Section>
     </article>
   );
 }

@@ -27,8 +27,7 @@ export default function GlossaryPage() {
         <div className="container-x">
           <Breadcrumbs items={[{ label: "Glossary" }]} />
           <div className="mt-8 max-w-3xl">
-            <p className="text-eyebrow text-blue-600">Glossary</p>
-            <h1 className="text-h1 mt-3">{withHighlight("Packaging glossary", "glossary")}</h1>
+            <h1 className="page-title">{withHighlight("Packaging glossary", "glossary")}</h1>
             <p className="text-lead mt-5 text-ink-500">
               A packaging glossary of the terms printers, box makers and designers use, explained in plain English. Each entry gives a short definition and links to the page or guide that covers it in more depth, from dielines and greyboard to foil stamping, MOQ and shipping terms.
             </p>
@@ -69,14 +68,11 @@ export default function GlossaryPage() {
           ))}
         </div>
       </Section>
-      <Section>
-        <CTABand
+      <CTABand
           title="Questions about your packaging?"
-          highlight="packaging"
           text="Send us your product and we will recommend the right box, board and finishes."
           primary={{ href: quoteHref, label: "Get a Free Quote" }}
         />
-      </Section>
     </>
   );
 }

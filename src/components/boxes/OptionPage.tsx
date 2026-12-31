@@ -19,7 +19,6 @@ export function OptionPage({ page }: { page: OptionPageContent }) {
     <>
       <PageHero
         crumbs={[{ label: "Boxes", href: "/boxes" }, { label: page.crumb }]}
-        eyebrow={page.eyebrow}
         title={page.title}
         highlight={page.highlight}
         intro={<p>{page.intro}</p>}
@@ -59,7 +58,7 @@ export function OptionPage({ page }: { page: OptionPageContent }) {
       <Section bg="blue-50">
         <div className="grid gap-12 lg:grid-cols-12">
           <div className="lg:col-span-5">
-            <SectionHeader eyebrow="Guide" title={page.compare.caption} highlight="choose" lead="Not sure? Send your product details and we will recommend a spec." />
+            <SectionHeader title={page.compare.caption} highlight="choose" lead="Not sure? Send your product details and we will recommend a spec." />
           </div>
           <div className="lg:col-span-7">
             <SpecTable caption={page.compare.caption} rows={page.compare.rows} />
@@ -70,7 +69,7 @@ export function OptionPage({ page }: { page: OptionPageContent }) {
       <Section>
         <div className="grid gap-12 lg:grid-cols-12">
           <div className="lg:col-span-4">
-            <SectionHeader eyebrow="FAQ" title="Common questions" highlight="questions" />
+            <SectionHeader title="Common questions" highlight="questions" />
           </div>
           <div className="lg:col-span-8">
             <Accordion items={page.faqs} />
@@ -79,14 +78,11 @@ export function OptionPage({ page }: { page: OptionPageContent }) {
         <JsonLd data={faqPage(page.faqs)} />
       </Section>
 
-      <Section className="!pt-0">
-        <CTABand
+      <CTABand
           title="Feel it before you choose"
-          highlight="Feel"
           text="See your materials and finishes on a 3D mockup and digital proof before anything is printed."
           primary={{ href: quoteHref, label: "Get a Quote" }}
         />
-      </Section>
     </>
   );
 }

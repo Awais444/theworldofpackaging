@@ -44,7 +44,6 @@ export default function PackagingDesignHub() {
       <PageHero
         crumbs={[{ label: "Packaging Design" }]}
         whatsapp="packaging design"
-        eyebrow="Packaging design services"
         title="Packaging design services for every product"
         highlight="every"
         intro={<p>Packaging design turns your product and brand into a box, label or pouch that protects, sells and meets the labelling rules.</p>}
@@ -58,7 +57,7 @@ export default function PackagingDesignHub() {
         }
       />
 
-      <Section bg="silver" className="!py-12 md:!py-16">
+      <Section className="!py-12 md:!py-16">
         <p className="mb-10 max-w-3xl text-ink-500">It covers structure and dieline, graphics, mandatory text and print files. Our studio designs boxes, labels, pouches and displays, with a 3D mockup and a digital proof before print, and our own press prints them.</p>
         <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {reasons.map((b) => (
@@ -74,7 +73,7 @@ export default function PackagingDesignHub() {
       </Section>
 
       <Section>
-        <SectionHeader eyebrow="Services" title="Find your packaging design service" highlight="your" />
+        <SectionHeader title="Find your packaging design service" highlight="your" />
         <div className="mt-10">
           <DesignHubBrowser items={designServices.map((d) => ({ slug: d.slug, name: d.name, short: d.short, group: d.group, formats: d.formats, card: <DesignCard s={d} /> }))} />
         </div>
@@ -111,10 +110,10 @@ export default function PackagingDesignHub() {
         </div>
       </Section>
 
-      <Section bg="silver">
+      <Section bg="silver-50">
         <div className="grid gap-12 lg:grid-cols-12">
           <div className="lg:col-span-4">
-            <SectionHeader eyebrow="FAQ" title="Packaging design questions" highlight="questions" />
+            <SectionHeader title="Packaging design questions" highlight="questions" />
           </div>
           <div className="lg:col-span-8">
             <Accordion items={faqs} />
@@ -122,15 +121,12 @@ export default function PackagingDesignHub() {
         </div>
       </Section>
 
-      <Section>
-        <CTABand
+      <CTABand
           title="Tell us what you are packaging"
-          highlight="packaging"
           text="Send your product details. We recommend a design route and a box, and quote both."
           whatsapp="packaging design"
           primary={{ href: quoteHref, label: "Get a Free Quote" }}
         />
-      </Section>
     </>
   );
 }

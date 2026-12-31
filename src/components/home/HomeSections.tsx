@@ -1,311 +1,22 @@
-import { Award,
-  Boxes,
-  Droplet,
-  Factory,
-  Feather,
-  Globe,
-  Layers,
-  Package,
-  Palette,
-  PenTool,
-  Sparkles,
-  SquareDashed,
-  Stamp,
-  type LucideIcon,
-} from "lucide-react";
-import { site, whatsappUrl } from "@/config/site";
-import { CopyButton } from "@/components/ui/CopyButton";
-import { WhatsAppButton } from "@/components/ui/WhatsAppButton";
-import { faqGroups } from "@/content/faqs";
-import { industries } from "@/content/industries";
-import { quoteHref } from "@/content/navigation";
-import { printedStyles } from "@/content/printedStyles";
-import { rigidStyles } from "@/content/rigidStyles";
-import { publicTestimonials } from "@/content/testimonials";
+import { Boxes, Droplet, Feather, Sparkles, SquareDashed, Stamp, type LucideIcon } from "lucide-react";
 import Link from "next/link";
+import { site, whatsappUrl } from "@/config/site";
 import { Media } from "@/components/media/Media";
-import { getMedia, type MediaSlotId } from "@/content/media";
-import { cn } from "@/lib/utils";
 import { FadeIn } from "@/components/motion/FadeIn";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { Accordion } from "@/components/ui/Accordion";
 import { Button } from "@/components/ui/Button";
-import {
-  IndustryCard,
-  ProductCard,
-  ServiceCard,
-  TestimonialCard,
-} from "@/components/ui/Cards";
-import { CTABand } from "@/components/ui/CTABand";
-import { Container, Section } from "@/components/ui/Layout";
-import { WorkMarquee } from "@/components/home/WorkMarquee";
-import { TestimonialSlider } from "@/components/ui/TestimonialSlider";
-import { workMarqueeRows } from "@/lib/workMarquee";
+import { TestimonialCard } from "@/components/ui/Cards";
+import { CopyButton } from "@/components/ui/CopyButton";
+import { Section } from "@/components/ui/Layout";
 import { SectionHeader } from "@/components/ui/SectionHeader";
-import { Tabs } from "@/components/ui/Tabs";
-import { industryIcon } from "@/components/industries/industryIcons";
-import { printedCard, rigidCard } from "@/lib/boxView";
+import { TestimonialSlider } from "@/components/ui/TestimonialSlider";
+import { WhatsAppButton } from "@/components/ui/WhatsAppButton";
+import { faqGroups } from "@/content/faqs";
+import { getMedia, type MediaSlotId } from "@/content/media";
+import { publicTestimonials } from "@/content/testimonials";
 import { faqPage } from "@/lib/schema";
-
-/** Box cards whose main photo already appears higher on the homepage use a gallery photo instead. */
-const HOME_BOX_SLOT: Record<string, string> = {
-  "rigid-magnetic-closure-hero": "rigid-magnetic-closure-gallery-1", // hero shows the main magnetic photo
-  "printed-folding-carton-hero": "printed-folding-carton-gallery-2", // Springwater cover in Featured work
-};
-const homeBox = <T extends { slot: string }>(card: T): T => ({ ...card, slot: HOME_BOX_SLOT[card.slot] ?? card.slot });
-
-export function BoxTypes() {
-  const rigid = rigidStyles.slice(0, 8);
-  const printed = printedStyles.filter((s) => s.slug !== "window").slice(0, 8);
-  const grid = (cards: React.ReactNode) => (
-    <div className="grid grid-cols-2 gap-x-4 gap-y-8 md:gap-6 lg:grid-cols-4">
-      {cards}
-    </div>
-  );
-  return (
-    <Section>
-      <FadeIn>
-        <SectionHeader
-          eyebrow="Box styles"
-          title="Boxes for every product"
-          highlight="product"
-          lead="Rigid boxes made in our factory, and printed boxes in any size."
-          action={
-            <Button href="/boxes" variant="ghost" arrow>
-              View all boxes
-            </Button>
-          }
-        />
-      </FadeIn>
-      <div className="mt-10">
-        <Tabs
-          label="Box type"
-          items={[
-            {
-              id: "rigid",
-              label: "Rigid boxes",
-              content: grid(
-                rigid.map((s) => <ProductCard key={s.slug} {...homeBox(rigidCard(s))} />),
-              ),
-            },
-            {
-              id: "printed",
-              label: "Printed boxes",
-              content: grid(
-                printed.map((s) => <ProductCard key={s.slug} {...homeBox(printedCard(s))} />),
-              ),
-            },
-          ]}
-        />
-      </div>
-    </Section>
-  );
-}
-
-const services = [
-  {
-    icon: Palette,
-    title: "Brand Identity",
-    text: "Logo, colour and type built to work on packaging first.",
-    href: "/services/brand-identity",
-    bullets: ["Logo design", "Brand guidelines", "Naming"],
-    slot: "home-service-brand",
-  },
-  {
-    icon: PenTool,
-    title: "Packaging Design",
-    text: "Structure and artwork designed together, ready for print.",
-    href: "/packaging-design",
-    bullets: ["Dielines", "Label design", "3D mockups"],
-    slot: "home-service-design",
-  },
-  {
-    icon: Factory,
-    title: "Box Manufacturing",
-    text: "Rigid, collapsible and printed boxes made in our own factory.",
-    href: "/rigid-boxes",
-    bullets: ["Rigid boxes", "Collapsible rigid", "Printed boxes"],
-    slot: "home-service-boxes",
-  },
-];
-
-export function Services() {
-  return (
-    <Section bg="silver">
-      <FadeIn>
-        <SectionHeader
-          eyebrow="What we do"
-          title="Design, branding and production"
-          highlight="production"
-          lead="Use one service or all three. Doing them together saves hand-offs and reprints."
-        />
-      </FadeIn>
-      <div className="mt-12 grid gap-6 md:grid-cols-3">
-        {services.map((s, i) => (
-          <FadeIn key={s.title} delay={i * 0.08} className="h-full">
-            <ServiceCard {...s} />
-          </FadeIn>
-        ))}
-      </div>
-    </Section>
-  );
-}
-
-export function CollapsibleFeature() {
-  const benefits = [
-    {
-      title: "Less freight volume",
-      text: "Flat boxes take a fraction of the carton space of assembled rigid boxes.",
-    },
-    {
-      title: "Cheaper storage",
-      text: "More boxes per shelf and per pallet in your warehouse.",
-    },
-    {
-      title: "Assembles in seconds",
-      text: "Unfold the walls and they lock into a rigid box. No glue, no tools.",
-    },
-  ];
-  return (
-    <Section bg="klein">
-      <div className="grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
-        <FadeIn>
-          <SectionHeader
-            dark
-            eyebrow="Ships flat"
-            title="Rigid when it arrives. Flat when it ships."
-            highlight="Flat"
-          />
-          <ul className="mt-8 space-y-5">
-            {benefits.map((b) => (
-              <li key={b.title} className="flex gap-4">
-                <span
-                  aria-hidden="true"
-                  className="mt-2 h-2.5 w-2.5 shrink-0 rounded-full bg-orange-500"
-                />
-                <div>
-                  <p className="font-heading text-lg font-bold">{b.title}</p>
-                  <p className="mt-1 text-white/80">{b.text}</p>
-                </div>
-              </li>
-            ))}
-          </ul>
-          <div className="mt-10 flex flex-wrap gap-3">
-            <Button href="/collapsible-rigid-boxes" variant="accent" arrow>
-              See collapsible boxes
-            </Button>
-            <Button href={quoteHref} variant="white">
-              Get a quote
-            </Button>
-          </div>
-        </FadeIn>
-        <FadeIn delay={0.1}>
-          <Media slot="rigid-collapsible-hero" sizes="(min-width: 1024px) 50vw, 100vw" />
-          <p className="mt-4 text-center text-sm font-semibold">Assembled, it looks and feels like a regular rigid box.</p>
-        </FadeIn>
-      </div>
-    </Section>
-  );
-}
-
-/** Six cards, one-line titles, descriptions kept to three lines at 15px. */
-const reasons: Array<{ icon: LucideIcon; title: string; text: string }> = [
-  { icon: Award, title: `${site.facts.yearsExperience}+ years`, text: "Designing, printing and making boxes for brands at home and abroad." },
-  { icon: Factory, title: "Own factory", text: "Rigid boxes are made and printed in-house, not outsourced." },
-  { icon: Layers, title: `MOQ ${site.facts.rigidMoq}`, text: `Rigid and collapsible rigid boxes from ${site.facts.rigidMoq} units.` },
-  { icon: Package, title: "Digital proof", text: "A PDF proof and 3D mockup. Nothing is printed until you approve." },
-  { icon: Sparkles, title: "Premium finishes", text: "Foil, embossing, spot UV, soft-touch and custom inserts." },
-  { icon: Globe, title: "Ships worldwide", text: "By air or sea to the USA, UK, Canada, Australia, UAE and EU." },
-];
-
-export function WhyUs() {
-  return (
-    <Section bg="silver-50">
-      <FadeIn>
-        <SectionHeader eyebrow="Why choose us" title="One team from sketch to delivered box" highlight="delivered" />
-      </FadeIn>
-      {/* Image spans exactly the height of the 3×2 card grid on desktop; above the cards on smaller screens. */}
-      <div className="mt-10 grid items-stretch gap-8 lg:grid-cols-12">
-        <FadeIn delay={0.1} className="relative aspect-video overflow-hidden rounded-3xl lg:order-2 lg:col-span-4 lg:aspect-auto">
-          <Media slot="home-factory" panel="blue" className="!absolute inset-0 h-full w-full rounded-3xl" sizes="(min-width: 1024px) 33vw, 100vw" />
-        </FadeIn>
-        <FadeIn delay={0.08} className="lg:order-1 lg:col-span-8">
-          <ul className="grid auto-rows-fr gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {reasons.map((r) => (
-              <li key={r.title} className="flex flex-col rounded-2xl border border-silver-300 p-6">
-                <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-orange-50 text-orange-500">
-                  <r.icon aria-hidden="true" className="h-5 w-5" />
-                </span>
-                <h3 className="text-h4 mt-4 truncate">{r.title}</h3>
-                <p className="mt-2 line-clamp-3 text-[15px] text-ink-500">{r.text}</p>
-              </li>
-            ))}
-          </ul>
-        </FadeIn>
-      </div>
-    </Section>
-  );
-}
-
-/** "Packaging we have made": section header in the container, then a full-bleed two-row marquee. */
-export async function FeaturedWork() {
-  const { rows, lightbox } = await workMarqueeRows();
-  if (rows[0].length === 0) return null;
-  return (
-    <section className="section-y overflow-hidden bg-silver-100" data-bg="silver">
-      <Container>
-        <FadeIn>
-          <SectionHeader
-            eyebrow="Featured work"
-            title="Packaging we have made"
-            highlight="made"
-            lead="Boxes, pouches, labels and cartons we designed and printed for brands like yours."
-            action={
-              <Button href="/work" variant="secondary" arrow>
-                View all work
-              </Button>
-            }
-          />
-        </FadeIn>
-      </Container>
-      <div className="mt-12">
-        <WorkMarquee rows={rows} lightbox={lightbox} quoteHref={quoteHref} />
-      </div>
-    </section>
-  );
-}
-
-
-export function Industries() {
-  return (
-    <Section bg="blue-50">
-      <FadeIn>
-        <SectionHeader
-          eyebrow="Industries"
-          title="Packaging for your industry"
-          highlight="industry"
-          action={
-            <Button href="/industries" variant="ghost" arrow>
-              All industries
-            </Button>
-          }
-        />
-      </FadeIn>
-      <div className="mt-12 grid grid-cols-2 gap-4 md:gap-6 lg:grid-cols-4">
-        {industries.slice(0, 12).map((ind) => (
-          <IndustryCard
-            key={ind.slug}
-            href={`/industries/${ind.slug}`}
-            name={ind.name}
-            icon={industryIcon(ind.slug)}
-            boxes={ind.styles.slice(0, 3)}
-            slot={`home-industry-${ind.slug}`}
-          />
-        ))}
-      </div>
-    </Section>
-  );
-}
+import { cn } from "@/lib/utils";
 
 /** zoom: close-up crop, scaled from the slot's object-position (the full-size photo is used so it stays sharp). */
 type Finish = { icon: LucideIcon; slot: MediaSlotId; title: string; text: string; bestFor: string; href: string; zoom?: { scale: number; origin: string } };
@@ -349,7 +60,7 @@ function FinishCard({ f, className, sizes, wide = false }: { f: Finish; classNam
     <Link
       href={f.href}
       className={cn(
-        "finish-card group relative isolate block overflow-hidden rounded-[20px] bg-blue-900 focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-blue-600/30",
+        "finish-card group relative isolate block overflow-hidden bg-blue-900 focus-visible:shadow-[inset_0_0_0_4px_var(--orange-500)]",
         className,
       )}
     >
@@ -378,10 +89,9 @@ export function Finishes() {
   const [foil, embossing, spotUv, softTouch, windowPatch, inserts] = finishes as [Finish, Finish, Finish, Finish, Finish, Finish];
   const small = [embossing, spotUv, softTouch, windowPatch];
   return (
-    <Section>
-      <FadeIn>
+    <section className="bg-white pt-20 lg:pt-32">
+      <div className="container-x">
         <SectionHeader
-          eyebrow="Finishes"
           title="Details people notice"
           highlight="notice"
           action={
@@ -390,9 +100,9 @@ export function Finishes() {
             </Button>
           }
         />
-      </FadeIn>
+      </div>
       {/* Desktop: 4 columns, foil 2×2, four 1×1, inserts full width. Tablet: 2 columns. Mobile: 1 column. */}
-      <ul className="mt-10 grid gap-4 md:grid-cols-2 lg:auto-rows-[260px] lg:grid-cols-4">
+      <ul className="mt-10 grid md:grid-cols-2 lg:mt-14 lg:auto-rows-[24vw] lg:grid-cols-4">
         <li className="aspect-square md:col-span-2 md:aspect-[2/1] lg:row-span-2 lg:aspect-auto">
           <FinishCard f={foil} className="h-full" sizes="(min-width: 1024px) 1040px, (min-width: 768px) 100vw, 170vw" />
         </li>
@@ -405,7 +115,7 @@ export function Finishes() {
           <FinishCard f={inserts} wide className="h-full" sizes="(min-width: 1024px) 750px, (min-width: 768px) 60vw, 150vw" />
         </li>
       </ul>
-    </Section>
+    </section>
   );
 }
 
@@ -418,7 +128,7 @@ export function TestimonialsAndFaq() {
       {quotes.length >= 2 && (
         <div className="mb-20">
           <FadeIn>
-            <SectionHeader eyebrow="Testimonials" title="What clients say" highlight="say" />
+            <SectionHeader title="What clients say" highlight="say" />
           </FadeIn>
           <div className="mt-10 max-w-3xl">
             <TestimonialSlider>
@@ -432,7 +142,7 @@ export function TestimonialsAndFaq() {
       <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
         <div className="lg:col-span-5">
           <div className="lg:sticky lg:top-[120px]">
-            <SectionHeader eyebrow="FAQ" title="Common questions" highlight="questions" lead="Answers to what brands ask before ordering." />
+            <SectionHeader title="Common questions" highlight="questions" lead="Answers to what brands ask before ordering." />
             <div className="mt-8 rounded-2xl border border-silver-300 bg-white p-6">
               <p className="font-heading text-h4 font-bold">Still have questions?</p>
               <p className="mt-2 text-ink-500">Ask us directly. A real person replies, usually the same day.</p>
@@ -462,20 +172,6 @@ export function TestimonialsAndFaq() {
           </Button>
         </div>
       </div>
-    </Section>
-  );
-}
-
-export function FinalCta() {
-  return (
-    <Section>
-      <CTABand
-        title="Ready to create your packaging?"
-        highlight="packaging"
-        text="Packaging design and printing from one team."
-        whatsapp="packaging design and boxes"
-        primary={{ href: quoteHref, label: "Get a Quote" }}
-      />
     </Section>
   );
 }

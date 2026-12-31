@@ -111,6 +111,7 @@ export const mainNav: MainNavItem[] = [
   { kind: "menu", label: "Boxes", id: "boxes", href: "/boxes" },
   { kind: "link", label: "Work", href: "/work" },
   { kind: "link", label: "About", href: "/about" },
+  { kind: "link", label: "Blog", href: "/blog" },
 ];
 
 /** Mobile drawer: every hub gets its own group, including those not in the desktop top level. */
@@ -123,6 +124,7 @@ export const mobileNav: MobileItem[] = [
   { label: "Boxes", href: "/boxes", groups: [...boxesMenu.map((g) => ({ title: g.title, links: g.links })), { links: [{ label: "All boxes", href: "/boxes" }] }] },
   { label: "Work", href: "/work" },
   { label: "About", href: "/about" },
+  { label: "Blog", href: "/blog" },
   { label: "Pricing", href: "/pricing" },
   { label: "Countries", href: "/countries" },
 ];

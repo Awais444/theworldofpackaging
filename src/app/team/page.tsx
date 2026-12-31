@@ -19,7 +19,6 @@ export default function TeamPage() {
     <>
       <PageHero
         crumbs={[{ label: "About", href: "/about" }, { label: "Team" }]}
-        eyebrow="Our team"
         title="One team from sketch to box"
         highlight="One"
         intro={<p>Designers, pre-press specialists and factory staff work on the same projects, so your packaging is designed for the way it will be made.</p>}
@@ -30,7 +29,7 @@ export default function TeamPage() {
         }
         whatsapp="packaging design"
       />
-      <Section bg="silver">
+      <Section bg="silver-50">
         <ul className="grid gap-6 md:grid-cols-2">
           {teamGroups.map((g) => (
             <li key={g.name} className="rounded-3xl bg-white p-6 md:p-8">
@@ -48,15 +47,12 @@ export default function TeamPage() {
           ))}
         </ul>
       </Section>
-      <Section className="!pt-0">
-        <CTABand
+      <CTABand
           title="Work with our team"
-          highlight="team"
           text="Tell us about your product and we will put the right people on it."
           whatsapp="packaging design"
           primary={{ href: quoteHref, label: "Get a Free Quote" }}
         />
-      </Section>
     </>
   );
 }

@@ -1,3 +1,4 @@
+import { ArrowRight } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { getBlogCategory } from "@/content/blog/categories";
@@ -28,17 +29,29 @@ export function CategoryLabel({ post, className }: { post: Pick<Post, "category"
   );
 }
 
-/** Blog post card: cover, category, title, two-line excerpt, date and read time. */
-export function BlogCard({ post, sizes = "(min-width: 1024px) 400px, (min-width: 640px) 50vw, 85vw", large = false, priority = false }: { post: Post; sizes?: string; large?: boolean; priority?: boolean }) {
+/**
+ * Blog post card: a square-cornered panel with the photo on top, the title below and an arrow button in the
+ * corner. `wide` puts the photo on the left (blog hub). `tone` contrasts with the section behind it.
+ */
+export function BlogCard({ post, sizes = "(min-width: 1024px) 400px, (min-width: 640px) 50vw, 85vw", wide = false, priority = false, tone = "silver" }: { post: Post; sizes?: string; wide?: boolean; priority?: boolean; tone?: "silver" | "white" }) {
   return (
-    <Link href={`/blog/${post.slug}`} className="group flex h-full flex-col rounded-2xl focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-blue-600/30">
-      <BlogCover post={post} sizes={sizes} priority={priority} />
-      <CategoryLabel post={post} className="mt-4" />
-      <h3 className={cn("mt-2 font-heading font-bold leading-snug group-hover:text-blue-600", large ? "text-h3" : "text-lg")}>{post.title}</h3>
-      <p className={cn("mt-2 text-ink-500", large ? "line-clamp-3" : "line-clamp-2 text-[15px]")}>{post.description}</p>
-      <p className="mt-auto pt-3 text-sm text-ink-500">
-        {dateFmt.format(new Date(post.date))} · {post.readingMinutes} min read
-      </p>
+    <Link href={`/blog/${post.slug}`} className={cn("group flex h-full flex-col focus-visible:shadow-[var(--ring)]", tone === "white" ? "bg-white" : "bg-silver-50", wide && "sm:flex-row")}>
+      <BlogCover post={post} sizes={sizes} priority={priority} className={cn("rounded-none", wide ? "sm:aspect-auto sm:min-h-[280px] sm:w-[46%] sm:shrink-0" : "aspect-[4/3]")} />
+      <div className={cn("relative flex flex-1 flex-col p-5 pb-0 lg:p-6 lg:pb-0", !wide && "min-h-[230px]")}>
+        <h3 className={cn("font-heading font-semibold leading-[1.15] tracking-[-0.02em] transition-colors group-hover:text-blue-600", wide ? "text-[24px] lg:text-[28px]" : "text-[21px] lg:text-[24px]")}>{post.title}</h3>
+        {wide && <p className="mt-3 line-clamp-2 text-[15px] text-ink-500">{post.description}</p>}
+        <div className="-mr-5 mt-auto flex items-end justify-between gap-4 pt-8 lg:-mr-6">
+          <div className="pb-5 lg:pb-6">
+            <CategoryLabel post={post} />
+            <p className="mt-1 text-sm text-ink-500">
+              {dateFmt.format(new Date(post.date))}, {post.readingMinutes} min read
+            </p>
+          </div>
+          <span className="flex h-14 w-14 shrink-0 items-center justify-center bg-blue-600 text-white transition-colors group-hover:bg-orange-500 group-hover:text-ink-900">
+            <ArrowRight aria-hidden="true" className="h-5 w-5 transition-transform group-hover:translate-x-1" />
+          </span>
+        </div>
+      </div>
     </Link>
   );
 }

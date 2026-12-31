@@ -17,7 +17,6 @@ export function CanadaOrdering({ product = "rigid boxes" }: { product?: string }
   return (
     <Section bg="blue-50">
       <SectionHeader
-        eyebrow="Canada"
         title={`Ordering ${product} from Canada`}
         highlight="Canada"
         lead="Bilingual-ready artwork, one team for design and print, and a digital proof before production."

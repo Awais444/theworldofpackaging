@@ -15,6 +15,7 @@ import { JsonLd } from "@/components/seo/JsonLd";
 import { fontVariables } from "@/lib/fonts";
 import { organization, website } from "@/lib/schema";
 import "@/styles/globals.css";
+import "@/styles/home.css";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl()),

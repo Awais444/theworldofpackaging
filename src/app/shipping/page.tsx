@@ -50,7 +50,6 @@ export default function ShippingPage() {
       <JsonLd data={faqPage(faqs)} />
       <PageHero
         crumbs={[{ label: "Shipping" }]}
-        eyebrow="Worldwide shipping"
         title="Packaging shipped worldwide, by air or sea"
         highlight="worldwide"
         intro="We deliver across Canada and ship worldwide. For international orders we pack boxes in export cartons, book air or sea freight and prepare the shipping documents. Air freight is faster and suits smaller or urgent orders; sea freight costs less per box and suits larger volumes. Collapsible rigid boxes ship flat, which cuts the volume you pay for either way. Delivery time to your city is confirmed with your quote."
@@ -67,9 +66,9 @@ export default function ShippingPage() {
         }
       />
 
-      <Section bg="silver">
+      <Section bg="silver-50">
         <FadeIn>
-          <SectionHeader eyebrow="Air vs sea" title="Two ways to ship" highlight="ship" />
+          <SectionHeader title="Two ways to ship" highlight="ship" />
         </FadeIn>
         <div className="mt-12 grid gap-6 md:grid-cols-2">
           {modes.map((m) => (
@@ -93,7 +92,7 @@ export default function ShippingPage() {
       </Section>
 
       <Section>
-        <SectionHeader eyebrow="Assembled vs flat" title="Ship boxes, not air" highlight="air" lead="Collapsible rigid boxes ship flat. Move the slider to compare carton volume (example figures)." />
+        <SectionHeader title="Ship boxes, not air" highlight="air" lead="Collapsible rigid boxes ship flat. Move the slider to compare carton volume (example figures)." />
         <div className="mt-12">
           <FreightSlider />
         </div>
@@ -102,7 +101,7 @@ export default function ShippingPage() {
       <Section bg="blue-50">
         <div className="grid gap-12 lg:grid-cols-2">
           <div>
-            <SectionHeader eyebrow="Packing" title="Packed for the journey" highlight="journey" />
+            <SectionHeader title="Packed for the journey" highlight="journey" />
             <ul className="mt-8 space-y-3">
               {packing.map((p) => (
                 <li key={p} className="flex gap-3 rounded-2xl bg-white p-4">
@@ -113,7 +112,7 @@ export default function ShippingPage() {
             </ul>
           </div>
           <div>
-            <SectionHeader eyebrow="Duties + documents" title="At the border" highlight="border" />
+            <SectionHeader title="At the border" highlight="border" />
             <div className="mt-8 space-y-4">
               {[
                 ["Documents", "Commercial invoice and packing list with every shipment; certificate of origin on request."],
@@ -135,7 +134,7 @@ export default function ShippingPage() {
       </Section>
 
       <Section>
-        <SectionHeader eyebrow="Transit times" title="Approximate shipping times by region" highlight="Approximate" lead={shippingNote} />
+        <SectionHeader title="Approximate shipping times by region" highlight="Approximate" lead={shippingNote} />
         <div className="mt-10 overflow-x-auto rounded-2xl border border-silver-300">
           <table className="w-full min-w-[30rem] border-collapse text-left">
             <caption className="sr-only">Approximate transit times by region, after dispatch</caption>
@@ -160,7 +159,7 @@ export default function ShippingPage() {
       </Section>
 
       <Section>
-        <SectionHeader eyebrow="Countries" title="Country guides" highlight="Country" lead="We ship worldwide. Each country page covers labelling notes, currency and shipping." />
+        <SectionHeader title="Country guides" highlight="Country" lead="We ship worldwide. Each country page covers labelling notes, currency and shipping." />
         <ul className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {countries.filter((c) => c.tier === 1).map((c) => (
             <li key={c.slug}>
@@ -173,10 +172,10 @@ export default function ShippingPage() {
         </ul>
       </Section>
 
-      <Section bg="silver">
+      <Section bg="silver-50">
         <div className="grid gap-12 lg:grid-cols-12">
           <div className="lg:col-span-4">
-            <SectionHeader eyebrow="FAQ" title="Shipping questions" highlight="questions" />
+            <SectionHeader title="Shipping questions" highlight="questions" />
           </div>
           <div className="lg:col-span-8">
             <Accordion items={faqs} />
@@ -184,14 +183,11 @@ export default function ShippingPage() {
         </div>
       </Section>
 
-      <Section>
-        <CTABand
+      <CTABand
           title="Get a delivered price"
-          highlight="delivered"
           text="Tell us the destination and we include freight in your quote."
           primary={{ href: quoteHref, label: "Get a Quote" }}
         />
-      </Section>
     </>
   );
 }

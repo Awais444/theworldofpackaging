@@ -227,13 +227,13 @@ export function Header({ nav }: { nav: HeaderNav }) {
         )}
       </AnimatePresence>
       <header className={cn("sticky top-0 z-[100] h-[var(--header-h)] border-b border-silver-100 bg-white")}>
-        <div className="container-x grid h-full grid-cols-[minmax(0,1fr)_auto] items-center gap-6 lg:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] lg:gap-12">
+        <div className="container-x grid h-full grid-cols-[minmax(0,1fr)_auto] items-center gap-6 lg:grid-cols-[auto_1fr_auto] lg:gap-8 xl:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] xl:gap-12">
           <div className="flex items-center justify-self-start" onPointerEnter={closeOnEnter}>
             <Logo />
           </div>
 
           <nav ref={navRef} aria-label="Main" className="hidden h-full justify-self-center lg:block">
-            <ul className="flex h-full items-center gap-9">
+            <ul className="flex h-full items-center gap-6 xl:gap-9">
               {mainNav.map((item) =>
                 item.kind === "link" ? (
                   <li key={item.href} onPointerEnter={closeOnEnter}>

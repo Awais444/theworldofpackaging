@@ -7,6 +7,7 @@ import { caseStudies } from "@/content/caseStudies";
 import { industries } from "@/content/industries";
 import { printedStyles } from "@/content/printedStyles";
 import { rigidStyles } from "@/content/rigidStyles";
+import { cities, cityHref } from "@/content/cities";
 import { countries, isIndexable } from "@/content/countries";
 import { abs } from "@/lib/schema";
 import { lastModified } from "@/lib/contentDates";
@@ -53,7 +54,7 @@ const sections: Record<Id, () => MetadataRoute.Sitemap> = {
   ],
   industries: () => [entry("/industries", 0.8, "monthly", [`${C}industries.ts`]), ...industries.map((i) => entry(`/industries/${i.slug}`, 0.7, "monthly", ["src/app/industries/[industry]/page.tsx", `${C}industries.ts`, `${C}industryDetails.ts`]))],
   // Only indexable country pages (COUNTRY_PAGES_PLAN.md §7).
-  countries: () => [entry("/countries", 0.8, "monthly", [`${C}countries*`]), ...countries.filter(isIndexable).map((c) => entry(`/countries/${c.slug}`, c.tier === 1 ? 0.8 : 0.6, "monthly", ["src/app/countries/[slug]/page.tsx", `${C}countries*`]))],
+  countries: () => [entry("/countries", 0.8, "monthly", [`${C}countries*`]), ...countries.filter(isIndexable).map((c) => entry(`/countries/${c.slug}`, c.tier === 1 ? 0.8 : 0.6, "monthly", ["src/app/countries/[slug]/page.tsx", `${C}countries*`])), ...cities.map((c) => entry(cityHref(c), 0.7, "monthly", ["src/app/countries/[slug]/[city]/page.tsx", `${C}cities.ts`]))],
   guides: () => [
     entry("/blog", 0.7, "weekly", [`${C}blog/*`]),
     // Category pages, including /page/N for categories with more than one page.

@@ -92,6 +92,8 @@ One query and one intent per URL: `strategy/keywords.tsv` (written by hand). `no
 | `/inserts` | The insert's job, measuring, worked inserts | eva-vs-card-inserts |
 | `/packaging-design` | Which service, brief, who does what, judging a concept | process, cost, brief |
 
+Box style pages cover one structure: how it is made, fit, sizing, artwork, limits. Industry pages cover the box for one product: format table, protection, transport and text space. How the pack should look belongs to `/packaging-design/*`, so the two never answer the same query.
+
 ### Page length
 
 The owner asked for 2,000+ words on every page. Google states that it has no preferred word count `[G]`, and the toolkit treats length as a result of covering the topic. Working rule: pages that answer a buying decision are written to 2,000+ words of their own material, in waves. Form, contact and legal pages stay short.
@@ -99,8 +101,8 @@ The owner asked for 2,000+ words on every page. Google states that it has no pre
 | Wave | Pages | Status |
 |---|---|---|
 | 1 | 8 pillars above | written 2027-01-02 |
-| 2 | 17 box style pages, 13 industry pages | next |
-| 3 | 50 design services | waits for wave 2 |
+| 2 | 16 box style pages (the collapsible style points to its landing page), 13 industry pages | written 2027-01-02 |
+| 3 | 50 design services | next |
 | 4 | Guides under 2,000 words, company pages | |
 | 5 | 101 country and city pages | only with new local facts per page `[RISK]` scaled content |
 

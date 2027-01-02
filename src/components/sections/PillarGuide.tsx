@@ -5,7 +5,7 @@ import type { ComponentPropsWithoutRef, ReactNode } from "react";
 import { Section } from "@/components/ui/Layout";
 import { slugify } from "@/lib/utils";
 
-export type PillarName = "boxes" | "rigid-boxes" | "printed-boxes" | "collapsible-rigid-boxes" | "materials" | "finishes" | "inserts" | "packaging-design";
+export type PillarName = "boxes" | "rigid-boxes" | "printed-boxes" | "collapsible-rigid-boxes" | "materials" | "finishes" | "inserts" | "packaging-design" | `rigid/${string}` | `printed/${string}` | `industries/${string}`;
 
 const textOf = (n: ReactNode): string => (typeof n === "string" ? n : Array.isArray(n) ? n.map(textOf).join("") : "");
 const H2 = ({ children, ...p }: ComponentPropsWithoutRef<"h2">) => (
@@ -14,16 +14,34 @@ const H2 = ({ children, ...p }: ComponentPropsWithoutRef<"h2">) => (
   </h2>
 );
 
+/** Heading in the left column; the rule continues over the text beside it. */
+const RowH2 = ({ children, ...p }: ComponentPropsWithoutRef<"h2">) => (
+  <h2 id={slugify(textOf(children))} className="text-h3 mt-12 scroll-mt-28 border-t border-ink-900 pt-6 first:mt-0 lg:mt-16 lg:pr-10" {...p}>
+    {children}
+  </h2>
+);
+
 type Props = {
   name: PillarName;
+  /** "contents": sticky contents list beside the text. "rows": each heading sits to the left of its own text. */
+  layout?: "contents" | "rows";
   /** Sections that come before the guide body, from typed content. */
   before?: Array<{ h2: string; paragraphs: string[] }>;
   guides?: Array<{ href: string; label: string }>;
 };
 
 /** The long read of a pillar page: an MDX body with its contents list beside it. */
-export async function PillarGuide({ name, before = [], guides }: Props) {
+export async function PillarGuide({ name, layout = "contents", before = [], guides }: Props) {
   const { default: Body } = await import(`@/content/pillars/${name}.mdx`);
+  if (layout === "rows") {
+    return (
+      <Section>
+        <article className="grid grid-cols-1 lg:grid-cols-[minmax(0,20rem)_minmax(0,1fr)] [&>*]:min-w-0 [&>*]:lg:col-start-2 [&>p]:my-2.5 [&>ul]:my-2.5 [&>ol]:my-2.5 [&>h2+*]:lg:mt-16! [&>h2:first-child+*]:lg:mt-0! [&>h2+:not(div)]:lg:border-t [&>h2+:not(div)]:lg:border-ink-900 [&>h2+:not(div)]:lg:pt-7 [&>h2]:lg:col-start-1 [&>h2]:lg:row-span-2">
+          <Body components={{ h2: RowH2 }} />
+        </article>
+      </Section>
+    );
+  }
   const source = fs.readFileSync(path.join(process.cwd(), "src/content/pillars", `${name}.mdx`), "utf8");
   const headings = [...before.map((s) => s.h2), ...[...source.matchAll(/^## (.+?)\r?$/gm)].map((m) => m[1]!)];
   const toc = (

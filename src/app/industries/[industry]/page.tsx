@@ -9,6 +9,8 @@ import { RelatedWork } from "@/components/sections/RelatedWork";
 import { designHref, getDesignService, industryDesignService } from "@/content/designServices";
 import { getIndustry, industries } from "@/content/industries";
 import { industryFinishes, industrySharedFaqs } from "@/content/industryDetails";
+import { industryFaqs } from "@/content/industryFaqs";
+import { PillarGuide } from "@/components/sections/PillarGuide";
 import { quoteHref } from "@/content/navigation";
 import { printedStyles } from "@/content/printedStyles";
 import { rigidStyles } from "@/content/rigidStyles";
@@ -63,7 +65,7 @@ export default async function IndustryPage({ params }: Props) {
     }),
   ].slice(0, 6);
   const work = relatedWork({ industry: ind.slug });
-  const faqs = [...ind.faqs, ...industrySharedFaqs].slice(0, 5);
+  const faqs = [...ind.faqs, ...(industryFaqs[ind.slug] ?? []), ...industrySharedFaqs.slice(0, 2)];
   const design = getDesignService(industryDesignService[ind.slug] ?? "");
   const finishes = industryFinishes[ind.slug] ?? [];
 
@@ -84,24 +86,6 @@ export default async function IndustryPage({ params }: Props) {
           </>
         }
       />
-
-      {design && (
-        <Section className="!py-0">
-          <Link
-            href={designHref(design.slug)}
-            className="group flex flex-col gap-4 rounded-3xl bg-blue-600 p-6 text-white transition hover:bg-blue-700 md:flex-row md:items-center md:justify-between md:p-8"
-          >
-            <div>
-              <p className="text-eyebrow text-white/80">Need it designed?</p>
-              <p className="text-h3 mt-2">{design.name}</p>
-              <p className="mt-1 text-white/80">{design.short} Designed by our studio, made in our factory.</p>
-            </div>
-            <span className="inline-flex h-12 shrink-0 items-center gap-2 rounded-full bg-white px-6 font-semibold text-blue-600">
-              View the design service <ArrowRight aria-hidden="true" className="h-4 w-4 transition-transform group-hover:translate-x-1" />
-            </span>
-          </Link>
-        </Section>
-      )}
 
       <Section bg="silver-50">
         <FadeIn>
@@ -165,8 +149,19 @@ export default async function IndustryPage({ params }: Props) {
               All finishes
             </Button>
           </div>
+          {design && (
+            <div className="lg:col-span-5 lg:col-start-8">
+              <h2 className="text-h3">Need it designed?</h2>
+              <p className="mt-4 text-lg text-ink-500">{design.short} Our studio draws it on the dieline our factory will use.</p>
+              <Link href={designHref(design.slug)} className="mt-6 inline-flex min-h-11 items-center gap-2 font-semibold text-blue-600 hover:underline">
+                {design.name} <ArrowRight aria-hidden="true" className="h-4 w-4" />
+              </Link>
+            </div>
+          )}
         </div>
       </Section>
+
+      <PillarGuide name={`industries/${ind.slug}`} />
 
       <RelatedWork studies={work} />
 

@@ -5,6 +5,7 @@ import Link from "next/link";
 import { designHref } from "@/content/designServices";
 import { guidesForBox, servicesForBox } from "@/content/linking";
 import { GuideCards } from "@/components/sections/RelatedLinks";
+import { PillarGuide } from "@/components/sections/PillarGuide";
 import { RelatedWork } from "@/components/sections/RelatedWork";
 import { relatedWork } from "@/content/caseStudies";
 import { getMedia, withPhotos } from "@/content/media";
@@ -184,6 +185,9 @@ export function BoxStylePage({ box }: { box: BoxView }) {
           </div>
         </div>
       </Section>
+
+      {/* Collapsible has its own landing page, which carries the guide. */}
+      {box.slug !== "collapsible" && <PillarGuide name={`${box.kind === "rigid" ? "rigid" : "printed"}/${box.slug}`} layout="rows" />}
 
       {/* 8. How to order */}
       <Section bg="silver-50">

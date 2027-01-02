@@ -15,3 +15,4 @@
 2027-01-02 | step 8 | Wave 1: eight pillar guides with sourced figures and worked examples; each hub has its own FAQs | src/content/pillars/*.mdx, src/content/hubs.ts
 2027-01-02 | step 9 | New mega menu and phone menu from one data file; hub pages link up and down in their text | src/content/menu.ts, src/components/layout
 2027-01-02 | decision [RISK] | Client wants 2,000+ words on every page | by: client | policy: Google has no preferred length; mass low-value text is scaled content abuse | agency: written in waves, longer only where there is new material; city pages last | strategy/topical-map.md
+2027-01-02 | step 8 | Wave 2: 16 box style guides and 13 industry guides with own FAQs; compliance figures linked to FDA, EMA, CPSC, FTC, FAA and CCI pages, read through search extracts because several sites refused automated reading | src/content/pillars/{rigid,printed,industries}, src/content/industryFaqs.ts

@@ -6,7 +6,7 @@ import { JsonLd } from "@/components/seo/JsonLd";
 import { collectionPage } from "@/lib/schema";
 import { metaDescription, ogFor } from "@/lib/seo";
 import { site } from "@/config/site";
-import { hubFaqs, printedTabs } from "@/content/hubs";
+import { printedHubFaqs, printedTabs } from "@/content/hubs";
 import { BoxHub, MaterialsTeaser, materialsTeaserItems } from "@/components/boxes/BoxHub";
 
 export const metadata: Metadata = {
@@ -20,6 +20,7 @@ export default function PrintedHubPage() {
     <>
       <JsonLd data={collectionPage({ name: "Custom printed boxes", description: "Custom printed boxes made by The World of Packaging.", path: "/printed-boxes", items: printedStyles.map((s) => ({ name: s.name, path: printedHref(s.slug) })) })} />
       <BoxHub
+      parent={{ label: "Boxes", href: "/boxes" }}
       crumb="Printed Boxes"
       eyebrow="Printed boxes"
       title="Custom printed boxes in any size"
@@ -36,7 +37,8 @@ export default function PrintedHubPage() {
       gridHighlight="printed"
       tabs={printedTabs}
       supporting={<MaterialsTeaser items={materialsTeaserItems} />}
-      faqs={hubFaqs}
+      faqs={printedHubFaqs}
+      pillar="printed-boxes"
       guides={guidesForPage("printed")}
       cta={{ title: "Get a price for printed boxes", highlight: "price", text: "Send your size and quantity. Free design support with every order." }}
     />

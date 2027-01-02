@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 import { quoteHref } from "@/content/navigation";
 import type { Faq } from "@/content/rigidStyles";
 import { FadeIn } from "@/components/motion/FadeIn";
+import { PillarGuide, type PillarName } from "@/components/sections/PillarGuide";
 import { GuideCards } from "@/components/sections/RelatedLinks";
 import { PageHero } from "@/components/sections/PageHero";
 import { JsonLd } from "@/components/seo/JsonLd";
@@ -21,6 +22,10 @@ export type HubTab = { id: string; label: string; cards: BoxCard[] };
 
 type BoxHubProps = {
   crumb: string;
+  /** Hub above this one in the breadcrumb. */
+  parent?: { label: string; href: string };
+  /** Long guide for this hub: src/content/pillars/<name>.mdx */
+  pillar: PillarName;
   title: string;
   highlight: string;
   eyebrow: string;
@@ -51,7 +56,7 @@ export function BoxHub(p: BoxHubProps) {
   return (
     <>
       <PageHero
-        crumbs={[{ label: p.crumb }]}
+        crumbs={[...(p.parent ? [p.parent] : []), { label: p.crumb }]}
         title={p.title}
         highlight={p.highlight}
         intro={p.intro}
@@ -90,6 +95,8 @@ export function BoxHub(p: BoxHubProps) {
           <Tabs label="Filter box styles" items={p.tabs.map((t) => ({ id: t.id, label: t.label, content: grid(t.cards) }))} />
         </div>
       </Section>
+
+      <PillarGuide name={p.pillar} />
 
       {p.supporting}
 

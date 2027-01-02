@@ -1,0 +1,86 @@
+# url	primary query	supporting queries	what the page must answer (its own intent)
+/	custom packaging company	packaging design and manufacturing; custom packaging manufacturer	Who are you and can you both design and make my packaging?
+/packaging-design	packaging design services	packaging design agency; packaging design company; product packaging design	Which design service do I need and how does it work?
+/boxes	custom boxes	custom packaging boxes; types of boxes for products	Which box type fits my product?
+/rigid-boxes	custom rigid boxes	rigid box manufacturer; setup boxes; luxury rigid boxes	Which rigid structure and specification should I order?
+/rigid-boxes/magnetic-closure	magnetic closure boxes	magnetic gift boxes; magnetic rigid boxes	Is a magnetic box right, and how is it specified?
+/rigid-boxes/lid-and-base	lid and base boxes	two piece boxes; lift off lid boxes	When is a two-piece box the better choice?
+/rigid-boxes/drawer	drawer boxes	slide out boxes; sliding gift boxes; matchbox style boxes	How does a drawer box work and fit?
+/rigid-boxes/book-style	book style boxes	book shaped boxes; clamshell presentation box	When does a hinged cover suit a set?
+/rigid-boxes/shoulder-neck	shoulder neck boxes	shoulder boxes; neck rigid boxes	What does the third part add and cost?
+/rigid-boxes/tube	rigid tube packaging	paper tube packaging; cylinder boxes	When does a round box beat a square one?
+/rigid-boxes/window	rigid boxes with window	window gift boxes	How do I show the product and keep a rigid box?
+/collapsible-rigid-boxes	collapsible rigid boxes	foldable rigid boxes; flat pack rigid boxes; folding magnetic boxes	Will a flat-packing rigid box save me freight?
+/printed-boxes	custom printed boxes	printed packaging boxes; paperboard boxes; corrugated printed boxes	Which printed carton style and board do I need?
+/printed-boxes/mailer	custom mailer boxes	printed mailer boxes; e-commerce boxes	How do I specify a mailer that ships alone?
+/printed-boxes/tuck-end	tuck end boxes	straight tuck end; reverse tuck end boxes	Which tuck layout fits my product and line?
+/printed-boxes/folding-carton	folding cartons	folding carton packaging; paperboard cartons	Which carton base and board carry my product?
+/printed-boxes/shipping	custom shipping boxes	printed corrugated boxes; RSC cartons	What board and size survive the journey?
+/printed-boxes/display	display boxes	counter display boxes; PDQ display boxes	How do I win the counter with a display box?
+/printed-boxes/pillow	pillow boxes	pillow packaging boxes	What fits in a pillow box?
+/printed-boxes/sleeve	sleeve boxes	packaging sleeves; printed box sleeves	When is a sleeve cheaper than a printed box?
+/printed-boxes/gable	gable boxes	carry handle boxes	What can a gable box carry?
+/printed-boxes/window	window boxes	window packaging boxes; cartons with window	How do I show the product in a carton?
+/materials	packaging materials	box materials; greyboard; paperboard types	Which board and wrap should my box use?
+/finishes	packaging finishes	foil stamping; embossing; spot UV; soft touch lamination	Which finish does what, and what does the file need?
+/inserts	box inserts	custom foam inserts; packaging inserts; cardboard inserts	Which insert holds my product?
+/industries	packaging by industry	industry packaging	What does packaging in my trade have to do?
+/industries/cosmetics	custom cosmetic boxes	makeup boxes; skincare boxes	Which boxes suit cosmetics?
+/industries/perfume	custom perfume boxes	fragrance boxes	Which boxes hold a bottle safely?
+/industries/jewelry	custom jewelry boxes	jewellery packaging boxes	Which boxes suit rings, chains and sets?
+/industries/watches	custom watch boxes	watch packaging boxes	Which box presents and protects a watch?
+/industries/supplements	custom supplement boxes	vitamin boxes	Which cartons suit bottles and sachets?
+/industries/food-bakery	custom food boxes	bakery boxes; cake boxes	Which boards are safe and practical for food?
+/industries/chocolates	custom chocolate boxes	chocolate gift boxes; truffle boxes	How do I box chocolates so they arrive intact?
+/industries/cbd	custom CBD boxes	CBD packaging boxes	Which boxes suit CBD products?
+/industries/candles	custom candle boxes	candle packaging boxes	How do I box a heavy glass candle?
+/industries/apparel	custom apparel boxes	clothing boxes; garment boxes	Which boxes suit clothing?
+/industries/electronics	custom electronics boxes	tech packaging boxes	How do I protect and present a device?
+/industries/gifts-pr-kits	custom PR boxes	influencer boxes; PR kit packaging	How do I build a kit people share?
+/industries/pharmaceutical	pharmaceutical boxes	medicine boxes; pharma cartons	Which cartons suit medicines?
+/services	branding services	branding agency packaging	What branding work comes before packaging?
+/services/brand-identity	brand identity design	brand identity services	What is in a brand identity for a product brand?
+/services/logo-design	logo design	logo design for product brands	How do I get a logo that prints on a box?
+/packages	packaging design packages	branding and packaging bundle	Which bundle covers my launch?
+/pricing	packaging design cost	custom box pricing; packaging design pricing	What will design and boxes cost?
+/work	packaging design portfolio	packaging design examples	What have you made?
+/about	packaging company Toronto	about The World of Packaging	Who is behind this?
+/factory	rigid box factory	rigid box manufacturing	How and where are my boxes made?
+/team	packaging design team		Who does what on my order?
+/how-it-works	custom packaging process	packaging order process	What happens after I ask for a quote?
+/shipping	packaging shipping worldwide	box shipping air or sea	How do my boxes reach me?
+/faq	custom packaging questions	packaging FAQ	A quick answer to a buying question
+/glossary	packaging glossary	packaging terms	What does this packaging word mean?
+/blog	packaging guides	packaging blog	Where do I learn about a packaging topic?
+/countries	packaging company shipping worldwide		Do you ship to my country?
+/blog/types-of-rigid-boxes	types of rigid boxes	rigid box styles	How do the eight styles differ?
+/blog/rigid-box-cost	rigid box cost	rigid box price; how much do rigid boxes cost	What moves the price of a rigid box?
+/blog/packaging-cost-guide	custom packaging cost	custom box cost	What sets the price of any custom box?
+/blog/packaging-design-cost	how much does packaging design cost	packaging designer cost	What does design work cost, and why?
+/blog/rigid-vs-folding-carton-boxes	rigid box vs folding carton		Which of the two should I order?
+/blog/collapsible-rigid-boxes-explained	what is a collapsible rigid box	how do collapsible boxes work	How does a folding rigid box work?
+/blog/how-rigid-boxes-are-made	how rigid boxes are made	rigid box manufacturing process	What happens on the line?
+/blog/choosing-board-thickness	paperboard thickness	gsm paperboard; cardboard thickness guide	Which weight or caliper do I need?
+/blog/box-finishes-explained	foil vs embossing vs spot UV	box finishes compared	How do finishes compare side by side?
+/blog/eva-vs-card-inserts	EVA foam vs cardboard inserts		Foam or card for my box?
+/blog/e-flute-vs-b-flute	E flute vs B flute		Which flute for my mailer?
+/blog/flexible-vs-rigid-packaging	flexible vs rigid packaging		Pouch or box?
+/blog/glass-vs-plastic-vs-aluminium-packaging	glass vs plastic vs aluminium packaging		Which primary container?
+/blog/what-is-a-dieline	what is a dieline	dieline meaning; packaging dieline	What is a dieline and how do I read one?
+/blog/how-to-measure-box-size	how to measure a box	box dimensions length width height	How do I give a box size?
+/blog/luxury-packaging-what-makes-premium-work	what makes packaging luxury	premium packaging	Why does some packaging feel expensive?
+/blog/packaging-design-ideas	packaging design ideas	packaging design examples ideas	Show me ideas I can use
+/blog/packaging-design-process	packaging design process	packaging design steps	What are the steps of a design project?
+/blog/packaging-redesign-guide	when to redesign packaging	packaging redesign steps	Should I redesign, and how do I manage it?
+/blog/how-to-choose-packaging-designer-printer	how to choose a packaging designer	how to choose a packaging printer	How do I compare suppliers?
+/blog/choosing-custom-packaging-supplier-canada	custom packaging supplier Canada	packaging suppliers Canada	How do I choose a supplier in Canada?
+/blog/packaging-moq-explained	packaging MOQ	minimum order quantity packaging	Why are there minimums and how do I work with them?
+/blog/custom-vs-stock-packaging	custom vs stock packaging	stock boxes or custom boxes	When do I switch from stock?
+/blog/print-ready-packaging-files	print ready packaging files	packaging artwork checklist	Is my file ready for press?
+/blog/stand-up-pouch-design-guide	how to design a stand up pouch	pouch artwork guide	What must pouch artwork allow for?
+/blog/bottle-jar-label-design-guide	how to design a bottle label	label size for bottles and jars	How do I size and lay out a label?
+/blog/supplement-facts-label-requirements	supplement facts label requirements	FDA supplement label rules	What must a US supplement label show?
+/blog/cosmetic-labelling-requirements	cosmetic labelling requirements	MoCRA labelling; EU cosmetic label	What must a cosmetic label show?
+/blog/private-label-packaging-guide	private label packaging	white label packaging	How do I brand a supplier's product?
+/blog/sunscreen-spf-packaging-requirements	sunscreen label requirements	SPF label rules	What must a sunscreen pack show?
+/blog/shipping-rigid-boxes-internationally	shipping rigid boxes internationally	export packaging boxes	How do I ship boxes abroad without damage?

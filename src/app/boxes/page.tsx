@@ -7,7 +7,7 @@ import { collectionPage } from "@/lib/schema";
 import { metaDescription, ogFor } from "@/lib/seo";
 import { site } from "@/config/site";
 import { orderSteps } from "@/content/boxDetails";
-import { boxesTabs, hubFaqs } from "@/content/hubs";
+import { boxesTabs, boxesHubFaqs } from "@/content/hubs";
 import { BoxHub } from "@/components/boxes/BoxHub";
 import { Section } from "@/components/ui/Layout";
 import { SectionHeader } from "@/components/ui/SectionHeader";
@@ -47,7 +47,8 @@ export default function BoxesHubPage() {
           </div>
         </Section>
       }
-      faqs={hubFaqs}
+      faqs={boxesHubFaqs}
+      pillar="boxes"
       cta={{ title: "Not sure which box you need?", highlight: "box", text: "Send your product details and we will recommend a style and spec." }}
     />
     </>

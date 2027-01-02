@@ -4,6 +4,8 @@ export type OptionCard = { name: string; text: string; bestFor: string; tag?: st
 
 export type OptionPageContent = {
   path: string;
+  /** Long guide: src/content/pillars/<pillar>.mdx */
+  pillar: "materials" | "finishes" | "inserts";
   crumb: string;
   title: string;
   highlight: string;
@@ -19,6 +21,7 @@ export type OptionPageContent = {
 
 export const materialsPage: OptionPageContent = {
   path: "/materials",
+  pillar: "materials",
   crumb: "Materials",
   eyebrow: "Materials",
   title: "Packaging materials for every box",
@@ -74,6 +77,7 @@ export const materialsPage: OptionPageContent = {
 
 export const finishesPage: OptionPageContent = {
   path: "/finishes",
+  pillar: "finishes",
   crumb: "Finishes",
   eyebrow: "Finishes",
   title: "Box finishes people notice",
@@ -126,6 +130,7 @@ export const finishesPage: OptionPageContent = {
 
 export const insertsPage: OptionPageContent = {
   path: "/inserts",
+  pillar: "inserts",
   crumb: "Inserts",
   eyebrow: "Inserts",
   title: "Box inserts that hold everything in place",

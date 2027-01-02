@@ -6,7 +6,7 @@ import { JsonLd } from "@/components/seo/JsonLd";
 import { collectionPage } from "@/lib/schema";
 import { metaDescription, ogFor } from "@/lib/seo";
 import { site } from "@/config/site";
-import { hubFaqs, rigidTabs } from "@/content/hubs";
+import { rigidHubFaqs, rigidTabs } from "@/content/hubs";
 import { CanadaOrdering } from "@/components/sections/CanadaOrdering";
 import { BoxHub, MaterialsTeaser, materialsTeaserItems } from "@/components/boxes/BoxHub";
 
@@ -21,6 +21,7 @@ export default function RigidHubPage() {
     <>
       <JsonLd data={collectionPage({ name: "Custom rigid boxes", description: "Custom rigid boxes made by The World of Packaging.", path: "/rigid-boxes", items: rigidStyles.map((s) => ({ name: s.name, path: rigidHref(s.slug) })) })} />
       <BoxHub
+      parent={{ label: "Boxes", href: "/boxes" }}
       crumb="Rigid Boxes"
       eyebrow="Made in our factory"
       title="Custom rigid boxes built to be kept"
@@ -42,7 +43,8 @@ export default function RigidHubPage() {
           <CanadaOrdering />
         </>
       }
-      faqs={hubFaqs}
+      faqs={rigidHubFaqs}
+      pillar="rigid-boxes"
       guides={guidesForPage("rigid")}
       cta={{ title: "Not sure which style fits?", highlight: "style", text: "Tell us about your product and we will recommend a box." }}
     />

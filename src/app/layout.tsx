@@ -5,7 +5,6 @@ import type { ReactNode } from "react";
 import { site, siteUrl } from "@/config/site";
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
-import { headerNav } from "@/content/navigation";
 import { ConsentAndAnalytics } from "@/components/providers/ConsentAndAnalytics";
 import { PageTransition } from "@/components/motion/PageTransition";
 import { SmoothScroll } from "@/components/motion/SmoothScroll";
@@ -51,7 +50,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <SmoothScroll />
         <MotionProvider>
         <ConsentAndAnalytics />
-        <Header nav={headerNav()} />
+        <Header />
         <main id="main" className="flex-1">
           <PageTransition>{children}</PageTransition>
         </main>

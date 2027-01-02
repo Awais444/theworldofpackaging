@@ -1,6 +1,7 @@
 import { quoteHref } from "@/content/navigation";
 import type { OptionPageContent } from "@/content/optionPages";
 import { FadeIn } from "@/components/motion/FadeIn";
+import { PillarGuide } from "@/components/sections/PillarGuide";
 import { PageHero } from "@/components/sections/PageHero";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { Accordion } from "@/components/ui/Accordion";
@@ -54,6 +55,8 @@ export function OptionPage({ page }: { page: OptionPageContent }) {
           </ul>
         </Section>
       ))}
+
+      <PillarGuide name={page.pillar} />
 
       <Section bg="blue-50">
         <div className="grid gap-12 lg:grid-cols-12">

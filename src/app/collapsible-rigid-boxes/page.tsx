@@ -9,6 +9,7 @@ import { getRigidStyle, rigidCommonFaqs } from "@/content/rigidStyles";
 import { CollapsibleSequence } from "@/components/boxes/CollapsibleSequence";
 import { FadeIn } from "@/components/motion/FadeIn";
 import { FreightSlider } from "@/components/sections/FreightSlider";
+import { PillarGuide } from "@/components/sections/PillarGuide";
 import { PageHero } from "@/components/sections/PageHero";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { Accordion } from "@/components/ui/Accordion";
@@ -46,7 +47,7 @@ export default function CollapsiblePage() {
     <>
       <JsonLd data={faqPage(faqs)} />
       <PageHero
-        crumbs={[{ label: "Rigid Boxes", href: "/rigid-boxes" }, { label: "Collapsible Rigid Boxes" }]}
+        crumbs={[{ label: "Boxes", href: "/boxes" }, { label: "Rigid Boxes", href: "/rigid-boxes" }, { label: "Collapsible Rigid Boxes" }]}
         title="Collapsible rigid boxes that ship flat"
         highlight="flat"
         intro={`A collapsible rigid box is a premium rigid box made from greyboard wrapped in printed paper, with hinged walls that let it fold flat. It looks and feels like a fixed rigid box once assembled, but ships and stores flat, so you need fewer cartons, pay for less freight volume and use less warehouse space. It assembles in seconds. We make them from ${site.facts.collapsibleMoq} boxes, with a digital proof before print.`}
@@ -74,6 +75,8 @@ export default function CollapsiblePage() {
           <FreightSlider />
         </div>
       </Section>
+
+      <PillarGuide name="collapsible-rigid-boxes" />
 
       <CanadaOrdering product="collapsible rigid boxes" />
 

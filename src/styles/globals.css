@@ -481,3 +481,16 @@ html.lenis body {
   }
 }
 @keyframes page-in { from { opacity: 0; transform: translateY(16px); } }
+
+/* Mega menu: links of the chosen group settle in, one after the other. */
+@media (prefers-reduced-motion: no-preference) {
+  .menu-pane li,
+  .menu-pane > :last-child { animation: menu-item 0.28s cubic-bezier(0.22, 1, 0.36, 1) backwards; }
+  .menu-pane li:nth-child(n + 3) { animation-delay: 0.03s; }
+  .menu-pane li:nth-child(n + 5) { animation-delay: 0.06s; }
+  .menu-pane li:nth-child(n + 7) { animation-delay: 0.09s; }
+  .menu-pane li:nth-child(n + 9) { animation-delay: 0.12s; }
+}
+@keyframes menu-item {
+  from { opacity: 0; transform: translateY(6px); }
+}

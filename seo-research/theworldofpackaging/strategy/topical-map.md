@@ -77,6 +77,33 @@ Demand evidence: competitors have dedicated pages for each (`research/serp/2026-
 | Real price examples | Needs the client's prices |
 | Factory proof: photos, machine list, capacity, named people | Needs the client. This is the strongest thing competitors cannot copy |
 
+## Content architecture (2027-01-02)
+
+One query and one intent per URL: `strategy/keywords.tsv` (written by hand). `node scripts/topical-map.mjs` reads the last build and writes `strategy/page-map.csv`: cluster, pillar, query, intent, title, H1 and real contextual links for every indexable page. It fails when two pages share a query, title or H1, when a pillar and its page do not link to each other, when a page has no contextual link in, or when a header menu link has no page.
+
+| Pillar | Angle that no other page repeats | Guides that go deeper |
+|---|---|---|
+| `/boxes` | Choosing between box families | packaging-cost-guide, glossary |
+| `/rigid-boxes` | Specifying a rigid box: weight, sizing sum, spec sheet, artwork, arrival check | types, cost, how they are made |
+| `/printed-boxes` | Paperboard or corrugated, strength ratings, order size | e-flute-vs-b-flute, MOQ, print-ready files |
+| `/collapsible-rigid-boxes` | Worked freight sum, landed cost, assembly | collapsible explained |
+| `/materials` | Board by weight, grain, how wraps wear | choosing-board-thickness |
+| `/finishes` | File limits, finish by purpose, board compatibility | box-finishes-explained |
+| `/inserts` | The insert's job, measuring, worked inserts | eva-vs-card-inserts |
+| `/packaging-design` | Which service, brief, who does what, judging a concept | process, cost, brief |
+
+### Page length
+
+The owner asked for 2,000+ words on every page. Google states that it has no preferred word count `[G]`, and the toolkit treats length as a result of covering the topic. Working rule: pages that answer a buying decision are written to 2,000+ words of their own material, in waves. Form, contact and legal pages stay short.
+
+| Wave | Pages | Status |
+|---|---|---|
+| 1 | 8 pillars above | written 2027-01-02 |
+| 2 | 17 box style pages, 13 industry pages | next |
+| 3 | 50 design services | waits for wave 2 |
+| 4 | Guides under 2,000 words, company pages | |
+| 5 | 101 country and city pages | only with new local facts per page `[RISK]` scaled content |
+
 ## Limits of this map
 
 - 147 rows have no recorded search demand. They are live pages, so they stay; Search Console should decide which to improve, merge or drop.

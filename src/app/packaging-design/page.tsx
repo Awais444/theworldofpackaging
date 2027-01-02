@@ -11,6 +11,7 @@ import { designServices } from "@/content/designServices";
 import { quoteHref } from "@/content/navigation";
 import { designFeeNote } from "@/content/pricing";
 import { DesignHubBrowser } from "@/components/design/DesignHubBrowser";
+import { PillarGuide } from "@/components/sections/PillarGuide";
 import { PageHero } from "@/components/sections/PageHero";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { Accordion } from "@/components/ui/Accordion";
@@ -33,6 +34,7 @@ const reasons = [
   { title: "Fast first concepts", text: `First directions usually within ${site.facts.firstConceptHours} hours.` },
 ];
 
+const groups = [["product", "By product"], ["format", "By format"], ["service", "By goal"]] as const;
 const faqs = hubFaqs;
 const guides = hubGuides.map(getPost).filter((p): p is NonNullable<ReturnType<typeof getPost>> => Boolean(p));
 
@@ -79,34 +81,25 @@ export default function PackagingDesignHub() {
         </div>
       </Section>
 
+      <PillarGuide name="packaging-design" before={hubSections} guides={guides.map((g) => ({ href: `/blog/${g.slug}`, label: g.title }))} />
+
       <Section>
-        <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
-          <article className="max-w-[70ch] lg:col-span-8">
-            {hubSections.map((sec, i) => (
-              <div key={sec.h2} className={i > 0 ? "mt-12" : undefined}>
-                <h2 className="text-h3">{sec.h2}</h2>
-                {sec.paragraphs.map((p) => (
-                  <p key={p.slice(0, 40)} className="mt-4 text-ink-500">
-                    {p}
-                  </p>
-                ))}
-              </div>
-            ))}
-          </article>
-          <aside className="lg:col-span-4">
-            <div className="rounded-2xl border border-silver-300 p-6 lg:sticky lg:top-[120px]">
-              <p className="text-eyebrow text-blue-600">Related guides</p>
-              <ul className="mt-4 space-y-3">
-                {guides.map((g) => (
-                  <li key={g.slug}>
-                    <Link href={`/blog/${g.slug}`} className="font-semibold text-ink-900 hover:text-blue-600 hover:underline">
-                      {g.title}
+        <SectionHeader title="Every packaging design service" highlight="Every" />
+        <div className="mt-10 grid gap-10 md:grid-cols-3 md:gap-12">
+          {groups.map(([id, label]) => (
+            <div key={id}>
+              <h3 className="border-b border-ink-900 pb-3 font-heading text-lg font-bold">{label}</h3>
+              <ul className="mt-3">
+                {designServices.filter((d) => d.group === id).map((d) => (
+                  <li key={d.slug}>
+                    <Link href={`/packaging-design/${d.slug}`} className="block py-1.5 text-ink-800 hover:text-blue-600 hover:underline">
+                      {d.name}
                     </Link>
                   </li>
                 ))}
               </ul>
             </div>
-          </aside>
+          ))}
         </div>
       </Section>
 

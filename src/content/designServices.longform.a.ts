@@ -13,7 +13,7 @@ export const longformA: Record<string, LongForm> = {
       {
         h2: "A cosmetic packaging designer who also runs the factory",
         paragraphs: [
-          "Most beauty brands work with a cosmetic packaging designer on one side and a printer on the other, then spend weeks fixing artwork that looked right on screen and printed wrong. We do both under one roof. The designer working on your carton sits a few metres from the press that prints it, so foil areas, spot UV layers and colour targets are set up for the machines that will actually run them.",
+          "Most beauty brands work with a cosmetic packaging designer on one side and a printer on the other, then spend weeks fixing artwork that looked right on screen and printed wrong. We do both under one roof. The designer working on your carton prepares it for our own presses, so foil areas, spot UV layers and colour targets are set up for the machines that will actually run them.",
           "That changes the work in practical ways. We know which board takes a deep deboss without cracking, how much a soft-touch laminate shifts a pale pink, and how small a gold foil line can go before it fills in. You get a design that is beautiful and also producible, without a round of compromises at proof stage.",
         ],
       },

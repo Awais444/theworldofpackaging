@@ -102,7 +102,8 @@ The owner asked for 2,000+ words on every page. Google states that it has no pre
 |---|---|---|
 | 1 | 8 pillars above | written 2027-01-02 |
 | 2 | 16 box style pages (the collapsible style points to its landing page), 13 industry pages | written 2027-01-02 |
-| 3 | 50 design services | next |
+| 3a | 12 design services by format (boxes, labels, pouches, tubes, cans, bags, sleeves, displays, shoe boxes) | written 2027-01-02 |
+| 3b | 38 design services by product and by service | next, starting with the short pages that resemble each other most |
 | 4 | Guides under 2,000 words, company pages | |
 | 5 | 101 country and city pages | only with new local facts per page `[RISK]` scaled content |
 

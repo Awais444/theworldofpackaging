@@ -5,7 +5,7 @@ import type { ComponentPropsWithoutRef, ReactNode } from "react";
 import { Section } from "@/components/ui/Layout";
 import { slugify } from "@/lib/utils";
 
-export type PillarName = "boxes" | "rigid-boxes" | "printed-boxes" | "collapsible-rigid-boxes" | "materials" | "finishes" | "inserts" | "packaging-design" | `rigid/${string}` | `printed/${string}` | `industries/${string}`;
+export type PillarName = "boxes" | "rigid-boxes" | "printed-boxes" | "collapsible-rigid-boxes" | "materials" | "finishes" | "inserts" | "packaging-design" | `rigid/${string}` | `printed/${string}` | `industries/${string}` | `services/${string}`;
 
 const textOf = (n: ReactNode): string => (typeof n === "string" ? n : Array.isArray(n) ? n.map(textOf).join("") : "");
 const H2 = ({ children, ...p }: ComponentPropsWithoutRef<"h2">) => (

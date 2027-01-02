@@ -8,6 +8,7 @@ import { designHref, getDesignService, type DesignService } from "@/content/desi
 import { countriesForService, guidesForService, industryForService } from "@/content/linking";
 import { getIndustry } from "@/content/industries";
 import { GuideCards, RegionLinks } from "@/components/sections/RelatedLinks";
+import { PillarGuide } from "@/components/sections/PillarGuide";
 import { RelatedWork } from "@/components/sections/RelatedWork";
 import { relatedWork } from "@/content/caseStudies";
 import { quoteHref } from "@/content/navigation";
@@ -28,6 +29,7 @@ import { WhatsAppButton } from "@/components/ui/WhatsAppButton";
 import { boxRefCard, type BoxCard } from "@/lib/boxView";
 import { faqPage, service as serviceSchema } from "@/lib/schema";
 import { cn } from "@/lib/utils";
+import { serviceGuides } from "@/content/serviceGuides";
 import { PharmaExperience } from "./ClientExperience";
 import { DesignCard } from "./DesignCard";
 
@@ -200,6 +202,9 @@ export function DesignServicePage({ s }: { s: DesignService }) {
       </Section>
 
       {s.slug === "pharmaceutical-packaging-design" && <PharmaExperience />}
+
+      {/* Pages that already open with long copy get the row layout, so the two never look alike. */}
+      {serviceGuides.has(s.slug) && <PillarGuide name={`services/${s.slug}`} layout={s.seo ? "rows" : "contents"} />}
 
       {/* Process */}
       <Section>

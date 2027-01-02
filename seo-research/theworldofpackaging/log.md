@@ -16,3 +16,4 @@
 2027-01-02 | step 9 | New mega menu and phone menu from one data file; hub pages link up and down in their text | src/content/menu.ts, src/components/layout
 2027-01-02 | decision [RISK] | Client wants 2,000+ words on every page | by: client | policy: Google has no preferred length; mass low-value text is scaled content abuse | agency: written in waves, longer only where there is new material; city pages last | strategy/topical-map.md
 2027-01-02 | step 8 | Wave 2: 16 box style guides and 13 industry guides with own FAQs; compliance figures linked to FDA, EMA, CPSC, FTC, FAA and CCI pages, read through search extracts because several sites refused automated reading | src/content/pillars/{rigid,printed,industries}, src/content/industryFaqs.ts
+2027-01-02 | step 8 | Wave 3a: 12 design service guides by format, 2,063 to 2,258 words, at most 23% shared phrases between any two; 38 design services remain | src/content/pillars/services, src/content/serviceGuides.ts
